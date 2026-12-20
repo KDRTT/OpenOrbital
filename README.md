@@ -6,6 +6,15 @@ screen with your recent chats, an Apple Music screen, blocks you build yourself,
 open-source CAD app) moved by the cap. Apps, devices, icon sets and languages come from small recipe files that anyone
 can write, and any app on your Mac can receive the cap's movement.
 
+<p align="center">
+  <img src="docs/images/screen-claude.png" width="640" alt="The SpaceMouse Enterprise's display with the Claude screen: recent chats with their state, New chat, Accept, Voice, Send and a usage gauge.">
+  <br><em>The Claude screen on the SpaceMouse Enterprise's display.</em>
+</p>
+<p align="center">
+  <img src="docs/images/screen-music.png" width="640" alt="The Apple Music screen: the track with its progress and volume, then Previous, Pause, Next, Vol –, Vol + and Music.">
+  <br><em>The Apple Music screen.</em>
+</p>
+
 > Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or
 > Apple. "Claude" is a trademark of Anthropic; "3Dconnexion" and "SpaceMouse" are trademarks of 3Dconnexion; "Apple
 > Music" is a trademark of Apple Inc.
@@ -30,7 +39,7 @@ Please report what you find.
 
 ## Install
 
-1. Download the DMG: `<DOWNLOAD LINK>`.
+1. Download the DMG from the [latest release](https://github.com/KDRTT/OpenOrbital/releases/latest).
 2. Drag **Open Orbital** to Applications and open it. Release builds are signed and notarised by Apple, so Gatekeeper
    opens them normally. A copy you build yourself without a Developer ID certificate is signed ad hoc: open it the first
    time with Control-click › Open.
@@ -40,6 +49,13 @@ Please report what you find.
 The DMG holds the app and the System Settings pane. To add the pane, double-click `OpenOrbital.prefPane` in the disk image
 (a note beside it says how); the app works without it.
 
+<p align="center">
+  <img src="docs/images/setup-window.png" width="420" alt="The Set up Open Orbital window: green checks for the driver, Accessibility and the Claude app, an orange line for a SpaceMouse that is not plugged in.">
+  &nbsp;
+  <img src="docs/images/menu-bar-menu.png" width="420" alt="The Open Orbital menu: status lines, Mode, Claude, Add Recipe, Settings, Setup Guide, Start at Login, About and Quit.">
+  <br><em>The setup guide and the menu-bar menu (here with no SpaceMouse plugged in).</em>
+</p>
+
 ## Two modes
 
 - **Own screen mode.** Open Orbital draws the whole display of the SpaceMouse Enterprise over USB and reads its keys
@@ -47,6 +63,11 @@ The DMG holds the app and the System Settings pane. To add the pane, double-clic
   any app.
 - **3DxWare mode.** While the Claude desktop app is in front, Open Orbital publishes a command set through 3Dconnexion's
   Navigation Library, and you assign the commands to keys in the 3Dconnexion settings.
+
+<p align="center">
+  <img src="docs/images/screen-tab.png" width="560" alt="Settings for Xcode: the Screen tab with the display's keys, a Build block on key 3 and its editor below.">
+  <br><em>Settings: each app gets its own screen, keys and cap behaviour; here a Build block for Xcode.</em>
+</p>
 
 Switch between them from the menu-bar icon. Every screen, key, setting and menu item is described in the
 [user guide](docs/GUIDE.md).
@@ -106,6 +127,13 @@ AI assistant watches a device). The [user guide](docs/GUIDE.md#permissions) says
 - **Community recipes** live in [`Recipes/community/`](Recipes/community/README.md). Check yours with
   `OpenOrbital --validate-recipe <file>` before you send it.
 
+
+<p align="center">
+  <img src="docs/images/review-sheet.png" width="300" alt="The review sheet Add this recipe? with one orange row: the recipe sends keystrokes to Safari.">
+  &nbsp;
+  <img src="docs/images/moon-excavator.jpg" width="520" alt="The Moon Excavator demo: an excavator on the Moon with one SpaceMouse on the arm and another on the drive.">
+  <br><em>Every recipe goes through the review sheet first. Right: the Moon Excavator demo, two caps driving one machine.</em>
+</p>
 ## Building from source
 
 Needs Swift 6.3 or later (Xcode 26.4 or later, or its Command Line Tools).
