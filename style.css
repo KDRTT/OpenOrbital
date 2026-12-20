@@ -1,0 +1,61 @@
+:root {
+  --bg: #ffffff; --fg: #231f1d; --muted: #6a625d; --line: #e8e2de;
+  --accent: #b34d28; --card: #f8f4f1; --placeholder: #fff6f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171412; --fg: #f1ece8; --muted: #b0a69f; --line: #332d29; --accent: #e8916f; --card: #211c19; --placeholder: #2a211c; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site div { max-width: 44rem; margin: 0 auto; padding: 1rem; display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: baseline; }
+header.site a.brand { font-weight: 700; color: var(--fg); text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; gap: 0.6rem; align-self: center; }
+header.site a.brand img { border-radius: 8px; display: block; }
+img.hero { border-radius: 28px; display: block; margin-top: 1rem; }
+a { color: var(--accent); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 1rem 0 0.5rem; }
+h2 { font-size: 1.25rem; margin: 2.25rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+p.lead { font-size: 1.1rem; }
+p.muted, footer { color: var(--muted); font-size: 0.95rem; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+code { font-size: 0.92em; background: var(--card); border-radius: 4px; padding: 0 0.25rem; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1rem; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1.5rem; }
+.cards a { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); }
+.cards a strong { color: var(--accent); display: block; }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; }
+
+/* Help pages */
+header.site div { max-width: 52rem; }
+main.help { max-width: 52rem; }
+nav.crumb { font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
+nav.crumb a { color: var(--muted); }
+ol, ul { padding-left: 1.4rem; }
+li { margin: 0.35rem 0; }
+figure { margin: 1.25rem 0; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; display: block; background: var(--card); }
+figure.dev img { max-width: 320px; }
+figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+.pair { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+.pair figure { margin: 1rem 0; flex: 0 1 auto; }
+.pair figure.dev { flex: 0 1 220px; }
+.pair figure.dev img { max-width: 100%; }
+.note, .warn { border-left: 4px solid var(--accent); background: var(--card); padding: 0.6rem 1rem; border-radius: 0 10px 10px 0; margin: 1rem 0; }
+.warn strong:first-child, .note strong:first-child { color: var(--accent); }
+.placeholder { border: 2px dashed var(--accent); background: var(--placeholder); border-radius: 12px; padding: 1.25rem 1rem; margin: 1.25rem 0; text-align: center; color: var(--muted); }
+.placeholder strong { color: var(--accent); display: block; }
+.steps-next { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.toc { counter-reset: t; list-style: none; padding: 0; }
+.toc li { counter-increment: t; border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 0.6rem 0; }
+.toc a { display: block; padding: 0.8rem 1rem 0.8rem 3rem; text-decoration: none; color: var(--fg); position: relative; }
+.toc a::before { content: counter(t); position: absolute; left: 1rem; color: var(--accent); font-weight: 700; }
+.toc a strong { color: var(--accent); display: block; }
+kbd { font: inherit; border: 1px solid var(--line); border-radius: 5px; padding: 0 0.3rem; background: var(--card); }
+.todo { background: #ffe9a8; color: #3b2f00; border-radius: 4px; padding: 0 0.25rem; font-weight: 600; }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For makers &middot; Open Orbital help</title>
+<meta name="description" content="The motion stream, the Moon Excavator demo, the JSON Schemas, the helper for AI assistants and where the project&#x27;s own documents are.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>For makers</h1>
+<p class="lead">This page is for someone who wants to build on Open Orbital: an app that receives the cap, a recipe, or a recipe written with an AI assistant. It only points the way. The documents named here are files in the project's repository.</p>
+<div class="note">The motion stream and the AI helper are covered by automatic tests and have had little use by people so far. Please report what you find.</div>
+
+<h2>The motion stream</h2>
+<p>In own screen mode, any app on your Mac can receive the cap's six axes and the keys you give it from Open Orbital. The app can show values on the device's screen in its own blocks, and say which mode it is in. It can do nothing else: nothing it sends can press a key, open something or change a setting.</p>
+<ul>
+  <li>It is a file in your user folder (a Unix socket), not a network port. Only your user account can open it.</li>
+  <li>The app in front gets the cap. An app can also get it in the background: <strong>Apps &rsaquo; the app &rsaquo; Also in the background</strong>, off unless the app's recipe asked and you approved.</li>
+  <li>An app signed by its maker, with a recipe that names the maker's team, connects by itself. For any other program, Open Orbital asks you once and shows the program's name and path. The programs you allowed are under <strong>Settings &rsaquo; General &rsaquo; Programs that receive the cap</strong>, with <strong>Remove</strong>.</li>
+  <li>An app that drives a machine must stop by itself after 250 milliseconds without a message.</li>
+</ul>
+<p>The specification, with a small Python example, is <code>docs/motion-stream.md</code>. The recipe format for such an app (format version 2) is in <code>docs/recipes/app.md</code>. Open Orbital's own SolidCraft part uses the same stream.</p>
+
+<h2>When Open Orbital refuses a line</h2>
+<p>Open Orbital checks every line your app sends. A line it refuses does nothing and counts: 20 refused lines in 10 seconds close the connection. With a version 2 recipe, Open Orbital now says what it refused: a <code>{"t":"refused", &hellip;}</code> line with the code and the field, once for each distinct refusal, at most 16 for a connection. Read it in your client to see why a block or a mode does not arrive. <code>docs/motion-stream.md</code> has the section &ldquo;When something does not arrive&rdquo;.</p>
+
+<h2>Live blocks with tone and icon</h2>
+<p>With motion stream version 2, a live block your app fills can have a <code>tone</code> (<code>neutral</code>, <code>go</code>, <code>warn</code>, <code>alert</code> or <code>gold</code>) and an <code>icon</code> the user has installed. The tone colours the level bar, the title and the icon, and nothing else. An app can also ship <strong>one screen file for every mode</strong> (a layout file of version 2), with pulsing keys, so the keys fit each mode in one review sheet.</p>
+
+<h2>The JSON Schemas</h2>
+<p>Every file format has a JSON Schema, served from this site, so an editor or a program can check a file as you write it. The address is the schema's <code>$id</code>, for example <code>https://kdrtt.github.io/OpenOrbital/schemas/recipe-app-2.schema.json</code>. <a href="schemas/index.html">All of them are listed here.</a> A schema checks the shape. For the full check, use <code>OpenOrbital --validate-recipe &lt;file&gt;</code>.</p>
+
+<h2>The Moon Excavator demo</h2>
+<p><code>Demos/Excavator</code> is a small Mac app with an excavator on the Moon. It loads three cargo pods onto a lander's pad. <strong>Two caps drive one machine</strong>: one SpaceMouse moves the grapple, the other drives the machine and turns its cab. With one device the keyboard drives, and without a device the keyboard does both. It is a functional demo with a small game around it (a clock, a best time, stars).</p>
+<p>It shows two devices at once, all six axes of a cap, keys over the stream, live blocks with tone and icon, modes with their own screens, keys that cannot run, and one screen file for every mode with pulsing keys. It is the only demo that ships. It is not part of Open Orbital: it only speaks the motion stream.</p>
+<ul>
+  <li>Build it with Swift 6 (<code>swift run Excavator</code>, or <code>./make-app.sh</code> for the app, which its recipe needs).</li>
+  <li>In Open Orbital, in own screen mode, add the demo's recipe, its icons and its screens, then open the app and click <strong>Connect</strong>. Open Orbital asks whether &ldquo;Moon Excavator&rdquo; may receive the movement. Without the recipe it grants the movement only: the caps drive the machine, but the keys and the screen are not there.</li>
+  <li>Read <code>Demos/Excavator/README.md</code>.</li>
+</ul>
+
+<h2>AI assistants (the helper)</h2>
+<p>Open Orbital contains a small helper program that AI assistants can start. It speaks the Model Context Protocol (MCP). Through it, an assistant can read the recipe formats, check a recipe with Open Orbital's own checker and find icons, while it writes a recipe with you.</p>
+<ul>
+  <li>The helper is inside the app, in <code>Contents/Helpers/openorbital-mcp</code>. Give your assistant its full path. <code>docs/recipes/mcp.md</code> has the setup for Claude Code, Claude Desktop, Cursor, VS Code, Gemini CLI, Codex CLI and Grok Build CLI. The chat apps of ChatGPT, Grok and Gemini cannot use it.</li>
+  <li><strong>Off until you turn it on.</strong> The switch is <strong>Settings &rsaquo; General &rsaquo; AI assistants &rsaquo; Let AI assistants help</strong>. A backup never turns it on.</li>
+  <li><strong>The assistant only proposes.</strong> A proposal adds a dot to the menu-bar icon and a line to the menu. You read the review sheet and approve or refuse. Nothing is saved before you approve.</li>
+  <li><strong>It cannot</strong> install a recipe, change a setting, press a key, run an action, read a keyboard or mouse, or use the network.</li>
+  <li><strong>It can see</strong>, with the switch on: names and ids of your connected devices, your recipes, the apps you set up and their screens, and the labels you typed. It cannot see your chats, usage, music, window titles or files. <strong>Settings &rsaquo; General &rsaquo; Assistant activity</strong> lists which tools were used.</li>
+  <li><strong>Two requests ask you every time.</strong> An assistant can ask to watch one device for 10 minutes, to learn its keys. You choose the device and press <strong>Allow for 10 Minutes</strong>. It can also ask to read one app's menu shortcuts. You see the exact list first, and <strong>Send to Assistant</strong> sends it.</li>
+</ul>
+
+<h2>Contribute</h2>
+<p>A recipe, icon set, translation or screen file you made can be sent as a pull request. It goes in <code>Recipes/community/</code> once a person has read it. Check it first with <code>OpenOrbital --validate-recipe &lt;file&gt;</code>. A community recipe may <a href="recipes.html#replaces">replace a built-in app recipe</a> for the same app, with a warning on the review sheet. <code>CONTRIBUTING.md</code> has the rules, and <code>SECURITY.md</code> says what the checks protect against. Both are in the project's <a href="https://github.com/KDRTT/OpenOrbital">repository</a>. Questions: <a href="https://github.com/KDRTT/OpenOrbital/issues">GitHub Issues</a> or the <a href="https://discord.gg/8VnjCmJ9xg">Discord</a>.</p>
+
+<h2>Where to read more</h2>
+<table>
+  <thead><tr><th>File in the repository</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>docs/recipes/README.md</code></td><td>Recipes: the four kinds and the safety rules.</td></tr>
+    <tr><td><code>docs/recipes/app.md</code>, <code>device.md</code>, <code>icons.md</code>, <code>language.md</code></td><td>One guide for each kind of recipe, each with a complete example.</td></tr>
+    <tr><td><code>docs/recipes/screen.md</code>, <code>backup.md</code></td><td>Screen files and backups.</td></tr>
+    <tr><td><code>docs/recipes/mcp.md</code></td><td>The helper for AI assistants.</td></tr>
+    <tr><td><code>docs/motion-stream.md</code></td><td>The motion stream specification.</td></tr>
+    <tr><td><code>Demos/Excavator/README.md</code></td><td>The Moon Excavator demo.</td></tr>
+    <tr><td><code>Schemas/</code></td><td>JSON Schema for each file format (also <a href="schemas/index.html">on this site</a>).</td></tr>
+    <tr><td><code>CONTRIBUTING.md</code>, <code>SECURITY.md</code></td><td>How to contribute, and what the safety checks do.</td></tr>
+  </tbody>
+</table>
+<p class="steps-next">Next: <a href="troubleshooting.html">Troubleshooting</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps &middot; Open Orbital help</title>
+<meta name="description" content="The Claude, Apple Music and SolidCraft screens of Open Orbital, and how to add a screen for another app.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>Apps</h1>
+<p class="lead">Open Orbital comes with three apps built in: <strong>Claude</strong>, <strong>Music</strong> and <strong>SolidCraft</strong>. Each is a recipe with a small part of code inside Open Orbital. You can switch each one off, and you can add screens for any other app.</p>
+<p>To switch one off, use its switch in <strong>Settings &rsaquo; General &rsaquo; Recipes that come with Open Orbital &rsaquo; Apps</strong>. Off takes effect at once. Its screen, commands, blocks and menu items go. Keys that use it stay, show as unavailable, and work again when you switch it back on.</p>
+
+<h2>Claude</h2>
+<p>The Claude screen is on the <strong>V1</strong> key in own screen mode. It works with the Claude desktop app and shows:</p>
+<ul>
+  <li><strong>Recent chats.</strong> The newest chats of the Code tab, on display keys. A press opens the chat. A chat that waits for you gets a blue border and the LED ring pulses.</li>
+  <li><strong>Commands:</strong> New chat, Sidebar, Search, Send, Accept (accept the grey suggestion in the prompt box) and Stop.</li>
+  <li><strong>Voice</strong> on and off.</li>
+  <li><strong>Usage</strong> and status tiles. The usage tile shows your 5-hour or weekly limit.</li>
+</ul>
+<p>Settings are on <strong>Settings &rsaquo; Devices &rsaquo; SpaceMouse Enterprise &rsaquo; Apps &rsaquo; Claude</strong>. On its <strong>Overview</strong>: <strong>Show recent chats on keys</strong>, the <strong>Usage tile</strong> (<strong>5-Hour</strong> or <strong>Weekly</strong>; plans without a 5-hour limit always show the weekly one), and <strong>Jump to Claude</strong>. Its <strong>Cap</strong> segment has the scroll direction for tilting the cap. The menu has the same switches under <strong>Claude</strong>: <strong>Chats on the Keys</strong>, <strong>Usage: 5-Hour Limit</strong>, <strong>Usage: Weekly Limit</strong> and <strong>Pulse the Ring</strong>.</p>
+<p>The ring pulse and the usage numbers need the optional steps in the <a href="getting-started.html">setup window</a>. The setup window also shows what is missing.</p>
+<div class="warn"><strong>Fragile on purpose.</strong> The Claude screen relies on details of the Claude desktop app that are not documented: its chat metadata files, a <code>claude://</code> link and the labels in its window. An update of the Claude app can break it. Everything Claude-specific is kept in one place so it can be repaired.</div>
+<p>In <a href="modes.html">3DxWare mode</a>, the Claude commands are given to keys in the 3Dconnexion settings instead.</p>
+
+<h2>Music</h2>
+<p>The Apple Music screen is on the <strong>V2</strong> key. It shows the cover, title, artist and progress of what plays, and has <strong>Previous</strong>, <strong>Play / Pause</strong> and <strong>Next</strong>, volume down and up, and <strong>Open Music</strong>. It talks to the Music app, and macOS asks once for the Automation permission.</p>
+<p>When Music does not share the cover of a streamed track, Open Orbital asks Apple's public iTunes Search service for it, with the artist and title. See the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>SolidCraft</h2>
+<p>SolidCraft is an independent CAD app. Open Orbital's SolidCraft part has:</p>
+<ul>
+  <li><strong>View keys.</strong> Top, Front, Right, Bottom, Back, Left, Iso and Fit, through the <a href="devices.html">navigation bridge</a>.</li>
+  <li><strong>Lock rotation.</strong> The Lock key locks the view's rotation. The LED stays on while it is locked.</li>
+  <li><strong>Tool shortcuts</strong> sent to SolidCraft, also when it is behind another window: model, sketch, edit and visibility tools, such as Extrude, Fillet, Hole, Line, Rectangle, Circle, Undo, Redo, Hide/show and Save.</li>
+  <li><strong>Modes.</strong> A screen can belong to a mode of SolidCraft: Model, Sketch, Sheet Metal, Assemble or Inspect. Choose it with <strong>Mode:</strong> on the Screen and Keys pages. For the device to follow the mode, your SolidCraft must be a build that reports it. Without that, nothing changes. Keys whose command cannot start in the current mode are drawn grey.</li>
+  <li><strong>The cap.</strong> Its <strong>Cap</strong> page has the navigation switch (<strong>Move SolidCraft's view</strong>), the overall speed and the axes table. SolidCraft starts at 1.5&times; until you set a speed. See <a href="devices.html">Devices</a> for the directions the cap moves the view.</li>
+</ul>
+
+<h2>Any other app</h2>
+<p>An app without a built-in part has no live tiles. Its keys send keystrokes, media keys, links, or commands of other apps.</p>
+<ol>
+  <li>Under <strong>Settings &rsaquo; Devices &rsaquo; SpaceMouse Enterprise &rsaquo; Apps</strong>, choose <strong>Add Application&hellip;</strong> and pick the app. It appears in the list, after <strong>Any Application</strong> (which comes first, under &ldquo;For every app&rdquo;) and the built-in apps.</li>
+  <li>Click it. Its page has the bar <strong>Overview | Screen | Keys | Special | Cap</strong>. On Screen and Keys it starts empty, or as a copy of <strong>Any Application</strong>.</li>
+  <li>On <strong>Overview</strong>, choose whether it is magnetic or on request.</li>
+</ol>
+<p><strong>Remove</strong> on an added app's Overview deletes its layout. A built-in app is <strong>reset</strong> to its own screen and keys instead, and the built-in screen comes back.</p>
+<p>To teach Open Orbital the commands of an app once, and share them, write an <a href="recipes.html">app recipe</a>. An app recipe can also <a href="recipes.html#replaces">replace</a> one of the three built-in apps. The <strong>Moon Excavator</strong> demo is an example of an app that receives the cap itself: see <a href="for-makers.html">For makers</a>.</p>
+<p class="steps-next">Next: <a href="recipes.html">Recipes, backup and review</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

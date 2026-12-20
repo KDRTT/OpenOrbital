@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started &middot; Open Orbital help</title>
+<meta name="description" content="Install Open Orbital, run the setup window and answer the permission questions macOS asks.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>Get started</h1>
+<p class="lead">Open Orbital lives in the menu bar. It has no Dock icon and no main window. Everything starts from the small icon of a computer mouse at the top right of your screen.</p>
+
+<h2>Install</h2>
+<ol>
+  <li>Download the disk image from the <a href="https://github.com/KDRTT/OpenOrbital/releases/latest">latest release</a>.</li>
+  <li>Open the disk image and drag <strong>Open Orbital</strong> onto the <strong>Applications</strong> shortcut next to it. Release builds are signed and notarised by Apple, so macOS opens them normally. (A copy you build yourself without a Developer ID certificate is signed ad hoc: open it the first time with Control-click &rsaquo; Open.)</li>
+  <li>Open <strong>Open Orbital</strong> from your Applications folder.</li>
+  <li>Plug in your SpaceMouse Enterprise, directly or through a hub.</li>
+</ol>
+<p>The disk image also holds the System Settings pane. See <a href="#pane">Add the System Settings pane</a> below. The app works without it.</p>
+<p>The icon in the menu bar shows a dot when a recipe waits for your review, or when an AI assistant asks you something. See <a href="recipes.html">Recipes, backup and review</a>.</p>
+<div class="placeholder"><strong>Picture needed: menu-bar-menu.png</strong>The Open Orbital menu open, with the status line (for example &ldquo;SpaceMouse Enterprise &middot; Own screen&rdquo;), Screen, Mode, the device line, Settings&hellip; and Quit Open Orbital.</div>
+
+<h2>The setup window</h2>
+<p>The first time you start Open Orbital, a window called <strong>Set up Open Orbital</strong> opens. You can open it again at any time with <strong>Setup Guide&hellip;</strong> in the menu.</p>
+<p>It lists what the mode you use needs. Each line has a mark: a green check is in place, an orange mark needs you, and a dashed circle is optional. A button next to the line does the step, or opens the place where you do it. The window checks again every two seconds.</p>
+<table>
+  <thead><tr><th>Line</th><th>What it checks</th></tr></thead>
+  <tbody>
+    <tr><td><strong>3DxWare driver</strong></td><td>That 3Dconnexion's driver is installed. Only <a href="modes.html">3DxWare mode</a> needs it. The line shows as to do when the driver is missing, also when you only use own screen mode.</td></tr>
+    <tr><td><strong>SpaceMouse Enterprise</strong></td><td>That the device is connected.</td></tr>
+    <tr><td><strong>Accessibility permission</strong></td><td>That the keys may press shortcuts in other apps. The button is <strong>Open settings</strong>.</td></tr>
+    <tr><td><strong>Claude app</strong></td><td>That the Claude desktop app is installed. Only shown while the Claude recipe is on.</td></tr>
+    <tr><td><strong>3Dconnexion profile</strong></td><td>That Open Orbital is added in the 3Dconnexion settings. Needed for 3DxWare mode only, optional otherwise.</td></tr>
+    <tr><td><strong>Usage numbers</strong></td><td>Optional. Adds your Claude plan usage to the screen. The <strong>Install</strong> button changes a Claude Code settings file, with a backup.</td></tr>
+    <tr><td><strong>Ring pulse for Claude</strong></td><td>Optional, own screen mode only. Makes the blue LED ring pulse when a Claude chat needs you. The <strong>Install</strong> button adds hooks to a Claude Code settings file, with a backup. Your own hooks stay.</td></tr>
+  </tbody>
+</table>
+<p>The window never changes a permission or another app's settings by itself.</p>
+<div class="placeholder"><strong>Picture needed: setup-window.png</strong>The &ldquo;Set up Open Orbital&rdquo; window with a few lines green and one orange.</div>
+
+<h2>The permissions macOS asks for</h2>
+<p>macOS asks you, the first time, for each of these. Allow only what you use.</p>
+<table>
+  <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Accessibility</strong><br>System Settings &rsaquo; Privacy &amp; Security &rsaquo; Accessibility</td><td>To send keyboard shortcuts and scroll events to other apps, for the lock-the-Mac key combination, to read the usage number from the Claude window, and for the CadMouse's smooth scrolling. Without it, a key that sends a shortcut shows &ldquo;Not sent (Accessibility access missing)&rdquo;.</td></tr>
+    <tr><td><strong>Automation (Music)</strong></td><td>Asked the first time the Music screen is used. macOS shows this reason: &ldquo;Open Orbital reads what Apple Music is playing and sends play, pause, next, previous and volume to it, so you can control music from the SpaceMouse display.&rdquo;</td></tr>
+    <tr><td><strong>Input Monitoring</strong><br>System Settings &rsaquo; Privacy &amp; Security &rsaquo; Input Monitoring</td><td>Asked by <strong>Add a Device&hellip;</strong>, and when you let an AI assistant watch a device. macOS asks it for every app that reads an input device. Open Orbital listens only to the one device you pick.</td></tr>
+  </tbody>
+</table>
+<p>Two optional steps change files of another app, and only when you press <strong>Install</strong> in the setup window: Claude Code's settings file gets hooks (for the ring) and a status line (for the usage numbers). Both make a backup first, and the status line never replaces one you already have.</p>
+
+<h2>Choose a mode</h2>
+<p>A new installation starts in <strong>3DxWare mode</strong>, which needs 3Dconnexion's driver. Without the driver, or to use your own screens on the display, choose <strong>Mode &rsaquo; Own Screen</strong> in the menu. <a href="modes.html">The two modes</a> explains the difference.</p>
+
+<h2 id="pane">Add the System Settings pane</h2>
+<p>The disk image holds <code>OpenOrbital.prefPane</code> next to the app, with a short note, <em>Install the System Settings pane</em>. Double-click <code>OpenOrbital.prefPane</code>. macOS asks whether to install it for this user only, or for everyone on this Mac. Open Orbital then appears in System Settings.</p>
+<p>The pane shows the same settings pages as the app. It never touches a device: adding, reviewing and removing recipes happen in the app. The app works without the pane; it is only a second place for the same settings.</p>
+
+<h2>Start at login</h2>
+<p>Choose <strong>Start at Login</strong> in the menu, or switch it on in <strong>Settings &rsaquo; General &rsaquo; Startup</strong>.</p>
+<p class="steps-next">Next: <a href="modes.html">The two modes</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

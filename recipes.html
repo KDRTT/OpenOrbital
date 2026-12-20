@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes, backup and review &middot; Open Orbital help</title>
+<meta name="description" content="What a recipe is, how to add one, what the review sheet checks, and how to back up your settings.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>Recipes, backup and review</h1>
+<p class="lead">A <strong>recipe</strong> teaches Open Orbital something new: a device, an app, a set of icons or a language. A recipe is a small plain-text file. It is <strong>data, never code</strong>. It cannot run a script, load code, read or write files, or use the network.</p>
+<p>Some recipes come with Open Orbital: the Claude, Music and SolidCraft apps, the three devices and the English and Dutch texts. You can add more.</p>
+
+<h2>The four kinds</h2>
+<table>
+  <thead><tr><th>Kind</th><th>What it adds</th></tr></thead>
+  <tbody>
+    <tr><td><strong>App</strong></td><td>An app's name, its commands for the keys, and ready-made blocks for the screen.</td></tr>
+    <tr><td><strong>Device</strong></td><td>An input device and how to read it: its keys, cap and drawing. <a href="devices.html">Add a Device&hellip;</a> makes one for you.</td></tr>
+    <tr><td><strong>Icon set</strong></td><td>Extra icons for keys and blocks. They are only pictures, used as <code>prefix.name</code>.</td></tr>
+    <tr><td><strong>Language</strong></td><td>Translated texts. See <a href="languages.html">Languages</a>.</td></tr>
+  </tbody>
+</table>
+<p>The file ends in <code>.openorbital-recipe</code>.</p>
+
+<h2>Add a recipe</h2>
+<p>Any of these brings a recipe in. All of them end at the review sheet.</p>
+<ul>
+  <li>Double-click the file.</li>
+  <li>Drop it on the settings window or on the menu-bar icon.</li>
+  <li>Choose <strong>Add Recipe&hellip;</strong> in the menu, or on the <strong>General</strong> page.</li>
+  <li>Put it in the Recipes folder. Open the folder with <strong>Show Recipes Folder</strong> on the General page.</li>
+</ul>
+<p>A file that only lands in the Recipes folder <strong>waits and does nothing</strong>. The app never opens a sheet by itself for it. The menu-bar icon shows a dot, and the menu has a line such as &ldquo;1 recipe waits for your review&hellip;&rdquo;. On the General page it is under <strong>Waiting for you</strong>, with a <strong>Review&hellip;</strong> button. The folder is watched, so an approved recipe works without a restart.</p>
+
+<h2>The review sheet</h2>
+<p>Before anything takes effect, a sheet shows what the file is and what it does. Open Orbital writes every sentence on it. Text from the file always appears in quotes, so a file cannot write a sentence on the sheet.</p>
+<ul>
+  <li><strong>What needs your attention comes first.</strong> In orange: a keystroke sent to another app, a link, an app opened, a system action. In red: keystrokes that can run commands, for example to a terminal, a security app, a remote-control app or a delete shortcut to Finder.</li>
+  <li><strong>No default button</strong> when something needs attention. The approve button works only after a short wait: one second, two seconds when a row is red. Escape always cancels.</li>
+  <li>The buttons say what happens: <strong>Add Recipe</strong> and <strong>Don't Add</strong>, <strong>Update</strong> and <strong>Keep Current Version</strong>, <strong>Replace</strong>, <strong>Import</strong>.</li>
+  <li>Several files wait in line (&ldquo;1 of 3&rdquo;). An update shows what changed.</li>
+  <li>A file that breaks a rule is refused with a sentence that says why (&ldquo;Can't add this file&rdquo;).</li>
+  <li>A recipe that <a href="#replaces">replaces a built-in app</a> says so first, and names the built-in recipe by its own name, never one from the file: &ldquo;Replaces Music, Open Orbital's own recipe for Music. Its keys and screen take the place of the built-in ones until you switch this off.&rdquo;</li>
+</ul>
+<p>The list of risky apps is a warning, not a wall. A program that already runs as you can do more than the sheet protects against. The project's <code>SECURITY.md</code> says what the checks cover and what they do not.</p>
+<div class="placeholder"><strong>Picture needed: review-sheet.png</strong>The review sheet &ldquo;Add this recipe?&rdquo; for an example app recipe, with one orange row.</div>
+
+<h2>Manage your recipes</h2>
+<p>On <strong>Settings &rsaquo; General &rsaquo; Recipes</strong>:</p>
+<ul>
+  <li><strong>Added by you</strong> lists your recipes. Each has a switch, and a <strong>&hellip;</strong> menu with <strong>Show Details&hellip;</strong>, <strong>Show in Finder</strong>, <strong>Save a Copy&hellip;</strong> and <strong>Remove&hellip;</strong>.</li>
+  <li>A changed file of a recipe you approved waits as an <strong>update</strong>. The approved version keeps running until you decide.</li>
+  <li><strong>Remove</strong> moves the file to the Trash. Keys that used the recipe stay, show as unavailable, and work again if you add it back.</li>
+  <li><strong>Problems</strong> lists files that cannot be used, with buttons such as <strong>Put Back</strong>, <strong>Show in Finder</strong> and <strong>Move to Trash</strong>.</li>
+  <li><strong>Recipes that come with Open Orbital</strong> has a switch for each built-in app and device.</li>
+</ul>
+<p>The System Settings pane lists and switches recipes. Adding, reviewing, removing and importing open the app.</p>
+
+<h2>Backup</h2>
+<p>On the same page, under <strong>Backup</strong>:</p>
+<ul>
+  <li><strong>Export Everything&hellip;</strong> writes one file, <code>.openorbital-backup</code>, with your settings, screens, built blocks, added recipes and Claude shortcut changes.</li>
+  <li><strong>Import&hellip;</strong> shows what is in a backup, group by group, with a tick box for each. It changes nothing until you press <strong>Import</strong>. An import never approves a recipe: each one goes to the review sheet. It never removes a setting that the backup does not have.</li>
+  <li><strong>Automatic Backups&hellip;</strong> keeps the ten newest backups, made before an import, a recipe update or removal, and a settings conversion. <strong>Restore&hellip;</strong> opens one. <strong>Undo Import</strong> puts back only what the last import wrote. If a backup cannot be made first, nothing is imported.</li>
+</ul>
+<p>Names and links on your keys go into a backup as you typed them. Read it before you share it.</p>
+
+<h2 id="replaces">Replacing a built-in app</h2>
+<p>Open Orbital comes with recipes of its own for Claude, Music and SolidCraft. A recipe for one of those apps is normally <strong>set aside</strong>: the built-in recipe keeps its place. A community recipe can take its place instead, if it says so with the field <code>replaces</code> and is for the same app. A recipe for another app can never replace one.</p>
+<ul>
+  <li>The review sheet warns you first, as above.</li>
+  <li>While the new recipe is on, the built-in one is set aside. Under <strong>Recipes that come with Open Orbital</strong> its row says &ldquo;Replaced by&rdquo; and the recipe's name.</li>
+  <li>Switch the new recipe off, or remove it, and the built-in one comes back. Your screens, keys and settings for the app stay.</li>
+  <li>The built-in commands and live blocks (such as the Claude chats) are not available while a recipe replaces them. Keys that used them show as unavailable.</li>
+  <li>Only one recipe can replace a given built-in recipe at a time. A replacement can never bring a team of its own on the motion stream, and never names a built-in code part.</li>
+</ul>
+
+<h2>Screens in a file</h2>
+<p><strong>Save Screen to a File&hellip;</strong> (an app's Screen page) writes a <code>.openorbital-layout</code> file. A file of <strong>version 2</strong> holds every screen of one app, its own and one for each of the app's modes, with the blocks built for them, in one file and one review sheet. The sheet says, for each screen, &ldquo;replaces yours&rdquo; or &ldquo;new&rdquo;. An app maker can give such a file with the app, so the keys fit each mode.</p>
+<p>A screen can have <strong>pulsing keys</strong>: a tile breathes slowly between its colour and a brighter one, for the one key you should press next. At most two blocks of a screen pulse.</p>
+
+<h2>Live blocks, with colour and icon</h2>
+<p>An app recipe of format version 2 can have <strong>live blocks</strong>: blocks the app fills itself over the <a href="for-makers.html">motion stream</a> with its own title, line, number and bar. The app can also give a block a <strong>tone</strong>, a colour from a fixed set (<code>neutral</code>, <code>go</code>, <code>warn</code>, <code>alert</code>, <code>gold</code>) for its bar, title and icon, and an <strong>icon</strong> you have installed. The app never sends a colour of its own, and the number stays white.</p>
+
+<h2>Versions: what may change</h2>
+<p>Every file says which version of its format it is written in. Version 0.9.0 froze the formats. The rule for every released version is:</p>
+<ul>
+  <li>An <strong>optional field</strong> may be added within a version only if an older Open Orbital ignores it without harm: the file still loads there and does what it did, only without the new part. (<code>replaces</code> and the pulse of a tile were added this way.)</li>
+  <li><strong>Anything else gets a new version number</strong>: a field that changes what a file does, a new required field, a rule that refuses files an older version accepted. An older Open Orbital refuses such a file with &ldquo;update Open Orbital&rdquo;, and the newer one keeps reading the older version as it was.</li>
+  <li>A field is never renamed, never removed from a released version and never given a new meaning. The ids that settings and files store do not change either.</li>
+</ul>
+
+<h2>Writing a recipe</h2>
+<p>You can write one by hand, or ask an AI assistant to write it with you (see <a href="for-makers.html">For makers</a>). The guides are in the project's <code>docs/recipes/</code> folder: <code>app.md</code>, <code>device.md</code>, <code>icons.md</code>, <code>language.md</code>, <code>screen.md</code> and <code>backup.md</code>. Check a file with <code>OpenOrbital --validate-recipe &lt;file&gt;</code>. It runs the app's own checker and shows no window, and also tells you when a recipe would be set aside beside the ones that come with the app. The JSON Schemas of every format are <a href="schemas/index.html">on this site</a>.</p>
+<p>To share a recipe, send it as a pull request. It goes in <code>Recipes/community/</code> of the repository once a person has read it. <code>CONTRIBUTING.md</code> has the rules.</p>
+<p class="steps-next">Next: <a href="languages.html">Languages</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdrtt.github.io/OpenOrbital/schemas/layout-1.schema.json",
+  "title": "Open Orbital layout file, format version 1",
+  "description": "An Open Orbital layout file (.openorbital-layout), format version 1: one screen and the side keys of one device, for one app, one context of an app, or Any Application, with the built blocks it uses. It is data, never code. This schema checks the shape of the file. The app also checks these rules when a layout comes in (a file, a backup, a proposal), which a schema cannot express (also checked by the app): (1) the file is UTF-8 JSON, at most 256 KB, nested at most 16 levels deep; (2) 'device' equals the device the file is opened onto; (3) a block's keys are at most the device's count of screen keys and lie within it (1 to 12 on the SpaceMouse Enterprise), form a shape a block may have, and each screen key is covered by at most one block; (4) each key number in a block's 'actions' or 'labels' is one of that block's 'keys'; (5) in key:<shortcut>, the shortcut uses only key names the app knows; (6) an http or https link has a host; links are printable ASCII and their scheme is lower case; (7) a newer 'version' than the app knows is refused with 'update Open Orbital'; every integer is written as a JSON integer, never with a fraction or an exponent (1.0, 1e0); (8) text is refused, never cut, when it is too long or holds a character of the Unicode general categories control (Cc), format (Cf), line separator (Zl) or paragraph separator (Zp), except U+200C and U+200D (zero width non-joiner and joiner, which Persian and the Indic scripts need); the text pattern lists the format characters of the Basic Multilingual Plane, and the app also refuses the format characters outside it (such as U+E0001 and the tag characters U+E0020 to U+E007F); lengths count Unicode code points. An unknown command, block kind or layer is not refused: it loads and shows as unavailable. Layouts already stored in the user's settings are never refused. The app ignores fields it does not know.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "device"
+  ],
+  "dependentRequired": {
+    "context": [
+      "app"
+    ]
+  },
+  "properties": {
+    "format": {
+      "const": "openorbital.layout",
+      "description": "Always the text openorbital.layout."
+    },
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "The version of this file format; this schema is for version 1."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "What the screen was made for, as the settings named it, at most 80 characters.",
+      "maxLength": 80
+    },
+    "app": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.-]{1,155}$",
+      "description": "Optional bundle id of the app the screen is for; left out for Any Application."
+    },
+    "context": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,39}$",
+      "description": "Optional context (mode) of the app the screen is for; only together with app."
+    },
+    "device": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9-]{0,39}$",
+      "description": "The settingsKey of the device the screen is for, such as spaceMouseEnterprise."
+    },
+    "blocks": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/block"
+      },
+      "description": "Optional: the blocks on the screen keys, at most 64."
+    },
+    "keys": {
+      "$ref": "#/$defs/sideKeys",
+      "description": "Optional: the side keys' actions, by the device's key id, at most 128."
+    },
+    "builtBlocks": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/builtBlock"
+      },
+      "description": "Optional: the built blocks the screen uses, at most 200."
+    }
+  },
+  "$defs": {
+    "action": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(?:builtin|none|command:[A-Za-z0-9.]{1,64}|key:(?:(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)*(?:[a-z0-9=\\-\\]\\[';\\\\,/.`]|return|enter|tab|space|delete|escape|esc|left|right|up|down)|(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)+\\+)(?:@(?:front|[A-Za-z0-9.-]{1,155}))?|media:(?:playPause|next|previous|volumeUp|volumeDown|mute)|system:(?:lockMac|sleepDisplay|handBack)|layer:[A-Za-z0-9.-]{1,64}|open:(?:https?://[!-\\\"$-.0->A-\\[\\]-~]+(?:[/?#][!-\\[\\]-~]*)?|mailto:[!-%'-+\\-.0-:<->A-\\[\\]-~]+@[!-%'-+\\-.0-:<->A-\\[\\]-~]+|[A-Za-z0-9.-]{1,155}))$",
+      "description": "What a key does: builtin, none, command:<id>, key:<shortcut>[@<target>], media:<key>, system:<action>, layer:<id>, or open:<https or http link, mailto address, or bundle id>; at most 200 characters."
+    },
+    "block": {
+      "type": "object",
+      "description": "A block on the screen keys: a module's block, a one-key action block, or a block the user built.",
+      "required": [
+        "kind",
+        "keys"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.]{1,64}$",
+          "description": "action, built, or a module's block kind such as robotarm.grip; an unknown kind loads and shows as unavailable."
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "description": "The screen keys the block covers, 1 to 6 of them, numbered from 1 in reading order. The range follows the device: 1 to 12 for the SpaceMouse Enterprise, the only device with a screen in this version; a device with more keys will come with a new version of this format."
+        },
+        "actions": {
+          "type": "object",
+          "description": "Optional: a key's own action, by its key number written as text.",
+          "propertyNames": {
+            "pattern": "^(?:[1-9]|1[0-2])$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "description": "Optional: a key's own label, 1 to 24 characters, by its key number written as text.",
+          "propertyNames": {
+            "pattern": "^(?:[1-9]|1[0-2])$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "A label shown on the key.",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "built": {
+          "$ref": "#/$defs/builtBlock",
+          "description": "The built block's definition; required for kind built and only allowed there."
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "built"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "built"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "built"
+          ]
+        }
+      }
+    },
+    "builtBlock": {
+      "type": "object",
+      "description": "A block the user built: its picture, text, tile and what it does. A field left out takes the app's default.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^b-[a-z0-9]{1,16}$",
+          "description": "The built block's stable id: b- and 1 to 16 lower-case letters or digits."
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+          "description": "Its name in the user's block library, 1 to 40 characters.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.-]{1,155}$",
+          "description": "Optional bundle id of the app it is for; left out for any app."
+        },
+        "size": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "How many screen keys in a row it covers: 1, 2 or 3."
+        },
+        "icon": {
+          "type": "object",
+          "description": "The block's picture.",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^(?:none|letters:[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]{1,3}|line:(?:[a-z][a-z0-9]{0,23}\\.)?[a-z0-9-]{1,60})$",
+              "description": "none, letters:<1 to 3 characters>, or line:<icon name> (a built-in icon, or <prefix>.<name> of an icon set)."
+            },
+            "weight": {
+              "enum": [
+                "thin",
+                "regular",
+                "bold"
+              ],
+              "description": "How thick the icon's lines are."
+            },
+            "size": {
+              "type": "number",
+              "minimum": 12,
+              "maximum": 44,
+              "description": "The icon's size in device pixels, 12 to 44."
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The icon's colour as #RRGGBB."
+            }
+          }
+        },
+        "text": {
+          "type": "object",
+          "description": "The block's label.",
+          "properties": {
+            "label": {
+              "type": "string",
+              "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+              "description": "The label on the key, at most 24 characters.",
+              "maxLength": 24
+            },
+            "size": {
+              "enum": [
+                "small",
+                "medium",
+                "large"
+              ],
+              "description": "The label's size."
+            },
+            "bold": {
+              "type": "boolean",
+              "description": "True for a bold label."
+            },
+            "place": {
+              "enum": [
+                "below",
+                "beside",
+                "textOnly"
+              ],
+              "description": "Where the label goes: below the icon, beside it, or alone."
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The label's colour as #RRGGBB."
+            }
+          }
+        },
+        "tile": {
+          "type": "object",
+          "description": "The key's background.",
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The tile's colour as #RRGGBB."
+            },
+            "outline": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "The outline's width in device pixels, 0 to 3."
+            },
+            "outlineColour": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The outline's colour as #RRGGBB."
+            },
+            "corners": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16,
+              "description": "The corner radius in device pixels, 0 to 16."
+            },
+            "pulse": {
+              "type": "boolean",
+              "description": "The tile breathes slowly between its background and a brighter one, mixed toward the icon colour (added 2026-12-20; an older Open Orbital ignores it and draws the tile steadily). At most 2 tiles of one screen may pulse (also checked by the app). With the Mac's Reduce motion on, the brighter colour is drawn steadily."
+            }
+          }
+        },
+        "behaviour": {
+          "type": "object",
+          "description": "What the block does.",
+          "properties": {
+            "action": {
+              "$ref": "#/$defs/action",
+              "description": "What a press does."
+            },
+            "pressed": {
+              "enum": [
+                "fill",
+                "outline",
+                "none"
+              ],
+              "description": "What a press looks like on the device."
+            },
+            "active": {
+              "enum": [
+                "never",
+                "appInFront",
+                "musicPlaying"
+              ],
+              "description": "When the block shows as active."
+            }
+          }
+        }
+      }
+    },
+    "sideKeys": {
+      "type": "object",
+      "maxProperties": 128,
+      "description": "Optional: the side keys' actions, by the device's key id (esc, fit, …), at most 128.",
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/action"
+      }
+    }
+  }
+}

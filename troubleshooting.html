@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting &middot; Open Orbital help</title>
+<meta name="description" content="Fixes for common problems in Open Orbital: device not found, the driver not coming back, permissions, keys that say an app is not running and more.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>Troubleshooting</h1>
+<p class="lead">If your problem is not here, see <a href="support.html">Support</a>. The top of the menu shows the last problem, in plain words. Read that line first.</p>
+
+<h2>The menu says &ldquo;No device connected&rdquo;</h2>
+<p>Open Orbital does not see a SpaceMouse. With no SpaceMouse Enterprise plugged in, own screen mode does not start, and 3Dconnexion's helper is left alone. Unplugging the Enterprise while own screen mode runs ends it at once and hands the device back. Plug it in directly or through a hub, and try another port or cable. The setup window shows whether the <strong>SpaceMouse Enterprise</strong> line is green. A device whose recipe is switched off is left alone: check <strong>Settings &rsaquo; General &rsaquo; Recipes that come with Open Orbital &rsaquo; Devices</strong>.</p>
+
+<h2>&ldquo;Own Screen&rdquo; is greyed out in the Mode menu</h2>
+<p>The SpaceMouse Enterprise recipe is switched off. Switch it on in <strong>Settings &rsaquo; General &rsaquo; Recipes that come with Open Orbital &rsaquo; Devices</strong>, or on the device's <strong>Device</strong> tab. Then choose <strong>Mode &rsaquo; Own Screen</strong> yourself. Switching the recipe back on does not start own screen mode by itself.</p>
+
+<h2>Own screen mode does not start</h2>
+<p>The menu shows &ldquo;Own mode could not start&rdquo; and a reason. Open Orbital then goes back to 3DxWare mode.</p>
+<ul>
+  <li><strong>&ldquo;3DconnexionHelper would not quit, so the screen is still taken.&rdquo;</strong> Quit 3Dconnexion's helper yourself (it is called <code>3DconnexionHelper</code> in Activity Monitor), then choose <strong>Mode &rsaquo; Own Screen</strong> again.</li>
+  <li><strong>&ldquo;cannot open the device&rdquo;.</strong> Other software holds the device. Open Orbital tries for about five seconds. Quit the other software, or unplug the device and connect it again.</li>
+  <li><strong>&ldquo;the screen stopped answering&rdquo;.</strong> Check the cable and the hub, and choose <strong>Mode &rsaquo; Own Screen</strong> again.</li>
+</ul>
+
+<h2>The 3Dconnexion driver does not come back</h2>
+<p>When you leave own screen mode, Open Orbital starts <code>3DconnexionHelper</code> again and checks that it runs. If that fails, the menu says one of:</p>
+<ul>
+  <li><strong>&ldquo;3DconnexionHelper did not start again. Open it from Applications.&rdquo;</strong> Open <code>3DconnexionHelper</code> from your Applications folder yourself.</li>
+  <li><strong>&ldquo;3DconnexionHelper is not running and could not be started. Is 3DxWare installed?&rdquo;</strong> or <strong>&ldquo;3DxWare driver not found. Install it from 3dconnexion.com and restart the Mac.&rdquo;</strong> The driver is not installed, or not fully. Install it from 3Dconnexion's website and restart the Mac.</li>
+</ul>
+<p>A new installation starts in 3DxWare mode. Without the driver, that cannot start. Choose <strong>Mode &rsaquo; Own Screen</strong>, which needs no driver.</p>
+<p>If Open Orbital crashes or is force-quit in the middle of own screen mode, a small watchdog that started with own screen mode opens the helper again, and the next launch of Open Orbital does too. If that has not happened, open <code>/Applications/3DconnexionHelper.app</code> yourself, or log out and in.</p>
+
+<h2>3DxWare mode: the Claude commands are not in the 3Dconnexion settings</h2>
+<p>The profile must be added in 3Dconnexion's own settings: <strong>Configure &rsaquo; Add Application&hellip;</strong>, pick Open Orbital. &ldquo;Exported Commands&rdquo; only exists for profiles added that way. The Claude commands show while the Claude desktop app is in front. See <a href="modes.html">The two modes</a>.</p>
+
+<h2>A key does nothing, or says &ldquo;Not sent (Accessibility access missing)&rdquo;</h2>
+<p>Open Orbital has no Accessibility permission. Open <strong>System Settings &rsaquo; Privacy &amp; Security &rsaquo; Accessibility</strong> and switch Open Orbital on. The <strong>Tools</strong> tab of the device has a <strong>Grant Access&hellip;</strong> button. The same permission is behind &ldquo;Not locked (Accessibility access missing)&rdquo;, the lock-the-Mac key pair and the CadMouse's smooth scrolling.</p>
+
+<h2>A key says an app &ldquo;isn't running&rdquo;</h2>
+<p>A command of Claude or Music always goes to that app, also when another app is in front. Open the app it names. A keystroke key says &ldquo;No app in front&rdquo; when no app can receive it.</p>
+
+<h2>A key is grey, or says &ldquo;This key's action can't be used&rdquo; or &ldquo;Unknown command&rdquo;</h2>
+<p>The key uses a command of a recipe that is switched off, removed or not loaded. The key stays as you set it. Switch the recipe back on, or add it again, and the key works again. <strong>General &rsaquo; Recipes</strong> says which recipe it needs.</p>
+
+<h2>The Claude screen has no chats, or the usage tile shows dashes</h2>
+<ul>
+  <li>The Claude desktop app must be installed. The Claude screen reads details of that app that are not documented, so an update of Claude can break it.</li>
+  <li><strong>Show recent chats on keys</strong> must be on (Apps &rsaquo; Claude).</li>
+  <li>Usage numbers come from the Claude window (needs Accessibility) or from Claude Code's status line. The status line is optional: use <strong>Install</strong> next to <strong>Usage numbers</strong> in the <a href="getting-started.html">setup window</a>, then use Claude Code in a terminal once. If you already have your own status line, nothing is changed. The setup window says how to share the numbers from yours.</li>
+</ul>
+
+<h2>The ring does not pulse when a chat waits</h2>
+<p>Own screen mode only. Install <strong>Ring pulse for Claude</strong> in the setup window, and keep <strong>Pulse the Ring</strong> on in the Claude menu. To remove the hooks again, use <strong>Remove the Claude Code hooks</strong> at the end of the General page.</p>
+
+<h2>The Music screen is empty or has no cover</h2>
+<p>Allow Open Orbital to control Music: <strong>System Settings &rsaquo; Privacy &amp; Security &rsaquo; Automation</strong>. For a streamed track that Music does not share a cover for, Open Orbital asks Apple's iTunes Search service. When no result matches the artist and title, no cover shows. A wrong cover is never shown.</p>
+
+<h2>The cap moves the pointer, or SolidCraft's view does not move</h2>
+<ul>
+  <li>The mode must be <strong>Own Screen</strong>. SolidCraft's Cap page says &ldquo;Needs own screen mode&rdquo; otherwise.</li>
+  <li><strong>Move SolidCraft's view</strong> must be on in Open Orbital (Apps &rsaquo; SolidCraft &rsaquo; Cap), and <strong>Navigate with a device app on this computer</strong> on in SolidCraft. After changing the first, restart own screen mode.</li>
+  <li>The view link runs only while the SpaceMouse is really held. If macOS refused to let Open Orbital hold it, the menu and the settings say so.</li>
+  <li>SolidCraft must have the cap: be in front, be locked onto, or <strong>Keep the cap on SolidCraft</strong> in the app's Overview. In another app, the cap does its own job.</li>
+  <li>The status says &ldquo;Waiting for SolidCraft&rdquo; or &ldquo;Not running&rdquo;: start SolidCraft.</li>
+  <li>A movement goes the wrong way? Use <strong>Reverse</strong> in the <strong>Axes</strong> table.</li>
+  <li>The view feels sluggish or too fast? SolidCraft starts at 1.5&times; until you set an overall speed. Set one on the Cap page.</li>
+  <li>Your SolidCraft is older? Keep <strong>Also for older versions of SolidCraft</strong> on.</li>
+</ul>
+
+<h2>The SpaceMouse Wireless shows as connected, but it is off</h2>
+<p>This is normal. The Universal Receiver shows as connected even when the SpaceMouse is switched off.</p>
+
+<h2>The menu says the SpaceMouse Wireless's receiver is &ldquo;not ready&rdquo;</h2>
+<p>Unplug the receiver and plug it in again.</p>
+
+<h2>The menu says the receiver &ldquo;was left alone&rdquo;</h2>
+<p>The interface Open Orbital would hold also looks like a mouse or a keyboard, so it is not held, and the cap may also move the pointer. Please send the <code>receiver page 0xFF00 &hellip; seize check</code> line from the Console app with an <a href="https://github.com/KDRTT/OpenOrbital/issues">issue</a>.</p>
+
+<h2>The CadMouse does not scroll smoothly</h2>
+<p>Turn off <strong>Smart Scrolling</strong> in the 3Dconnexion settings (the <strong>Scrolling</strong> tab shows a warning with an <strong>Open 3Dconnexion&hellip;</strong> button when it is on), and give Open Orbital the Accessibility permission. Check that the app you scroll in is not under <strong>Excluded applications</strong>.</p>
+
+<h2>A recipe I added does nothing</h2>
+<ul>
+  <li>A file in the Recipes folder waits for your review. Open <strong>General &rsaquo; Recipes &rsaquo; Waiting for you</strong> and press <strong>Review&hellip;</strong>.</li>
+  <li><strong>Problems</strong> on the same page says when a file cannot be read, is set aside because it clashes with another recipe or a built-in one, or was changed after you approved it. The review sheet says why a file was refused.</li>
+  <li>An update of a recipe waits too. The approved version runs until you choose <strong>Update</strong>.</li>
+</ul>
+
+<h2>A device is greyed out in Add a Device</h2>
+<p>Each greyed device has a reason under it. Keyboards, keypads, mice, pens, touch surfaces, security keys, Apple devices and devices that send text are never added. A device that already works with Open Orbital is listed as such. A 3Dconnexion device is left to 3DxWare while 3DxWare runs. Over Bluetooth, some devices cannot be identified: try a USB cable.</p>
+
+<h2>The settings say &ldquo;Open Orbital is not running&rdquo;</h2>
+<p>You opened the settings from the System Settings pane while the app is closed. Changes are saved and take effect when it starts. Press <strong>Launch</strong>.</p>
+
+<h2>Everything is greyed in the settings</h2>
+<p>The settings were saved by a newer Open Orbital. This older version reads them and writes nothing, and says so at the top. Update Open Orbital.</p>
+
+<h2>Nothing works while my Mac is locked</h2>
+<p>That is on purpose. Devices are blocked while the Mac is locked, and no special action unlocks it.</p>
+<p class="steps-next">Still stuck? <a href="support.html">Support</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &middot; Open Orbital help</title>
+<meta name="description" content="How to report a problem with Open Orbital, and what to include.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>Support</h1>
+<p class="lead">Stuck, or found something that looks wrong? Start with <a href="troubleshooting.html">Troubleshooting</a>. If your answer is not there, report it.</p>
+
+<h2>Report a problem</h2>
+<p>Open an issue on the project's GitHub page: <a href="https://github.com/KDRTT/OpenOrbital/issues">github.com/KDRTT/OpenOrbital/issues</a>. Questions and bugs both go there. GitHub Discussions are not used.</p>
+<p>You can also ask in the community <a href="https://discord.gg/8VnjCmJ9xg">Discord</a>.</p>
+<p>Please say:</p>
+<ul>
+  <li>your macOS version, and the Open Orbital version (<strong>About Open Orbital</strong> in the menu);</li>
+  <li>which device you use, and which mode runs (the top line of the menu, for example &ldquo;SpaceMouse Enterprise &middot; Own screen&rdquo;);</li>
+  <li>what you did, what you expected and what happened;</li>
+  <li>the problem line at the top of the menu, if there is one;</li>
+  <li>whether 3Dconnexion's driver is installed;</li>
+  <li>for a SpaceMouse Wireless whose menu says the receiver &ldquo;was left alone&rdquo;: the <code>receiver page 0xFF00 &hellip; seize check</code> line from the Console app.</li>
+</ul>
+<p>Do not post private things. The recipe or screen file you used is welcome, but read it first. Names and links on your keys are in it as you typed them.</p>
+
+<h2>A key log, for a key problem</h2>
+<p>For a problem with the device's keys, the project may ask you for a key log. You make one in Terminal with <code>defaults write com.kdrtt.openorbital debugKeys -bool true</code>, then restart own screen mode. The app writes every press of the device's keys to <code>keys.log</code> in <code>~/Library/Application Support/OpenOrbital/</code>. Switch it off again with <code>defaults delete com.kdrtt.openorbital debugKeys</code>. Look at the file before you send it.</p>
+
+<h2>A security problem</h2>
+<p>Do not post it in a public issue. Report it privately through GitHub's private vulnerability reporting: <a href="https://github.com/KDRTT/OpenOrbital/security/advisories/new">report a vulnerability</a>. Please say what you found and what it lets someone do, the steps to repeat it, and the versions of Open Orbital and macOS. The maintainer works on this alone and in spare time: expect an answer in about a week. The project's <code>SECURITY.md</code> says what the app does and does not protect you from.</p>
+
+<h2>Behaviour in the community</h2>
+<p>The project has a short <code>CODE_OF_CONDUCT.md</code>. To report a problem with how someone behaved, write to <a href="mailto:OpenOrbital@icloud.com">OpenOrbital@icloud.com</a>. Reports are read by the maintainer and kept private. Do not use a public issue for a conduct report.</p>
+
+<h2>Not 3Dconnexion, Anthropic or Apple</h2>
+<p>Open Orbital is an independent project. Do not ask 3Dconnexion, Anthropic or Apple for help with it.</p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two modes &middot; Open Orbital help</title>
+<meta name="description" content="Own screen mode and 3DxWare mode: what each does, how to switch, and how the device is handed back to 3Dconnexion&#x27;s driver.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>The two modes</h1>
+<p class="lead">Open Orbital can work in two ways with a SpaceMouse Enterprise. In <strong>own screen mode</strong> it draws the display and reads the keys itself. In <strong>3DxWare mode</strong> it works through 3Dconnexion's driver. Only one mode runs at a time.</p>
+
+<table>
+  <thead><tr><th></th><th>Own screen mode</th><th>3DxWare mode</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Who draws the display</strong></td><td>Open Orbital, over USB. The display is 640 &times; 150 pixels.</td><td>3Dconnexion's driver.</td></tr>
+    <tr><td><strong>Needs the driver</strong></td><td>No.</td><td>Yes.</td></tr>
+    <tr><td><strong>What you get</strong></td><td>Your own screens and keys for any app, the Claude and Music screens, the LED ring, special actions, SolidCraft navigation, the motion stream.</td><td>A &ldquo;Claude&rdquo; command set that you give to keys in the 3Dconnexion settings. It is there while the Claude desktop app is in front.</td></tr>
+    <tr><td><strong>The 3Dconnexion helper</strong></td><td>Quit while this mode runs. Started again when you hand back.</td><td>Running.</td></tr>
+  </tbody>
+</table>
+
+<h2>Own screen mode</h2>
+<p>Open Orbital quits <code>3DconnexionHelper</code> (the driver's background helper) and talks to the device directly. It draws the display, reads the keys and the cap, and drives the LED ring.</p>
+<ul>
+  <li>The <strong>V1</strong> key shows the Claude screen, <strong>V2</strong> the Apple Music screen. See <a href="apps.html">Apps</a>.</li>
+  <li>Tilting the cap scrolls the app in front.</li>
+  <li>The <strong>Lock</strong> key holds the device on the app in front. See <a href="screens-and-keys.html">Screens and keys</a>.</li>
+  <li>While the <em>Move SolidCraft's view</em> setting is on (it is on at first), Open Orbital holds each SpaceMouse exclusively. The cap then moves SolidCraft's view and never the pointer. Without the hold, macOS would also turn the cap into pointer movement. Leaving own screen mode lets go. See <a href="devices.html">Devices</a>.</li>
+  <li>Nothing works while the Mac is locked.</li>
+</ul>
+
+<h2>3DxWare mode</h2>
+<p>Open Orbital uses 3Dconnexion's Navigation Library, the part of the driver made for apps. While the Claude desktop app is in front, it opens a session, publishes a command set called <strong>Claude</strong> and claims the device. When Claude goes to the back, it closes the session. The 3Dconnexion settings and System Settings may come to the front without closing it.</p>
+<p>The commands are <strong>New chat</strong>, <strong>Sidebar</strong>, <strong>Search</strong>, <strong>Send</strong>, <strong>Accept</strong>, <strong>Stop</strong>, <strong>Lock display</strong> and a <strong>Usage</strong> tile.</p>
+<h3>Give keys the commands</h3>
+<ol>
+  <li>Open the 3Dconnexion settings. Choose <strong>Configure &rsaquo; Add Application&hellip;</strong> and pick Open Orbital. The profile must be made this way. &ldquo;Exported Commands&rdquo; only exists for profiles you add yourself.</li>
+  <li>On the <strong>Buttons</strong> tab, choose a key, set <strong>Mapping</strong> to <strong>Exported Commands</strong> and pick a command.</li>
+  <li>Bring Claude to the front. The labels and icons show on the display.</li>
+</ol>
+<p>Open Orbital never writes 3Dconnexion's files. You make the assignments in 3Dconnexion's own settings.</p>
+
+<h2>Switch modes</h2>
+<ul>
+  <li>In the menu: <strong>Mode &rsaquo; Own Screen</strong> or <strong>Mode &rsaquo; 3DxWare</strong>. The check mark shows the mode that runs. The top line of the menu names it too, for example &ldquo;SpaceMouse Enterprise &middot; Own screen&rdquo;.</li>
+  <li>In the settings: <strong>Settings &rsaquo; Devices &rsaquo; SpaceMouse Enterprise &rsaquo; Device</strong>, where the mode is chosen.</li>
+  <li>With a key: a key can run the <strong>Hand back</strong> action, which switches to 3DxWare mode. See special actions in <a href="screens-and-keys.html">Screens and keys</a>.</li>
+</ul>
+<p>The mode you choose is remembered. A change of the <em>Move SolidCraft's view</em> setting applies the next time own screen mode starts.</p>
+<div class="note">While 3DxWare mode runs, an app's Screen, Keys, Special and Cap pages show a notice. Your changes there are saved, and they work in own screen mode. The notice has a <strong>Use Own Screen</strong> button.</div>
+
+<h2>What Open Orbital does to your Mac and your device</h2>
+<p>Own screen mode takes the device from 3Dconnexion's driver, so it is careful to give it back.</p>
+<ul>
+  <li><strong>The helper is started again on every way out.</strong> Own screen mode quits <code>3DconnexionHelper</code> while it runs, and starts it again when you hand back, when you quit (also in the middle of a mode switch: a quit waits at most 20 seconds for the hand-back), when you log out, and on Ctrl-C or <code>kill</code>. Every exit checks that the helper runs.</li>
+  <li><strong>After a crash or a Force Quit</strong>, a small watchdog that starts with own screen mode opens the helper again, and the next launch of Open Orbital does too. Both act only while a flag file (<code>~/Library/Application Support/OpenOrbital/helper-released</code>) says the helper was quit and not started again.</li>
+  <li><strong>With no SpaceMouse Enterprise plugged in</strong>, own screen mode does not start, and the helper is left alone.</li>
+  <li><strong>Unplugging the SpaceMouse Enterprise ends own screen mode at once</strong> and hands back.</li>
+  <li><strong>It holds a SpaceMouse</strong> (and the SpaceMouse Wireless's receiver) only while SolidCraft's view link is on in own screen mode, so the cap does not also move the pointer. Every exit lets go. If macOS refuses, the menu says so. A receiver whose interface looks like a mouse or a keyboard is never held.</li>
+  <li><strong>It never resets a device</strong> and never claims a device's HID interface over USB. Devices you add from a recipe are only listened to, never written to.</li>
+  <li><strong>It never writes 3DxWare's settings files.</strong> You make assignments in 3Dconnexion's own settings.</li>
+</ul>
+<p>Own screen mode talks to the device with a USB protocol that was worked out by observation. 3Dconnexion has not approved it. Use it at your own risk.</p>
+
+<h2>How the device goes back to 3Dconnexion's driver</h2>
+<p>Every way out of own screen mode starts <code>3DconnexionHelper</code> again (from <code>/Applications</code>, when it is installed) and checks that it runs.</p>
+<ul>
+  <li><strong>You switch to 3DxWare mode.</strong> Own screen mode stops, the helper starts, and 3DxWare mode begins.</li>
+  <li><strong>You quit Open Orbital in own screen mode.</strong> It hands the device back first. If the helper does not start, the menu says &ldquo;3DconnexionHelper did not start again. Open it from Applications.&rdquo;</li>
+  <li><strong>Own screen mode cannot start, or stops by itself</strong> (for example when the screen stops answering, or you unplug the device). Open Orbital goes back to 3DxWare mode and shows why: &ldquo;Own mode stopped (&hellip;); back to 3DxWare.&rdquo;</li>
+  <li><strong>The SpaceMouse Enterprise recipe is switched off.</strong> Open Orbital leaves the device to 3DxWare. See <a href="recipes.html">Recipes</a>.</li>
+  <li><strong>Open Orbital crashes or is force-quit.</strong> The watchdog and the next launch start the helper (see above).</li>
+</ul>
+<p><strong>Recover by hand:</strong> open <code>/Applications/3DconnexionHelper.app</code>, or log out and in. If the menu says the SpaceMouse Wireless's receiver is not ready, unplug it and plug it in again. More in <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<p class="steps-next">Next: <a href="screens-and-keys.html">Screens and keys</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Schemas &middot; Open Orbital help</title>
+<meta name="description" content="The JSON Schemas for Open Orbital recipes, screen files and backups.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="../index.html"><img src="../logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="../index.html">Help</a>
+  <a href="../support.html">Support</a>
+  <a href="../privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="../index.html">Help</a></nav>
+<h1>JSON Schemas</h1>
+<p class="lead">These are the JSON Schemas for the files Open Orbital reads. A schema checks the shape of a file. The app also runs checks that a schema cannot say, so use <code>OpenOrbital --validate-recipe &lt;file&gt;</code> for the full check. How to write each file is on <a href="../recipes.html">Recipes</a> and <a href="../for-makers.html">For makers</a>.</p>
+<p>Each file's <code>$id</code> is its address on this site, so a program can fetch a schema from here.</p>
+<table>
+  <thead><tr><th>File</th><th>What it checks</th></tr></thead>
+  <tbody>
+  <tr><td><a href="backup-1.schema.json"><code>backup-1.schema.json</code></a></td><td>A backup (<code>.openorbital-backup</code>)</td></tr>
+  <tr><td><a href="layout-1.schema.json"><code>layout-1.schema.json</code></a></td><td>A screen file, version 1 (<code>.openorbital-layout</code>): one screen of one app</td></tr>
+  <tr><td><a href="layout-2.schema.json"><code>layout-2.schema.json</code></a></td><td>A screen file, version 2: every screen of one app, in one file</td></tr>
+  <tr><td><a href="recipe-app-1.schema.json"><code>recipe-app-1.schema.json</code></a></td><td>App recipe, version 1</td></tr>
+  <tr><td><a href="recipe-app-2.schema.json"><code>recipe-app-2.schema.json</code></a></td><td>App recipe, version 2: for an app that receives the cap over the motion stream</td></tr>
+  <tr><td><a href="recipe-device-1.schema.json"><code>recipe-device-1.schema.json</code></a></td><td>Device recipe, version 1</td></tr>
+  <tr><td><a href="recipe-icons-1.schema.json"><code>recipe-icons-1.schema.json</code></a></td><td>Icon set recipe, version 1</td></tr>
+  <tr><td><a href="recipe-language-1.schema.json"><code>recipe-language-1.schema.json</code></a></td><td>Language recipe, version 1</td></tr>
+  </tbody>
+</table>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

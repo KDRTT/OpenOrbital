@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdrtt.github.io/OpenOrbital/schemas/recipe-app-1.schema.json",
+  "title": "Open Orbital app recipe, format version 1",
+  "description": "An Open Orbital app recipe, format version 1: it tells the app about one macOS app, its commands and its ready-made blocks for the keys and screen of an input device. A recipe is data, never code. This schema checks the shape of the file. The app also checks these rules, which a schema cannot express: (1) the file is UTF-8 JSON, at most 2 MB, nested at most 16 levels deep; (2) every command id and every block kind starts with '<module>.', where <module> is the value of 'module'; (3) the id of a recipe does not start with 'openorbital.' (reserved for recipes built into the app); (4) command ids and block kinds are unique within the recipe and across all loaded recipes (the second one is refused); (5) a block's 'keys' has entries only for sizes listed in its 'sizes'; (6) every command id in 'keys' is a command of this same recipe; (7) a block without 'keys' is drawn by the provider, so the recipe needs a 'provider'; (8) 'callsForUser' is allowed only together with 'provider'; (9) a newer formatVersion than the app knows is refused with 'update Open Orbital'; every integer is written as a JSON integer, never with a fraction or an exponent (1.0, 1e0); (10) text is refused, never cut, when it is too long or holds a character of the Unicode general categories control (Cc), format (Cf), line separator (Zl) or paragraph separator (Zp), except U+200C and U+200D (zero width non-joiner and joiner, which Persian and the Indic scripts need); the text pattern lists the format characters of the Basic Multilingual Plane, and the app also refuses the format characters outside it (such as U+E0001 and the tag characters U+E0020 to U+E007F); lengths count Unicode code points. Besides the header, only 'app' and 'module' are required: summary and detail default to empty text, commands and blocks to empty lists. The app ignores fields it does not know.",
+  "type": "object",
+  "required": [
+    "format",
+    "kind",
+    "formatVersion",
+    "id",
+    "name",
+    "app",
+    "module"
+  ],
+  "dependentRequired": {
+    "callsForUser": [
+      "provider"
+    ]
+  },
+  "properties": {
+    "format": {
+      "const": "openorbital.recipe",
+      "description": "Always the text openorbital.recipe."
+    },
+    "kind": {
+      "const": "app",
+      "description": "The kind of recipe: app for this file format."
+    },
+    "formatVersion": {
+      "const": 1,
+      "description": "The version of this file format; this schema is for version 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+      "description": "The recipe's own id: lower-case letters, digits, dots and hyphens, 1 to 64 characters; it must not start with openorbital."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The name shown to the user, 1 to 80 characters.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Your own version text for the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Who wrote the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The licence of the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "app": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.-]{1,155}$",
+      "description": "The bundle id of the macOS app this recipe is for, such as com.example.robotarm."
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]{0,23}$",
+      "description": "A short lower-case name for the recipe's module; every command id and block kind starts with this name and a dot. Never action or built (the screen's own blocks); a recipe that is not one of the app's own (an id not starting with openorbital.) may not use claude, music, solidcraft or openorbital either.",
+      "not": {
+        "enum": [
+          "action",
+          "built"
+        ]
+      }
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Optional; what the module gives the device, in a few words, at most 120 characters.",
+      "maxLength": 120
+    },
+    "detail": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Optional; one line under the app's name in the settings, at most 120 characters.",
+      "maxLength": 120
+    },
+    "provider": {
+      "type": "string",
+      "description": "Optional name of a part built into the app that supplies live data (claude, music or solidcraft); an unknown name is allowed and the provider parts then do nothing.",
+      "pattern": "^[a-z][a-z0-9]{0,23}$"
+    },
+    "callsForUser": {
+      "type": "boolean",
+      "description": "Optional; true when the app calls for the user's attention, only allowed together with a provider."
+    },
+    "replaces": {
+      "type": "string",
+      "pattern": "^openorbital\\.[a-z0-9.-]{1,52}$",
+      "description": "Optional: the id of a recipe that comes with the app (such as openorbital.music) that this recipe replaces while it is switched on. The app must be that recipe's app; the app checks that the id is one of its own app recipes. A replacing recipe never names a built-in provider (claude, music, solidcraft)."
+    },
+    "screen": {
+      "type": "object",
+      "description": "Optional: the module's own screen and the key that shows it by default.",
+      "required": [
+        "layer",
+        "key"
+      ],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.-]{1,64}$",
+          "description": "The id of the layer that is the module's screen: letters, digits, dots and hyphens, 1 to 64 characters."
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^V[1-3]$",
+          "description": "The device key that shows the screen by default: V1, V2 or V3."
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "maxItems": 200,
+      "description": "Optional; the commands the app offers for a key, at most 200.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "symbol",
+          "run"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9.]{1,64}$",
+            "description": "The command's stable id, starting with the module name and a dot; it is stored in users' settings and never changes."
+          },
+          "label": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "The name shown to the user, 1 to 40 characters.",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[a-z0-9.]{1,80}$",
+            "description": "The name of an SF Symbol shown in the settings, such as square.and.pencil."
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^([a-z][a-z0-9]{0,23}\\.)?[a-z0-9-]{1,60}$",
+            "description": "Optional icon drawn on the device's screen: the name of an icon built into the app, or <prefix>.<name> for an icon of an icon set (pattern widened 2026-12-13 for stage B)."
+          },
+          "hint": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "Optional very short text for the screen, 1 to 6 characters.",
+            "maxLength": 6,
+            "minLength": 1
+          },
+          "run": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^(?:provider(?::[A-Za-z0-9.]{1,64})?|key:(?:(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)*(?:[a-z0-9=\\-\\]\\[';\\\\,/.`]|return|enter|tab|space|delete|escape|esc|left|right|up|down)|(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)+\\+)(?:@(?:front|[A-Za-z0-9.-]{1,155}))?|media:(?:playPause|next|previous|volumeUp|volumeDown|mute)|open:(?:https://[!-\\\"$-.0->A-\\[\\]-~]+(?:[/?#][!-\\[\\]-~]*)?|[A-Za-z0-9.-]{1,155})|system:(?:lockMac|sleepDisplay|handBack))$",
+            "description": "What the key does: provider, provider:<verb>, key:<shortcut>[@<target>], media:<key>, open:<https link or bundle id> or system:<action>."
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "maxItems": 50,
+      "description": "Optional; the ready-made blocks the user can put on the screen keys, at most 50.",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "symbol",
+          "sizes"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9.]{1,64}$",
+            "description": "The block's stable kind, starting with the module name and a dot."
+          },
+          "label": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "The name shown to the user, 1 to 40 characters.",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[a-z0-9.]{1,80}$",
+            "description": "The name of an SF Symbol shown in the settings."
+          },
+          "sizes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                6
+              ]
+            },
+            "description": "How many screen keys the block can cover: 1, 2, 3 or 6."
+          },
+          "keys": {
+            "type": "object",
+            "description": "Optional: for a size, the command ids that fill the block's keys, in reading order (left to right, top row first).",
+            "propertyNames": {
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "6"
+              ]
+            },
+            "properties": {
+              "1": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9.]{1,64}$"
+                },
+                "description": "Exactly 1 command ids of this recipe."
+              },
+              "2": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9.]{1,64}$"
+                },
+                "description": "Exactly 2 command ids of this recipe."
+              },
+              "3": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9.]{1,64}$"
+                },
+                "description": "Exactly 3 command ids of this recipe."
+              },
+              "6": {
+                "type": "array",
+                "minItems": 6,
+                "maxItems": 6,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9.]{1,64}$"
+                },
+                "description": "Exactly 6 command ids of this recipe."
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "keys",
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 1
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "keys": {
+                  "required": [
+                    "1"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys"
+              ],
+              "properties": {
+                "keys": {
+                  "required": [
+                    "1"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys",
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 2
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "keys": {
+                  "required": [
+                    "2"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys"
+              ],
+              "properties": {
+                "keys": {
+                  "required": [
+                    "2"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys",
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 3
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "keys": {
+                  "required": [
+                    "3"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys"
+              ],
+              "properties": {
+                "keys": {
+                  "required": [
+                    "3"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 3
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys",
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 6
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "keys": {
+                  "required": [
+                    "6"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "keys"
+              ],
+              "properties": {
+                "keys": {
+                  "required": [
+                    "6"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "sizes"
+              ],
+              "properties": {
+                "sizes": {
+                  "contains": {
+                    "const": 6
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "translations": {
+      "type": "object",
+      "maxProperties": 40,
+      "description": "Optional: the recipe's texts in other languages, a map from language code to a map of text keys to text. The app also checks that each key names a text this recipe has (a 'hint' key only for a command with a hint, 'summary' and 'detail' only when the recipe has one) and that the text keeps that field's length limit (name 80, summary and detail 120, a label 40, a hint 6). A language file for this recipe is read first.",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "maxProperties": 1000,
+        "propertyNames": {
+          "pattern": "^(?:name|summary|detail|command\\.[A-Za-z0-9.]{1,64}\\.(?:label|hint)|block\\.[A-Za-z0-9.]{1,64}\\.label)$"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "id": {
+            "not": {
+              "pattern": "^openorbital\\."
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "module": {
+            "not": {
+              "enum": [
+                "action",
+                "built",
+                "claude",
+                "music",
+                "openorbital",
+                "solidcraft"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "replaces"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provider": {
+            "not": {
+              "enum": [
+                "claude",
+                "music",
+                "solidcraft"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

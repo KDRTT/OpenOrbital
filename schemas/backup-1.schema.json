@@ -1,0 +1,628 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdrtt.github.io/OpenOrbital/schemas/backup-1.schema.json",
+  "title": "Open Orbital backup file, format version 1",
+  "description": "An Open Orbital backup file (.openorbital-backup), format version 1: the user's settings, screens, built blocks, added recipes and shortcut changes, written by Export Everything… or before a change, and read by Import…. It is data, never code. This schema checks the shape of the file and the type of each setting the app knows. The app also checks these rules, which a schema cannot express (also checked by the app): (1) the file is UTF-8 JSON, at most 32 MB, nested at most 32 levels deep; (2) a newer formatVersion than the app knows refuses the whole file with 'update Open Orbital'; (3) a settings key is taken only when the app's list of stored keys (StoredKeys) has it; another key is left out and counted, not refused; (4) each setting is decoded with the app's own decoders and each layout is checked as an incoming layout (see layout-1.schema.json): its id follows its stored name and its device is the device in its stored name; a setting that fails is left out and counted; (5) each recipe's 'text' is at most 2 MB as UTF-8 bytes, its 'sha256' is the SHA-256 of those bytes (a mismatch refuses the whole file), its 'id' equals the id inside it, no id appears twice in the list, and it passes the recipe validator as a recipe from the user (so ids starting with 'openorbital.' and, until a later version, device recipes are left out); a refused recipe is left out with its sentence; (6) 'shortcuts.json' is at most 64 KB as UTF-8 bytes and holds only shortcuts the app knows; another name under 'files' is left out and counted; (7) when formats.settings is newer than the app's own settings format, every setting is left out and counted; (8) settings.formatVersion is never imported; (9) every integer is written as a JSON integer, never with a fraction or an exponent (1.0, 1e0); (10) text is refused, never cut, when it is too long or holds a character of the Unicode general categories control (Cc), format (Cf), line separator (Zl) or paragraph separator (Zp), except U+200C and U+200D (zero width non-joiner and joiner, which Persian and the Indic scripts need); the text pattern lists the format characters of the Basic Multilingual Plane, and the app also refuses the format characters outside it (such as U+E0001 and the tag characters U+E0020 to U+E007F); lengths count Unicode code points. The app ignores fields it does not know.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "created",
+    "reason",
+    "app",
+    "formats",
+    "settings",
+    "recipes"
+  ],
+  "properties": {
+    "format": {
+      "const": "openorbital.backup",
+      "description": "Always the text openorbital.backup."
+    },
+    "formatVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "The version of this file format; this schema is for version 1."
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "When the backup was made, in UTC, such as 2026-12-13T14:05:22Z."
+    },
+    "reason": {
+      "enum": [
+        "export",
+        "beforeImport",
+        "beforeConversion",
+        "beforeRemove",
+        "beforeUpdate"
+      ],
+      "description": "Why it was made: export by the user, or automatically before an import, a format conversion, removing a recipe or updating a recipe."
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "version",
+        "build"
+      ],
+      "description": "The Open Orbital that wrote it; shown on the import sheet only.",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+          "description": "The app's version, 1 to 20 characters.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "build": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+          "description": "The app's build, 1 to 20 characters.",
+          "minLength": 1,
+          "maxLength": 20
+        }
+      }
+    },
+    "formats": {
+      "type": "object",
+      "required": [
+        "backup",
+        "recipe",
+        "layout",
+        "settings"
+      ],
+      "description": "The newest version of each format that the writer knew.",
+      "properties": {
+        "backup": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The newest backup format version the writer knew."
+        },
+        "recipe": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The newest recipe format version the writer knew."
+        },
+        "layout": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The newest layout format version the writer knew."
+        },
+        "settings": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The newest settings format version the writer knew."
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "maxProperties": 5000,
+      "description": "The user's settings: an allow-listed key, as stored in the app's defaults, to its value; at most 5,000 keys.",
+      "patternProperties": {
+        "^(?:mode|usageWindow)$": {
+          "type": "string",
+          "description": "General: the app mode (official or own) and the usage window (fiveHour or weekly)."
+        },
+        "^(?:scrollInverted|ledAttention|showSessions|navBridge)$": {
+          "type": "boolean",
+          "description": "General: a switch of the app's settings."
+        },
+        "^bridgeSpeed$": {
+          "type": "number",
+          "description": "General: the overall speed of the cap in SolidCraft's view."
+        },
+        "^recipes\\.off$": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,63}|lang\\.[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?\\.[a-z0-9][a-z0-9.-]{0,63})$"
+          },
+          "description": "General: the ids of the recipes the user switched off."
+        },
+        "^recipes\\.removed$": {
+          "type": "object",
+          "maxProperties": 100,
+          "description": "General: removed recipes by id, so keys can say which recipe they need.",
+          "propertyNames": {
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,63}|lang\\.[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?\\.[a-z0-9][a-z0-9.-]{0,63})$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "name",
+              "kind",
+              "date"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+                "description": "The removed recipe's name.",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "kind": {
+                "enum": [
+                  "app",
+                  "icons"
+                ],
+                "description": "The removed recipe's kind."
+              },
+              "module": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,23}$",
+                "description": "For an app recipe: its module."
+              },
+              "prefix": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,23}$",
+                "description": "For an icon set: its prefix."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+                "description": "When the entry was written, in UTC."
+              }
+            }
+          }
+        },
+        "^layout\\.migrated$": {
+          "type": "integer",
+          "description": "General: set once the settings of version 0.1.0 were turned into layouts."
+        },
+        "^settings\\.formatVersion$": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The format of the stored settings; written for information and never imported."
+        },
+        "^blocks\\.built$": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/builtBlock"
+          },
+          "description": "Blocks: the blocks the user built."
+        },
+        "^device\\.[a-z][A-Za-z0-9-]{0,39}\\.(?!bridgeAxes$)[a-z][A-Za-z0-9]{0,39}$": {
+          "anyOf": [
+            {
+              "type": [
+                "boolean",
+                "number",
+                "string"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Device: one of the device's settings (a switch, a number, a choice or a list)."
+        },
+        "^device\\.[a-z][A-Za-z0-9-]{0,39}\\.(?:button|key)\\.[A-Za-z][A-Za-z0-9]{0,31}$": {
+          "type": "string",
+          "description": "Device: what a button or side key does, as stored text."
+        },
+        "^device\\.[a-z][A-Za-z0-9-]{0,39}\\.bridgeAxes$": {
+          "type": "object",
+          "description": "Device: how the cap's axes move SolidCraft's view."
+        },
+        "^device\\.[a-z][A-Za-z0-9-]{0,39}\\.app\\.[A-Za-z0-9.-]{1,155}\\.bridgeAxes$": {
+          "type": "object",
+          "description": "Device: how the cap's axes move the view, for one app."
+        },
+        "^layout\\.[a-z][A-Za-z0-9-]{0,39}\\.[A-Za-z0-9.-]{1,155}(?:@[a-z][a-z0-9.-]{0,39})?$": {
+          "$ref": "#/$defs/storedLayout",
+          "description": "Device: one stored layout (a screen and side keys)."
+        },
+        "^layout\\.[a-z][A-Za-z0-9-]{0,39}\\._pinned$": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "description": "Device: the pinned blocks, shown over every layout."
+        },
+        "^layout\\.[a-z][A-Za-z0-9-]{0,39}\\._screenKeys$": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "description": "Device: which screen V1, V2 and V3 show; an empty text means nothing.",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?:[A-Za-z0-9.-]{1,64})?$"
+          }
+        },
+        "^focus\\.[a-z][A-Za-z0-9-]{0,39}\\.app\\.[A-Za-z0-9.-]{1,155}\\.behaviour$": {
+          "type": "string",
+          "description": "Device: how the device follows one app (magnetic or request)."
+        },
+        "^focus\\.[a-z][A-Za-z0-9-]{0,39}\\.app\\.[A-Za-z0-9.-]{1,155}\\.snap$": {
+          "type": "boolean",
+          "description": "Device: whether the device snaps to the app when it calls for attention."
+        },
+        "^focus\\.[a-z][A-Za-z0-9-]{0,39}\\.part\\.[a-z]{1,24}$": {
+          "type": "string",
+          "description": "Device: which app a part of the device (display, keys, cap, buttons, wheel) stays on."
+        },
+        "^focus\\.[a-z][A-Za-z0-9-]{0,39}\\.lock$": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Device: the parts that a lock keeps on one app."
+        },
+        "^special\\.[a-z][A-Za-z0-9-]{0,39}\\.pair\\.[a-z][A-Za-z0-9]{0,31}\\.[a-z][A-Za-z0-9]{0,31}$": {
+          "$ref": "#/$defs/action",
+          "description": "Device: the special action of a pair of keys pressed together."
+        }
+      }
+    },
+    "recipes": {
+      "type": "array",
+      "maxItems": 64,
+      "description": "The recipes the user added, at most 64.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "sha256",
+          "approved"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?:[a-z0-9][a-z0-9.-]{0,63}|lang\\.[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?\\.[a-z0-9][a-z0-9.-]{0,63})$",
+            "description": "The recipe's id; equals the id inside its text."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2097152,
+            "description": "The recipe file's exact text."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "The SHA-256 of the text as UTF-8 bytes, in lower-case hex."
+          },
+          "approved": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "description": "When the user approved the recipe, in UTC."
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "description": "Optional files from the app's folder; version 1 knows only shortcuts.json.",
+      "properties": {
+        "shortcuts.json": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "The user's own shortcut changes for Claude, as the file's text."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "action": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(?:builtin|none|command:[A-Za-z0-9.]{1,64}|key:(?:(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)*(?:[a-z0-9=\\-\\]\\[';\\\\,/.`]|return|enter|tab|space|delete|escape|esc|left|right|up|down)|(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)+\\+)(?:@(?:front|[A-Za-z0-9.-]{1,155}))?|media:(?:playPause|next|previous|volumeUp|volumeDown|mute)|system:(?:lockMac|sleepDisplay|handBack)|layer:[A-Za-z0-9.-]{1,64}|open:(?:https?://[!-\\\"$-.0->A-\\[\\]-~]+(?:[/?#][!-\\[\\]-~]*)?|mailto:[!-%'-+\\-.0-:<->A-\\[\\]-~]+@[!-%'-+\\-.0-:<->A-\\[\\]-~]+|[A-Za-z0-9.-]{1,155}))$",
+      "description": "What a key does: builtin, none, command:<id>, key:<shortcut>[@<target>], media:<key>, system:<action>, layer:<id>, or open:<https or http link, mailto address, or bundle id>; at most 200 characters."
+    },
+    "builtBlock": {
+      "type": "object",
+      "description": "A block the user built: its picture, text, tile and what it does. A field left out takes the app's default.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^b-[a-z0-9]{1,16}$",
+          "description": "The built block's stable id: b- and 1 to 16 lower-case letters or digits."
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+          "description": "Its name in the user's block library, 1 to 40 characters.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.-]{1,155}$",
+          "description": "Optional bundle id of the app it is for; left out for any app."
+        },
+        "size": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "How many screen keys in a row it covers: 1, 2 or 3."
+        },
+        "icon": {
+          "type": "object",
+          "description": "The block's picture.",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^(?:none|letters:[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]{1,3}|line:(?:[a-z][a-z0-9]{0,23}\\.)?[a-z0-9-]{1,60})$",
+              "description": "none, letters:<1 to 3 characters>, or line:<icon name> (a built-in icon, or <prefix>.<name> of an icon set)."
+            },
+            "weight": {
+              "enum": [
+                "thin",
+                "regular",
+                "bold"
+              ],
+              "description": "How thick the icon's lines are."
+            },
+            "size": {
+              "type": "number",
+              "minimum": 12,
+              "maximum": 44,
+              "description": "The icon's size in device pixels, 12 to 44."
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The icon's colour as #RRGGBB."
+            }
+          }
+        },
+        "text": {
+          "type": "object",
+          "description": "The block's label.",
+          "properties": {
+            "label": {
+              "type": "string",
+              "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+              "description": "The label on the key, at most 24 characters.",
+              "maxLength": 24
+            },
+            "size": {
+              "enum": [
+                "small",
+                "medium",
+                "large"
+              ],
+              "description": "The label's size."
+            },
+            "bold": {
+              "type": "boolean",
+              "description": "True for a bold label."
+            },
+            "place": {
+              "enum": [
+                "below",
+                "beside",
+                "textOnly"
+              ],
+              "description": "Where the label goes: below the icon, beside it, or alone."
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The label's colour as #RRGGBB."
+            }
+          }
+        },
+        "tile": {
+          "type": "object",
+          "description": "The key's background.",
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The tile's colour as #RRGGBB."
+            },
+            "outline": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "The outline's width in device pixels, 0 to 3."
+            },
+            "outlineColour": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "description": "The outline's colour as #RRGGBB."
+            },
+            "corners": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16,
+              "description": "The corner radius in device pixels, 0 to 16."
+            }
+          }
+        },
+        "behaviour": {
+          "type": "object",
+          "description": "What the block does.",
+          "properties": {
+            "action": {
+              "$ref": "#/$defs/action",
+              "description": "What a press does."
+            },
+            "pressed": {
+              "enum": [
+                "fill",
+                "outline",
+                "none"
+              ],
+              "description": "What a press looks like on the device."
+            },
+            "active": {
+              "enum": [
+                "never",
+                "appInFront",
+                "musicPlaying"
+              ],
+              "description": "When the block shows as active."
+            }
+          }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "description": "A block on the screen keys: a module's block, a one-key action block, or a block the user built.",
+      "required": [
+        "kind",
+        "keys"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.]{1,64}$",
+          "description": "action, built, or a module's block kind such as robotarm.grip; an unknown kind loads and shows as unavailable."
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "description": "The screen keys the block covers, numbered from 1 in reading order (1 to 12 on the SpaceMouse Enterprise)."
+        },
+        "actions": {
+          "type": "object",
+          "description": "Optional: a key's own action, by its key number written as text.",
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "description": "Optional: a key's own label, 1 to 24 characters, by its key number written as text.",
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "A label shown on the key.",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "built": {
+          "$ref": "#/$defs/builtBlock",
+          "description": "The built block's definition; required for kind built and only allowed there."
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "built"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "built"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "built"
+          ]
+        }
+      }
+    },
+    "sideKeys": {
+      "type": "object",
+      "maxProperties": 128,
+      "description": "Optional: the side keys' actions, by the device's key id (esc, fit, …), at most 128.",
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]{0,31}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "storedLayout": {
+      "type": "object",
+      "description": "A layout as the app stores it under layout.<device>.<id>.",
+      "required": [
+        "id",
+        "device"
+      ],
+      "dependentRequired": {
+        "context": [
+          "app"
+        ]
+      },
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1,
+          "description": "The version of the stored layout; 1."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.-]{1,155}(?:@[a-z][a-z0-9.-]{0,39})?$",
+          "description": "The layout's id: any, a bundle id, a recipe's screen layer, and @<context> for a context's layout."
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+          "description": "What the settings call it, at most 80 characters.",
+          "maxLength": 80
+        },
+        "device": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9-]{0,39}$",
+          "description": "The device's settingsKey; equals the device in the stored name."
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.-]{1,155}$",
+          "description": "Optional bundle id of the app; left out for Any Application and for a layer."
+        },
+        "layer": {
+          "type": "boolean",
+          "description": "Optional; true for a layer, a screen shown over every app."
+        },
+        "context": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]{0,39}$",
+          "description": "Optional context of the app this layout belongs to; only together with app."
+        },
+        "blocks": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "description": "The blocks on the screen keys, at most 64."
+        },
+        "keys": {
+          "$ref": "#/$defs/sideKeys",
+          "description": "Optional: the side keys' actions, by the device's key id, at most 128."
+        }
+      }
+    }
+  }
+}

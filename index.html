@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Orbital help</title>
+<meta name="description" content="Help for Open Orbital, a Mac menu-bar app that puts your own screens and actions on a 3Dconnexion SpaceMouse.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<h1>Open Orbital help</h1>
+<p class="lead">Open Orbital is a Mac menu-bar app that puts your own screens and actions on the display and keys of a 3Dconnexion SpaceMouse Enterprise. It can also move SolidCraft's view with the cap, and set up your 3Dconnexion devices without 3Dconnexion's driver. New apps, devices and languages come from small data files called recipes, so you can add them without a new version of the app.</p>
+<div class="note"><strong>Public beta, version 0.9.0.</strong> Open Orbital is built and tested on a SpaceMouse Enterprise and a SpaceMouse Wireless. Much of what is newest (recipes from files, the review sheet, backup, the motion stream, the AI helper) is covered by automatic tests but has had little use by people so far. Please <a href="support.html">report what you find</a>. Version 1.0.0 follows after the first outside feedback.</div>
+
+<h2>What you need</h2>
+<ul>
+  <li>A Mac with <strong>macOS 13 or later</strong>. Apple silicon and Intel both work.</li>
+  <li>A <strong>3Dconnexion SpaceMouse Enterprise</strong>, for the screens and keys. The SpaceMouse Wireless (with its USB Universal Receiver) works beside it, and is built and tested too. The CadMouse Pro Wireless is supported with less testing.</li>
+  <li><strong>3Dconnexion's driver (3DxWare) is optional.</strong> You need it only for <a href="modes.html">3DxWare mode</a>. <a href="modes.html">Own screen mode</a> works without it. If the driver is installed, Open Orbital quits its helper while own screen mode runs, and starts it again on every way out. Get the driver from <a href="https://3dconnexion.com/drivers/">3dconnexion.com</a>.</li>
+  <li>For each screen, the app it shows: the Claude desktop app, the Music app, or SolidCraft.</li>
+</ul>
+<p><a href="https://github.com/KDRTT/OpenOrbital/releases/latest"><strong>Download the latest version</strong></a> (a disk image, signed and notarised by Apple).</p>
+<figure class="dev"><img src="img/device-enterprise.png" alt="An illustration of the SpaceMouse Enterprise: a display with twelve keys at the top, rows of side keys and the round cap in the middle." width="640" height="480" loading="lazy"><figcaption>The SpaceMouse Enterprise: display, keys and cap. Open Orbital's own illustration.</figcaption></figure>
+
+<h2>The pages</h2>
+<p>They are in the order a new person needs them. If you only read one, read the first.</p>
+<ol class="toc">
+<li><a href="getting-started.html"><strong>Get started</strong>Install the app, run the setup window and answer the questions macOS asks.</a></li>
+<li><a href="modes.html"><strong>The two modes</strong>Own screen mode and 3DxWare mode: what each does, how to switch, and how the device always goes back to 3Dconnexion's driver.</a></li>
+<li><a href="screens-and-keys.html"><strong>Screens and keys</strong>Build a screen from blocks, give keys commands, and choose how the device follows the apps.</a></li>
+<li><a href="devices.html"><strong>Devices</strong>Which devices work, the settings of each, the cap for each app, and the link to SolidCraft's view.</a></li>
+<li><a href="apps.html"><strong>Apps</strong>The Claude, Music and SolidCraft screens, and how to add another app.</a></li>
+<li><a href="recipes.html"><strong>Recipes, backup and review</strong>Add an app, a device, an icon set or a screen from a file, replace a built-in app, and see what the review sheet checks.</a></li>
+<li><a href="languages.html"><strong>Languages</strong>Change the language, or add one.</a></li>
+<li><a href="for-makers.html"><strong>For makers</strong>The motion stream, the Moon Excavator demo, the JSON Schemas and the helper for AI assistants.</a></li>
+<li><a href="troubleshooting.html"><strong>Troubleshooting</strong>Answers to the problems people meet first.</a></li>
+</ol>
+<h2>Good to know before you start</h2>
+<ul>
+  <li>Open Orbital has no account, no analytics, no crash reports and no telemetry. It sends nothing to its maker. The only thing that can leave your Mac by itself is a search for an album cover. See the <a href="privacy.html">privacy policy</a>.</li>
+  <li>A recipe is a data file, never code. You approve every recipe on a review sheet before it does anything.</li>
+  <li>Own screen mode talks to the device with a USB protocol that was worked out by observation. 3Dconnexion has not approved it. Use it at your own risk.</li>
+</ul>
+<p>Something not covered? See <a href="support.html">Support</a>. The source, the releases and the issue list are on <a href="https://github.com/KDRTT/OpenOrbital">GitHub</a>, and there is a community <a href="https://discord.gg/8VnjCmJ9xg">Discord</a>.</p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>

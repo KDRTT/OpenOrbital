@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices &middot; Open Orbital help</title>
+<meta name="description" content="Which devices work with Open Orbital, what is tested, the settings of each device, the cap and the link to SolidCraft&#x27;s view.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div>
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="32" height="32">Open Orbital</a>
+  <a href="index.html">Help</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy policy</a>
+</div></header>
+<main class="help">
+<nav class="crumb"><a href="index.html">Help</a></nav>
+<h1>Devices</h1>
+<p class="lead">Open Orbital is built and tested on the <strong>SpaceMouse Enterprise</strong> and the <strong>SpaceMouse Wireless</strong>. It also supports the CadMouse Pro Wireless, and has a way to teach it other devices. Each device has its own settings.</p>
+<div class="pair">
+<figure class="dev"><img src="img/device-enterprise.png" alt="Illustration of the SpaceMouse Enterprise." width="640" height="480" loading="lazy"><figcaption>SpaceMouse Enterprise</figcaption></figure>
+<figure class="dev"><img src="img/device-wireless.png" alt="Illustration of the SpaceMouse Wireless." width="640" height="480" loading="lazy"><figcaption>SpaceMouse Wireless</figcaption></figure>
+<figure class="dev"><img src="img/device-cadmouse.png" alt="Illustration of the CadMouse Pro Wireless." width="640" height="480" loading="lazy"><figcaption>CadMouse Pro Wireless</figcaption></figure>
+</div>
+
+<h2>Which devices work</h2>
+<table>
+  <thead><tr><th>Device</th><th>Connection</th><th>What Open Orbital does</th><th>How far it is tested</th></tr></thead>
+  <tbody>
+    <tr><td><strong>SpaceMouse Enterprise</strong></td><td>USB</td><td>Display screens, keys, LED ring, cap scrolling, SolidCraft navigation.</td><td>Built and tested.</td></tr>
+    <tr><td><strong>SpaceMouse Wireless</strong></td><td>Through its USB Universal Receiver</td><td>SolidCraft navigation (own axes and speed), two assignable buttons, battery level.</td><td>Built and tested.</td></tr>
+    <tr><td><strong>CadMouse Pro Wireless</strong></td><td>Bluetooth</td><td>Smooth scrolling, button assignments, battery level.</td><td>Supported, with less testing than the two SpaceMouse devices.</td></tr>
+    <tr><td><strong>Other devices</strong></td><td>USB or Bluetooth</td><td>Whatever you teach it with <strong>Add a Device&hellip;</strong>: keys and cap movement, and a drawing.</td><td>Built and checked by automatic tests. Not yet tried on a real device by a person.</td></tr>
+  </tbody>
+</table>
+<p>The SpaceMouse Wireless works in own screen mode, with the SolidCraft navigation switched on, next to the Enterprise. A CadMouse paired to the same receiver is not supported yet. Other 3Dconnexion devices are not supported yet, but can be described in a <a href="recipes.html">device recipe</a>.</p>
+
+<h2>Settings per device</h2>
+<p>Open <strong>Settings&hellip;</strong> from the menu and choose the <strong>Devices</strong> tab at the top. Pick the device in the list. The card shows its name, whether it is connected, its battery and, for the Enterprise, the mode. Below it, tabs depend on what the device has.</p>
+<table>
+  <thead><tr><th>Device</th><th>Tabs</th></tr></thead>
+  <tbody>
+    <tr><td>SpaceMouse Enterprise</td><td><strong>Device</strong>, <strong>Apps</strong>, <strong>Tools</strong>. Screen, Keys, Special and Cap are under each app, on the Apps tab.</td></tr>
+    <tr><td>SpaceMouse Wireless</td><td><strong>Device</strong>, <strong>Cap</strong>, <strong>Buttons</strong></td></tr>
+    <tr><td>CadMouse Pro Wireless</td><td><strong>Device</strong>, <strong>Scrolling</strong>, <strong>Buttons</strong>, <strong>Tools</strong></td></tr>
+  </tbody>
+</table>
+<p>The <strong>Device</strong> tab shows the connection, battery, firmware or product ID, and whether 3DxWare is installed. It also has a switch, <strong>Use the </strong><em>device</em><strong> recipe</strong>. Off, Open Orbital leaves that device alone. Its settings stay, and work again when you switch it back on.</p>
+<p>On the <strong>Buttons</strong> tabs, click a key or button on the drawing to see what it does and to assign a command. The same settings are in a pane in System Settings. The pane comes in the disk image: double-click <code>OpenOrbital.prefPane</code> (see <a href="getting-started.html#pane">Get started</a>). The pane only changes settings. It never talks to a device.</p>
+<div class="placeholder"><strong>Picture needed: device-page.png</strong>The Devices page for the SpaceMouse Enterprise, with the device card and the tab bar.</div>
+
+<h2>The cap, per app</h2>
+<p>The cap is the round part you push, pull, tilt and twist. What it does depends on the app. On the Enterprise, open <strong>Apps</strong>, pick an app and choose its <strong>Cap</strong> segment. The page comes from the app's recipe:</p>
+<ul>
+  <li><strong>SolidCraft:</strong> the navigation, with its switch, overall speed and axes table (below).</li>
+  <li><strong>Claude:</strong> tilting the cap scrolls. <strong>Customise for Claude</strong> lets you choose the scroll direction for Claude alone. (The quick switch <strong>Reverse Scroll Direction</strong> is in the menu.)</li>
+  <li><strong>An app that receives the cap</strong> over the <a href="for-makers.html">motion stream</a>, such as the <strong>Moon Excavator</strong> demo: its Cap page lists the stream's axes (which cap movement drives which of the app's), and <strong>Also in the background</strong>, which is off unless the app's recipe asked for it and you approved that.</li>
+  <li><strong>Nothing</strong>, for an app that does not use the cap.</li>
+</ul>
+<p><strong>Any Application</strong> has the Cap page for every app without its own. <strong>Customise for </strong><em>app</em> gives an app its own overall speed (in Claude: scroll direction). <strong>Use Any Application's</strong> takes it back. The overall speed scales SolidCraft's view and every axis an app receives over the motion stream (nothing changes at 1&times;). The cap works in own screen mode.</p>
+
+<h2>The link to SolidCraft's view</h2>
+<p>In own screen mode, Open Orbital can move the view of SolidCraft, a CAD app, with the cap. This is the &ldquo;navigation bridge&rdquo;. It is a connection on your own Mac only, and SolidCraft is a separate open-source app.</p>
+<ol>
+  <li>In SolidCraft, switch on <strong>Navigate with a device app on this computer</strong> (SolidCraft's Preferences &rsaquo; Input &rsaquo; 3D mouse).</li>
+  <li>In Open Orbital, <strong>Move SolidCraft's view</strong> is on at first. You find it under <strong>Settings &rsaquo; Devices &rsaquo; the device &rsaquo; Apps &rsaquo; SolidCraft &rsaquo; Cap</strong>. On the SpaceMouse Wireless, use its <strong>Cap</strong> tab and choose <strong>Configure: SolidCraft</strong>.</li>
+  <li>Restart own screen mode if you changed the switch. It applies the next time own screen mode starts.</li>
+</ol>
+<ul>
+  <li><strong>The built-in directions</strong> make the model go the way the cap goes. Slide the cap right and the model moves right. Lift it and the model moves up. Tilt it towards you and the top of the model tips towards you. Twist it clockwise and the model turns clockwise. Tilt it to the right and the view rolls clockwise. Push the cap away and the model gets smaller (zoom out).</li>
+  <li><strong>Overall speed</strong> scales pan, orbit and zoom together. <strong>SolidCraft starts at 1.5&times;</strong> on every SpaceMouse until you set a speed (1&times; felt sluggish). Other apps that receive the cap keep 1&times;. A speed you set always wins. It is Any Application's, which SolidCraft uses until you press <strong>Customise for SolidCraft</strong>.</li>
+  <li>The <strong>Axes</strong> table says which cap movement drives each view movement, which way (<strong>Reverse</strong>) and how fast. It applies at once. <strong>Restore Defaults</strong> resets it. Each SpaceMouse has its own.</li>
+  <li>Roll reacts only to a deliberate sideways tilt, so pushing or twisting the cap does not wobble the view. Roll needs a SolidCraft whose bridge has the <code>roll</code> message.</li>
+  <li>The Enterprise's view keys (T/B, F/BK, R/L, ISO, Fit) pick SolidCraft's standard views. Hold one for the opposite view. In SolidCraft the Lock key locks rotation.</li>
+  <li>The cap, the view keys and the Lock key reach SolidCraft only while SolidCraft has the cap: it is in front, the device is locked onto it, or you chose <strong>Keep the cap on SolidCraft</strong>. In another app they do their own job.</li>
+  <li>The status line says <strong>Waiting for SolidCraft</strong>, <strong>Not running</strong> or <strong>Needs own screen mode</strong> when it is not working yet. It also says so when the program on the link calls itself something other than SolidCraft.</li>
+  <li><strong>Also for older versions of SolidCraft</strong> keeps a port (8765) open on this Mac for SolidCraft versions that connect that way. It listens on the loopback address (<code>127.0.0.1</code>) only and accepts only programs of your own user account that start with a bridge hello. Anything else, or nothing for 5 seconds, is disconnected. Switch it off when your SolidCraft connects over the motion stream.</li>
+  <li>If your SolidCraft reports its mode (sketch, Sheet Metal, a drawing and so on), the device can follow it and draws keys grey whose command cannot start now. Without that, nothing changes.</li>
+</ul>
+<div class="note">While own screen mode runs with this setting on, Open Orbital holds each SpaceMouse exclusively. That is why the cap does not move the pointer. Leaving own screen mode lets them go. If macOS refuses to let it hold a device, the menu and the settings say so.</div>
+<div class="placeholder"><strong>Picture needed: cap-tab.png</strong>An app's Cap page with the SolidCraft navigation section: the switch, Overall speed and the Axes table.</div>
+
+<h2>The SpaceMouse Wireless</h2>
+<p>Its two buttons are on the <strong>Buttons</strong> tab. Left shows the isometric view in SolidCraft, right fits the model in the view. Each can instead send another SolidCraft view, or a keystroke to the app in front. The receiver shows as connected even when the SpaceMouse is switched off. The battery level shows in own screen mode.</p>
+<p>Open Orbital holds the receiver only while SolidCraft's view link is on in own screen mode. A receiver whose interface also looks like a mouse or a keyboard is never held: the menu then says the receiver &ldquo;was left alone&rdquo;, and you can report it (see <a href="support.html">Support</a>). If the menu says the receiver is <strong>not ready</strong>, unplug it and plug it in again.</p>
+
+<h2>The CadMouse Pro Wireless</h2>
+<ul>
+  <li><strong>Scrolling.</strong> <strong>Smooth scrolling</strong> with a <strong>Style</strong>, <strong>Smoothness</strong>, <strong>Speed</strong>, <strong>Acceleration</strong>, <strong>Momentum</strong> and <strong>Momentum length</strong>, and <strong>Reverse direction</strong>. A fast roll keeps scrolling like a free-spinning wheel. Turn the wheel one notch the other way to stop it. <strong>Excluded applications</strong> get standard wheel steps.</li>
+  <li><strong>Buttons.</strong> Give the thumb buttons and the radial button a command or keystroke. The left and right buttons always click.</li>
+  <li><strong>Tools.</strong> <strong>Export&hellip;</strong>, <strong>Import&hellip;</strong> and <strong>Restore Defaults</strong> for its settings.</li>
+  <li>It needs the Accessibility permission. 3Dconnexion's <em>Smart Scrolling</em> must be off, or the Scrolling tab warns you. While 3DxWare runs, it keeps the thumb and radial buttons. Own screen mode releases them.</li>
+</ul>
+
+<h2>Add a device</h2>
+<p><strong>Add a Device&hellip;</strong> (on the Devices page and on the General page) teaches Open Orbital a device it does not know. It opens a window with steps: choose the device, read what will happen, press each key and name it, make each cap movement once, drag the keys into a drawing, then check and review. It ends with a review sheet. Nothing is added until you approve it.</p>
+<ul>
+  <li>Open Orbital only <strong>listens</strong>. It sends nothing to the device.</li>
+  <li>Listening stops after 10 minutes, or sooner if you click <strong>Stop</strong>, close the window or unplug the device. What you taught so far is kept.</li>
+  <li>Meanwhile the device's keys do nothing else in Open Orbital.</li>
+  <li><strong>Never added:</strong> keyboards, keypads, mice, pens, touch surfaces, security keys, devices that send text and Apple devices. They are listed with the reason.</li>
+  <li>A 3Dconnexion device is left to 3DxWare while 3DxWare runs. Open Orbital never quits or starts 3DxWare for it.</li>
+  <li>macOS asks for the Input Monitoring permission first.</li>
+</ul>
+<p>The result is a <a href="recipes.html">device recipe</a>. This part is built and tested without a device in the loop. It has not yet been tried on a real device by a person.</p>
+<p class="steps-next">Next: <a href="apps.html">Apps</a></p>
+<footer>
+  Open Orbital is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, 3Dconnexion or Apple. &ldquo;Claude&rdquo; is a trademark of Anthropic. &ldquo;3Dconnexion&rdquo; and &ldquo;SpaceMouse&rdquo; are trademarks of 3Dconnexion. &ldquo;Apple Music&rdquo; is a trademark of Apple Inc.
+</footer>
+</main>
+</body>
+</html>
