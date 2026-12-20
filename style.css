@@ -59,3 +59,4 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
 .toc a strong { color: var(--accent); display: block; }
 kbd { font: inherit; border: 1px solid var(--line); border-radius: 5px; padding: 0 0.3rem; background: var(--card); }
 .todo { background: #ffe9a8; color: #3b2f00; border-radius: 4px; padding: 0 0.25rem; font-weight: 600; }
+.pair figure.dev2 { flex: 0 1 640px; } .pair figure.dev2 img { max-width: 100%; }
