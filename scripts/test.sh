@@ -30,8 +30,16 @@ fi
 for target in OpenOrbitalBridgeTests OpenOrbitalMCPTests OpenOrbitalKitTests; do
   SERIAL=()
   if [ "$target" = OpenOrbitalMCPTests ]; then SERIAL=(--no-parallel); fi
-  OPENORBITAL_LANGUAGE=en swift test --skip-build --filter "^$target\\." ${SERIAL[@]+"${SERIAL[@]}"} ${CONFIG[@]+"${CONFIG[@]}"} ${CSM_TEST_FLAGS[@]+"${CSM_TEST_FLAGS[@]}"}
+  SKIP=()
+  # MCPHelperProcessTests (in the Kit target) start the real helper and wait a few seconds for it. Next to the other
+  # ~1500 Kit tests on GitHub's 3-core runner they were starved (44-64 s each, answers too late, 2026-12-20), so they
+  # run alone and one at a time, below.
+  if [ "$target" = OpenOrbitalKitTests ] && [ "${1:-}" != "--release" ]; then SKIP=(--skip "MCPHelperProcessTests"); fi
+  OPENORBITAL_LANGUAGE=en swift test --skip-build --filter "^$target\\." ${SKIP[@]+"${SKIP[@]}"} ${SERIAL[@]+"${SERIAL[@]}"} ${CONFIG[@]+"${CONFIG[@]}"} ${CSM_TEST_FLAGS[@]+"${CSM_TEST_FLAGS[@]}"}
 done
+if [ "${1:-}" != "--release" ]; then
+  OPENORBITAL_LANGUAGE=en swift test --skip-build --filter "MCPHelperProcessTests" --no-parallel ${CSM_TEST_FLAGS[@]+"${CSM_TEST_FLAGS[@]}"}
+fi
 
 # Stage C gates (after the Swift tests): no shown text outside the lookup, no logic on shown text, and the gates' own
 # tests. The lists in Languages/ may only shrink: after converting a file run
