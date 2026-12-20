@@ -34,13 +34,13 @@ jobs:
       - name: Xcode 26.6
         run: sudo xcode-select -s /Applications/Xcode_26.6.app
       - name: Checkout the base branch (the checker and the script)
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
           persist-credentials: false
       - name: Checkout the pull request (the files, as data)
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: pr
@@ -53,6 +53,7 @@ jobs:
           OPENORBITAL_NO_NAVLIB: "1"
         run: swift build --product OpenOrbital
       - name: Validate the changed files
+        timeout-minutes: 10
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}

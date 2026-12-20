@@ -30,7 +30,8 @@ root=$2
 
 # Anything a workflow log could read as a command starts with "::". The validator's lines carry text from the file, so
 # they are printed between stop-commands markers with a random token.
-token=$(LC_ALL=C tr -dc 'a-f0-9' < /dev/urandom | head -c 32)
+# Not `tr -dc ... < /dev/urandom | head -c`: on a CI runner the endless tr never learns that head has gone and hangs the job.
+token=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
 say() { printf '%s\n' "$1"; }
 quiet() { say "::stop-commands::$token"; "$@"; say "::$token::"; }
 
