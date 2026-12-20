@@ -1,0 +1,38 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 2,
+  "id": "com.kdrtt.robotarm-demo-recipe",
+  "name": "Robot Arm",
+  "version": "2.0",
+  "author": "Open Orbital contributors",
+  "license": "MIT",
+  "app": "com.kdrtt.robotarm-demo",
+  "module": "robotarm",
+  "summary": "Grip, release, home and stop for the robot-arm demo",
+  "detail": "The cap moves the arm through the motion stream, and so do the keys",
+  "motion": { "axes": ["x", "y", "z", "rx", "ry", "rz"] },
+  "commands": [
+    { "id": "robotarm.home", "label": "Home", "symbol": "house", "icon": "house", "hint": "Home", "run": "stream" },
+    { "id": "robotarm.grip", "label": "Grip", "symbol": "hand.raised", "icon": "grab", "hint": "Grip", "run": "stream" },
+    { "id": "robotarm.release", "label": "Release", "symbol": "hand.raised.slash", "icon": "hand", "hint": "Open", "run": "stream" },
+    { "id": "robotarm.stop", "label": "Stop", "symbol": "stop", "icon": "octagon-x", "hint": "Stop", "run": "stream" }
+  ],
+  "blocks": [
+    { "kind": "robotarm.status", "label": "Gripper status", "symbol": "gauge.medium", "sizes": [1, 2], "live": true },
+    {
+      "kind": "robotarm.grip",
+      "label": "Gripper",
+      "symbol": "hand.raised",
+      "sizes": [3],
+      "keys": { "3": ["robotarm.grip", "robotarm.release", "robotarm.stop"] }
+    },
+    {
+      "kind": "robotarm.arm",
+      "label": "Arm",
+      "symbol": "house",
+      "sizes": [2],
+      "keys": { "2": ["robotarm.home", "robotarm.stop"] }
+    }
+  ]
+}

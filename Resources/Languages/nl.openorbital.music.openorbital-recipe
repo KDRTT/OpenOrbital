@@ -1,0 +1,37 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "language",
+  "formatVersion": 1,
+  "id": "lang.nl.openorbital.music",
+  "name": "Muziek in het Nederlands",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "language": "nl",
+  "languageName": "Nederlands",
+  "translates": "openorbital.music",
+  "texts": {
+    "name": "Muziek",
+    "summary": "Scherm · afspelen · volume",
+    "detail": "Ingebouwde module: wat er nu speelt, afspelen, volume",
+    "command.music.playpause.label": "Speel / pauzeer",
+    "command.music.previous.label": "Vorige",
+    "command.music.next.label": "Volgende",
+    "command.music.volumedown.label": "Volume lager",
+    "command.music.volumeup.label": "Volume hoger",
+    "command.music.open.label": "Open Muziek",
+    "block.music.nowPlaying.label": "Speelt nu"
+  },
+  "checked": {
+    "name": "6eb00b4b",
+    "summary": "551881fc",
+    "detail": "6b41f0b1",
+    "command.music.playpause.label": "6f97fb8c",
+    "command.music.previous.label": "a57b08a4",
+    "command.music.next.label": "1ff57a29",
+    "command.music.volumedown.label": "6ad50765",
+    "command.music.volumeup.label": "81233d97",
+    "command.music.open.label": "a425eb7d",
+    "block.music.nowPlaying.label": "0906bc70"
+  }
+}

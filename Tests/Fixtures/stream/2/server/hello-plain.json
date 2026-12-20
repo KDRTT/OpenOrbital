@@ -1,0 +1,1 @@
+{"t":"hello","stream":2,"server":"Open Orbital","app":"com.example.robotarm","device":{"name":"SpaceMouse Enterprise"},"granted":{"axes":["x","y","z","rx","ry","rz"],"keys":true,"rate":60,"blocks":true}}

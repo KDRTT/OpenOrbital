@@ -1,0 +1,542 @@
+[
+ {
+  "file": "Sources/OpenOrbital/AppController.swift",
+  "text": "Product ID: 0x%04X",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbital/AppController.swift",
+  "text": "\\t",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbital/BackupScreens.swift",
+  "text": "Open Orbital \\(Date().formatted(.iso8601.year().month().day())).\\(FileArrivals.backupExtension)",
+  "count": 1,
+  "reason": "fileName"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "A views screen for SolidCraft: the view cube on the left, your tools on the right.",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B01",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B02",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B03",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B04",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B04-device",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B06",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B07",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B08",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B09",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B10",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B11",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B12-like",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B14",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "B15",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Browser keys",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Claude",
+  "count": 2,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Claude extras",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Commands",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Dark",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Details",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Example Author",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Extrude",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Fillet",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Fit all",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Grip, home and speed keys",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Gripper",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Hole",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Keynote",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Keynote keys",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Keys for presenting in Keynote, plus a quick way to run your deploy command.",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Light",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "MIT",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Measure",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Move",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Open Orbital 2026-12-13.openorbital-backup",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Open Orbital checked this recipe. Click Add Recipe to finish.",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Orbit",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Press-pull",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "R. Smith",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Redo",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Robot Arm",
+  "count": 2,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Rotation",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Safari",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "System Settings",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Terminal",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Tips",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "Undo",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbital/ReviewSnapshot.swift",
+  "text": "⚠︎ Safe: verified by Open Orbital",
+  "count": 1,
+  "reason": "developerOnly"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/AppFolders.swift",
+  "text": "Approved",
+  "count": 1,
+  "reason": "fileName"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/AppFolders.swift",
+  "text": "Backups",
+  "count": 1,
+  "reason": "fileName"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/AppFolders.swift",
+  "text": "Recipes",
+  "count": 1,
+  "reason": "fileName"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/LayoutValidator.swift",
+  "text": "block \\(built.id)",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/LayoutValidator.swift",
+  "text": "key \\(RecipeText.excerpt(name))",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/LayoutValidator.swift",
+  "text": "key \\(key)",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/RecipeValidator+Device.swift",
+  "text": " usage 0x%04X",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/RecipeValidator+Device.swift",
+  "text": "byte \\(bit.byte) bit \\(bit.bit)",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/RecipeValidator+Device.swift",
+  "text": "key \\(id)",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalCore/RecipeValidator+Device.swift",
+  "text": "pair \\(first)+\\(second)",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalProviders/ProviderScreens.swift",
+  "text": "Claude",
+  "count": 1,
+  "reason": "storedName"
+ },
+ {
+  "file": "Sources/OpenOrbitalProviders/ProviderScreens.swift",
+  "text": "Music",
+  "count": 1,
+  "reason": "storedName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "Claude Code",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "Claude Desktop",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "Codex CLI",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "Cursor",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "Gemini CLI",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "Grok Build CLI",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "VS Code",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "claude mcp add --transport stdio --scope user open-orbital -- ",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "codex mcp add open-orbital -- ",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "grok mcp add open-orbital -- ",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "{\\n  \\\"mcpServers\\\": {\\n    \\\"open-orbital\\\": {\\n      \\\"command\\\": \\(Self.json(path))\\n    }\\n  }\\n}",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/AssistantSetup.swift",
+  "text": "{\\n  \\\"servers\\\": {\\n    \\\"open-orbital\\\": {\\n      \\\"type\\\": \\\"stdio\\\",\\n      \\\"command\\\": \\(Self.json(path))\\n    }\\n  }\\n}",
+  "count": 1,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Apps",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Buttons",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Cap",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Device",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Keys",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Screen",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Scrolling",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Special",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePage.swift",
+  "text": "Tools",
+  "count": 1,
+  "reason": "identifier"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/DevicePages.swift",
+  "text": "Configure → Add Application…",
+  "count": 1,
+  "reason": "otherProductLabel"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/ReviewInk.swift",
+  "text": "%04X",
+  "count": 2,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/ReviewInk.swift",
+  "text": "%04X:%04X",
+  "count": 2,
+  "reason": "technical"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/SettingsStore.swift",
+  "text": "Bluetooth",
+  "count": 1,
+  "reason": "productName"
+ },
+ {
+  "file": "Sources/OpenOrbitalSettingsUI/SettingsStore.swift",
+  "text": "CadMouse settings.json",
+  "count": 1,
+  "reason": "fileName"
+ }
+]

@@ -1,0 +1,40 @@
+name: App recipe (request or help)
+description: You want Open Orbital to work with an app, or you are writing an app recipe and are stuck
+labels: ["recipe", "app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **app recipe** tells Open Orbital about an app: its commands for the keys and its ready-made blocks for the screen.
+        It is data, never code. Read docs/recipes/app.md. You can write it yourself, with an AI assistant if you like, and
+        send it as a pull request (CONTRIBUTING.md). Do not paste anything private here.
+  - type: input
+    id: app
+    attributes:
+      label: The app, and its version
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Which kind of recipe
+      options:
+        - "Keys and blocks that send shortcuts, open things or run the app's menu (format version 1)"
+        - "The app itself connects and receives the cap's movement (motion stream, format version 2: its maker has built it in)"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want on the keys and the screen?
+    validations:
+      required: true
+  - type: dropdown
+    id: write
+    attributes:
+      label: Can you write the file?
+      options:
+        - "Yes, and I will send a pull request"
+        - "Yes, but I am stuck (say where below)"
+        - "No, I am asking someone else to do it"

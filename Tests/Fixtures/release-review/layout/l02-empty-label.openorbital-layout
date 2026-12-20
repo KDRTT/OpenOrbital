@@ -1,0 +1,1 @@
+{"format": "openorbital.layout", "version": 1, "device": "spaceMouseEnterprise", "blocks": [{"kind": "action", "keys": [1], "actions": {"1": "key:a"}, "labels": {"1": ""}}]}

@@ -1,0 +1,25 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "language",
+  "formatVersion": 1,
+  "id": "lang.nl.openorbital.spacemouse-wireless",
+  "name": "SpaceMouse Wireless in het Nederlands",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "language": "nl",
+  "languageName": "Nederlands",
+  "translates": "openorbital.spacemouse-wireless",
+  "texts": {
+    "name": "SpaceMouse Wireless",
+    "brand": "3Dconnexion",
+    "key.left.label": "Linkerknop",
+    "key.right.label": "Rechterknop"
+  },
+  "checked": {
+    "name": "89660214",
+    "brand": "9ef6b592",
+    "key.left.label": "58b63cfd",
+    "key.right.label": "361fd907"
+  }
+}

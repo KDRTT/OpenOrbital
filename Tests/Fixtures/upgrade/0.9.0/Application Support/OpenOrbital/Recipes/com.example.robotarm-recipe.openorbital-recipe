@@ -1,0 +1,30 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 1,
+  "id": "com.example.robotarm-recipe",
+  "name": "Robot Arm",
+  "version": "1.0",
+  "author": "Example Author",
+  "license": "MIT",
+  "app": "com.example.robotarm",
+  "module": "robotarm",
+  "summary": "Grip, home and speed keys",
+  "detail": "Example recipe: keys for a robot arm app",
+  "commands": [
+    { "id": "robotarm.home", "label": "Home", "symbol": "house", "hint": "Home", "run": "key:cmd+h@com.example.robotarm" },
+    { "id": "robotarm.grip", "label": "Grip", "symbol": "hand.raised", "run": "key:space@com.example.robotarm" },
+    { "id": "robotarm.release", "label": "Release", "symbol": "hand.raised.slash", "run": "key:shift+space@com.example.robotarm" },
+    { "id": "robotarm.stop", "label": "Stop", "symbol": "stop", "icon": "stop", "run": "key:escape@com.example.robotarm" },
+    { "id": "robotarm.mute", "label": "Mute", "symbol": "speaker.slash", "run": "media:mute" }
+  ],
+  "blocks": [
+    {
+      "kind": "robotarm.grip",
+      "label": "Gripper",
+      "symbol": "hand.raised",
+      "sizes": [3],
+      "keys": { "3": ["robotarm.grip", "robotarm.release", "robotarm.stop"] }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "format": "openorbital.backup",
+  "formatVersion": 1,
+  "created": "2026-12-13T14:05:22Z",
+  "reason": "export",
+  "app": { "version": "0.2.0", "build": "3" },
+  "formats": { "backup": 1, "recipe": 1, "layout": 1, "settings": 1 },
+  "settings": {
+    "scrollInverted": true,
+    "bridgeSpeed": 1.5
+  },
+  "recipes": []
+}

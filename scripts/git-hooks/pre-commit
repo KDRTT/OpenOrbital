@@ -1,0 +1,53 @@
+#!/bin/bash
+# Pre-commit gate. Install it once per clone with scripts/install-git-hooks.sh.
+# 1. Commits that touch no code, tests, scripts, languages, recipes, schemas or resources pass at once.
+# 2. Shows the staged test files that are changed or deleted, and refuses a commit
+#    with fewer @Test cases than HEAD, unless ALLOW_FEWER_TESTS=1.
+# 3. Runs scripts/test.sh and refuses the commit when it fails.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if ! git diff --cached --name-only | grep -qE '^(Sources/|Tests/|scripts/|Languages/|Recipes/|Schemas/|Resources/|Package\.swift$)'; then
+  exit 0
+fi
+
+# Counts @Test in Tests/: pass --cached for the staged tree, or a commit.
+# git grep exits 1 when nothing matches (zero tests); any other failure stops the hook.
+count_tests() {
+  local found status=0
+  found="$(git grep -o -w -e '@Test' "$@" -- Tests/)" || status=$?
+  if [ "$status" -gt 1 ]; then
+    echo "pre-commit: could not count the tests (git grep $*)." >&2
+    exit 1
+  fi
+  if [ -z "$found" ]; then echo 0; else echo "$found" | wc -l | tr -d ' '; fi
+}
+
+changed="$(git diff --cached --name-status --diff-filter=MDR -- Tests/)"
+if [ -n "$changed" ]; then
+  echo "pre-commit: staged test files that are changed or deleted:"
+  echo "$changed" | sed 's/^/  /'
+fi
+
+staged_count="$(count_tests --cached)"
+if git rev-parse --verify -q HEAD >/dev/null; then
+  head_count="$(count_tests HEAD)"
+else
+  head_count=0   # First commit: nothing to compare with.
+fi
+echo "pre-commit: @Test cases: $staged_count staged, $head_count in HEAD."
+
+if [ "$staged_count" -lt "$head_count" ]; then
+  if [ "${ALLOW_FEWER_TESTS:-}" = "1" ]; then
+    echo "pre-commit: fewer tests than HEAD, allowed by ALLOW_FEWER_TESTS=1."
+  else
+    echo "pre-commit: refused. This commit has fewer @Test cases than HEAD ($staged_count < $head_count)." >&2
+    echo "pre-commit: if removing tests is on purpose, commit again with ALLOW_FEWER_TESTS=1." >&2
+    exit 1
+  fi
+fi
+
+if ! scripts/test.sh; then
+  echo "pre-commit: refused. scripts/test.sh failed." >&2
+  exit 1
+fi

@@ -1,0 +1,58 @@
+{
+  "format": "openorbital.layout",
+  "version": 2,
+  "name": "Robot Arm",
+  "app": "com.example.robotarm",
+  "device": "spaceMouseEnterprise",
+  "screens": [
+    {
+      "blocks": [
+        { "kind": "robotarm.status", "keys": [1, 2, 3] },
+        { "kind": "action", "keys": [4], "actions": { "4": "command:robotarm.home" }, "labels": { "4": "Home" } },
+        { "kind": "action", "keys": [6], "actions": { "6": "open:https://example.com/robot/help" }, "labels": { "6": "Help" } }
+      ],
+      "keys": { "esc": "key:escape@com.example.robotarm", "fit": "command:robotarm.home" }
+    },
+    {
+      "context": "teach",
+      "blocks": [
+        { "kind": "robotarm.status", "keys": [1, 2, 3] },
+        {
+          "kind": "built",
+          "keys": [4, 5],
+          "built": {
+            "id": "b-grip",
+            "name": "Grip",
+            "app": "com.example.robotarm",
+            "size": 2,
+            "icon": { "source": "line:hand", "weight": "bold", "size": 28, "colour": "#FFD60A" },
+            "text": { "label": "Grip", "size": "large", "bold": true, "place": "beside", "colour": "#FFFFFF" },
+            "tile": { "background": "#2B2B2B", "outline": 0, "outlineColour": "#FFD60A", "corners": 10, "pulse": true },
+            "behaviour": { "action": "command:robotarm.grip", "pressed": "fill", "active": "never" }
+          }
+        },
+        { "kind": "action", "keys": [6], "actions": { "6": "command:robotarm.home" }, "labels": { "6": "Home" } }
+      ],
+      "keys": { "esc": "key:escape@com.example.robotarm", "enter": "key:return@com.example.robotarm" }
+    },
+    {
+      "context": "run",
+      "blocks": [
+        { "kind": "robotarm.status", "keys": [1, 2] },
+        { "kind": "action", "keys": [12], "actions": { "12": "system:lockMac" }, "labels": { "12": "Lock" } }
+      ]
+    }
+  ],
+  "builtBlocks": [
+    {
+      "id": "b-grip",
+      "name": "Grip",
+      "app": "com.example.robotarm",
+      "size": 2,
+      "icon": { "source": "line:hand", "weight": "bold", "size": 28, "colour": "#FFD60A" },
+      "text": { "label": "Grip", "size": "large", "bold": true, "place": "beside", "colour": "#FFFFFF" },
+      "tile": { "background": "#2B2B2B", "outline": 0, "outlineColour": "#FFD60A", "corners": 10, "pulse": true },
+      "behaviour": { "action": "command:robotarm.grip", "pressed": "fill", "active": "never" }
+    }
+  ]
+}

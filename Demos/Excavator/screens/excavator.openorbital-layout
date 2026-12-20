@@ -1,0 +1,2228 @@
+{
+  "format": "openorbital.layout",
+  "version": 2,
+  "name": "Moon Excavator",
+  "app": "com.kdrtt.excavator-demo",
+  "device": "spaceMouseEnterprise",
+  "screens": [
+    {
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exgrip",
+            "name": "Excavator · Grip",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.grip",
+              "weight": "regular",
+              "size": 32,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Grip",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.grip",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exreleasekey",
+            "name": "Excavator · Release key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Release",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhome",
+            "name": "Excavator · Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "empty",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exgrip",
+            "name": "Excavator · Grip",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.grip",
+              "weight": "regular",
+              "size": 32,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Grip",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.grip",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exreleasekey",
+            "name": "Excavator · Release key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Release",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhome",
+            "name": "Excavator · Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "inreach",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exgriploud",
+            "name": "Excavator · Grip, pod in reach",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.grip",
+              "weight": "bold",
+              "size": 38,
+              "colour": "#FFFFFF"
+            },
+            "text": {
+              "label": "GRIP",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#136B30",
+              "outline": 3,
+              "outlineColour": "#7CF29A",
+              "corners": 10,
+              "pulse": true
+            },
+            "behaviour": {
+              "action": "command:excavator.grip",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exreleasekey",
+            "name": "Excavator · Release key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Release",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhome",
+            "name": "Excavator · Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "pulling",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-expull",
+            "name": "Excavator · Pull it out",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.rack",
+              "weight": "bold",
+              "size": 34,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "PULL OUT",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A2A00",
+              "outline": 2,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "none",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exreleasekey",
+            "name": "Excavator · Release key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Release",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhome",
+            "name": "Excavator · Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "carrying",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exrelease",
+            "name": "Excavator · Release",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "regular",
+              "size": 32,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Release",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exgripkey",
+            "name": "Excavator · Grip key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.grip",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Grip",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.grip",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhome",
+            "name": "Excavator · Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "overpad",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exreleaseloud",
+            "name": "Excavator · Release, over the pad",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "bold",
+              "size": 38,
+              "colour": "#FFFFFF"
+            },
+            "text": {
+              "label": "RELEASE",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#136B30",
+              "outline": 3,
+              "outlineColour": "#7CF29A",
+              "corners": 10,
+              "pulse": true
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exgripkey",
+            "name": "Excavator · Grip key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.grip",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Grip",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.grip",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhome",
+            "name": "Excavator · Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "stopped",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exstopped",
+            "name": "Excavator · Stopped, press for Home",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "bold",
+              "size": 36,
+              "colour": "#FFFFFF"
+            },
+            "text": {
+              "label": "STOPPED",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#B71C1C",
+              "outline": 0,
+              "outlineColour": "#FFFFFF",
+              "corners": 10,
+              "pulse": true
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exreleasekey",
+            "name": "Excavator · Release key",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.release",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Release",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.release",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhomeamber",
+            "name": "Excavator · Home, to recover",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "bold",
+              "size": 30,
+              "colour": "#1A1200"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#1A1200"
+            },
+            "tile": {
+              "background": "#FFB000",
+              "outline": 0,
+              "outlineColour": "#1A1200",
+              "corners": 10,
+              "pulse": true
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstopred",
+            "name": "Excavator · Stop, stopped",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FFFFFF"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#B71C1C",
+              "outline": 0,
+              "outlineColour": "#FFFFFF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    },
+    {
+      "context": "finished",
+      "blocks": [
+        {
+          "kind": "excavator.target",
+          "keys": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "excavator.cargo",
+          "keys": [
+            3
+          ]
+        },
+        {
+          "kind": "excavator.machine",
+          "keys": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "excavator.clock",
+          "keys": [
+            6
+          ]
+        },
+        {
+          "kind": "built",
+          "keys": [
+            7,
+            8
+          ],
+          "built": {
+            "id": "b-exagain",
+            "name": "Excavator · Again",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 2,
+            "icon": {
+              "source": "line:rotate-ccw",
+              "weight": "bold",
+              "size": 38,
+              "colour": "#FFFFFF"
+            },
+            "text": {
+              "label": "AGAIN",
+              "size": "large",
+              "bold": true,
+              "place": "beside",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#136B30",
+              "outline": 3,
+              "outlineColour": "#7CF29A",
+              "corners": 10,
+              "pulse": true
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            9
+          ],
+          "built": {
+            "id": "b-exliftoff",
+            "name": "Excavator · Lift-off",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.liftoff",
+              "weight": "regular",
+              "size": 30,
+              "colour": "#FFB000"
+            },
+            "text": {
+              "label": "Lift-off",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A2A00",
+              "outline": 0,
+              "outlineColour": "#FFB000",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "none",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            10
+          ],
+          "built": {
+            "id": "b-exview",
+            "name": "Excavator · View",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.cab",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#5CC8FF"
+            },
+            "text": {
+              "label": "View",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#2B2B2B",
+              "outline": 0,
+              "outlineColour": "#5CC8FF",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.view",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            11
+          ],
+          "built": {
+            "id": "b-exhomedim",
+            "name": "Excavator · Home, dim",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.home",
+              "weight": "regular",
+              "size": 22,
+              "colour": "#5C5C5C"
+            },
+            "text": {
+              "label": "Home",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#5C5C5C"
+            },
+            "tile": {
+              "background": "#161616",
+              "outline": 0,
+              "outlineColour": "#5C5C5C",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.home",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        },
+        {
+          "kind": "built",
+          "keys": [
+            12
+          ],
+          "built": {
+            "id": "b-exstop",
+            "name": "Excavator · Stop",
+            "app": "com.kdrtt.excavator-demo",
+            "size": 1,
+            "icon": {
+              "source": "line:excavator.stop",
+              "weight": "regular",
+              "size": 28,
+              "colour": "#FF4D4D"
+            },
+            "text": {
+              "label": "Stop",
+              "size": "medium",
+              "bold": true,
+              "place": "below",
+              "colour": "#FFFFFF"
+            },
+            "tile": {
+              "background": "#3A1010",
+              "outline": 0,
+              "outlineColour": "#FF4D4D",
+              "corners": 10
+            },
+            "behaviour": {
+              "action": "command:excavator.stop",
+              "pressed": "fill",
+              "active": "never"
+            }
+          }
+        }
+      ],
+      "keys": {
+        "esc": "command:excavator.stop",
+        "fit": "command:excavator.home"
+      }
+    }
+  ],
+  "builtBlocks": [
+    {
+      "id": "b-exgrip",
+      "name": "Excavator · Grip",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:excavator.grip",
+        "weight": "regular",
+        "size": 32,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "Grip",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#2B2B2B",
+        "outline": 0,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.grip",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exreleasekey",
+      "name": "Excavator · Release key",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.release",
+        "weight": "regular",
+        "size": 28,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "Release",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#2B2B2B",
+        "outline": 0,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.release",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exview",
+      "name": "Excavator · View",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.cab",
+        "weight": "regular",
+        "size": 28,
+        "colour": "#5CC8FF"
+      },
+      "text": {
+        "label": "View",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#2B2B2B",
+        "outline": 0,
+        "outlineColour": "#5CC8FF",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.view",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exhome",
+      "name": "Excavator · Home",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.home",
+        "weight": "regular",
+        "size": 28,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "Home",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#2B2B2B",
+        "outline": 0,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.home",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exstop",
+      "name": "Excavator · Stop",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.stop",
+        "weight": "regular",
+        "size": 28,
+        "colour": "#FF4D4D"
+      },
+      "text": {
+        "label": "Stop",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#3A1010",
+        "outline": 0,
+        "outlineColour": "#FF4D4D",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.stop",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exgriploud",
+      "name": "Excavator · Grip, pod in reach",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:excavator.grip",
+        "weight": "bold",
+        "size": 38,
+        "colour": "#FFFFFF"
+      },
+      "text": {
+        "label": "GRIP",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#136B30",
+        "outline": 3,
+        "outlineColour": "#7CF29A",
+        "corners": 10,
+        "pulse": true
+      },
+      "behaviour": {
+        "action": "command:excavator.grip",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-expull",
+      "name": "Excavator · Pull it out",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:excavator.rack",
+        "weight": "bold",
+        "size": 34,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "PULL OUT",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#3A2A00",
+        "outline": 2,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "none",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exrelease",
+      "name": "Excavator · Release",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:excavator.release",
+        "weight": "regular",
+        "size": 32,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "Release",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#2B2B2B",
+        "outline": 0,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.release",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exgripkey",
+      "name": "Excavator · Grip key",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.grip",
+        "weight": "regular",
+        "size": 28,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "Grip",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#2B2B2B",
+        "outline": 0,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.grip",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exreleaseloud",
+      "name": "Excavator · Release, over the pad",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:excavator.release",
+        "weight": "bold",
+        "size": 38,
+        "colour": "#FFFFFF"
+      },
+      "text": {
+        "label": "RELEASE",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#136B30",
+        "outline": 3,
+        "outlineColour": "#7CF29A",
+        "corners": 10,
+        "pulse": true
+      },
+      "behaviour": {
+        "action": "command:excavator.release",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exstopped",
+      "name": "Excavator · Stopped, press for Home",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:excavator.stop",
+        "weight": "bold",
+        "size": 36,
+        "colour": "#FFFFFF"
+      },
+      "text": {
+        "label": "STOPPED",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#B71C1C",
+        "outline": 0,
+        "outlineColour": "#FFFFFF",
+        "corners": 10,
+        "pulse": true
+      },
+      "behaviour": {
+        "action": "command:excavator.home",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exhomeamber",
+      "name": "Excavator · Home, to recover",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.home",
+        "weight": "bold",
+        "size": 30,
+        "colour": "#1A1200"
+      },
+      "text": {
+        "label": "Home",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#1A1200"
+      },
+      "tile": {
+        "background": "#FFB000",
+        "outline": 0,
+        "outlineColour": "#1A1200",
+        "corners": 10,
+        "pulse": true
+      },
+      "behaviour": {
+        "action": "command:excavator.home",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exstopred",
+      "name": "Excavator · Stop, stopped",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.stop",
+        "weight": "regular",
+        "size": 28,
+        "colour": "#FFFFFF"
+      },
+      "text": {
+        "label": "Stop",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#B71C1C",
+        "outline": 0,
+        "outlineColour": "#FFFFFF",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.stop",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exagain",
+      "name": "Excavator · Again",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 2,
+      "icon": {
+        "source": "line:rotate-ccw",
+        "weight": "bold",
+        "size": 38,
+        "colour": "#FFFFFF"
+      },
+      "text": {
+        "label": "AGAIN",
+        "size": "large",
+        "bold": true,
+        "place": "beside",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#136B30",
+        "outline": 3,
+        "outlineColour": "#7CF29A",
+        "corners": 10,
+        "pulse": true
+      },
+      "behaviour": {
+        "action": "command:excavator.home",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exliftoff",
+      "name": "Excavator · Lift-off",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.liftoff",
+        "weight": "regular",
+        "size": 30,
+        "colour": "#FFB000"
+      },
+      "text": {
+        "label": "Lift-off",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#FFFFFF"
+      },
+      "tile": {
+        "background": "#3A2A00",
+        "outline": 0,
+        "outlineColour": "#FFB000",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "none",
+        "pressed": "fill",
+        "active": "never"
+      }
+    },
+    {
+      "id": "b-exhomedim",
+      "name": "Excavator · Home, dim",
+      "app": "com.kdrtt.excavator-demo",
+      "size": 1,
+      "icon": {
+        "source": "line:excavator.home",
+        "weight": "regular",
+        "size": 22,
+        "colour": "#5C5C5C"
+      },
+      "text": {
+        "label": "Home",
+        "size": "medium",
+        "bold": true,
+        "place": "below",
+        "colour": "#5C5C5C"
+      },
+      "tile": {
+        "background": "#161616",
+        "outline": 0,
+        "outlineColour": "#5C5C5C",
+        "corners": 10
+      },
+      "behaviour": {
+        "action": "command:excavator.home",
+        "pressed": "fill",
+        "active": "never"
+      }
+    }
+  ]
+}

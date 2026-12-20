@@ -1,0 +1,187 @@
+{
+  "format": "openorbital.backup",
+  "formatVersion": 1,
+  "created": "2026-12-13T14:05:22Z",
+  "reason": "export",
+  "app": {
+    "version": "0.2.0",
+    "build": "3"
+  },
+  "formats": {
+    "backup": 1,
+    "recipe": 1,
+    "layout": 1,
+    "settings": 1
+  },
+  "settings": {
+    "mode": "own",
+    "usageWindow": "weekly",
+    "scrollInverted": true,
+    "ledAttention": false,
+    "showSessions": true,
+    "navBridge": true,
+    "bridgeSpeed": 1.5,
+    "recipes.off": [
+      "openorbital.music"
+    ],
+    "recipes.removed": {
+      "com.example.old-tools": {
+        "name": "Old Tools",
+        "kind": "app",
+        "module": "oldtools",
+        "date": "2026-12-12T09:30:00Z"
+      }
+    },
+    "layout.migrated": 1,
+    "settings.formatVersion": 1,
+    "blocks.built": [
+      {
+        "id": "b-k3m9qr2a",
+        "name": "Speed",
+        "app": "com.example.robotarm",
+        "size": 1,
+        "icon": {
+          "source": "line:gauge",
+          "weight": "regular",
+          "size": 24,
+          "colour": "#4C9BF5"
+        },
+        "text": {
+          "label": "Speed",
+          "size": "medium",
+          "bold": true,
+          "place": "below",
+          "colour": "#FFFFFF"
+        },
+        "tile": {
+          "background": "#12233F",
+          "outline": 0,
+          "outlineColour": "#4C9BF5",
+          "corners": 8
+        },
+        "behaviour": {
+          "action": "key:cmd+up@com.example.robotarm",
+          "pressed": "fill",
+          "active": "never"
+        }
+      }
+    ],
+    "device.cadMouseProWireless.speed": 1.2,
+    "device.cadMouseProWireless.smoothScrolling": true,
+    "device.cadMouseProWireless.excludedApps": [
+      "com.example.game"
+    ],
+    "device.cadMouseProWireless.button.middle": "cmd+w",
+    "device.spaceMouseEnterprise.key.esc": "none",
+    "device.spaceMouseWireless.bridgeAxes": {
+      "settings": [
+        "panX",
+        {
+          "source": "x",
+          "invert": false,
+          "speed": 1
+        },
+        "zoom",
+        {
+          "source": "y",
+          "invert": false,
+          "speed": 1.5
+        }
+      ]
+    },
+    "layout.spaceMouseEnterprise.com.example.robotarm": {
+      "version": 1,
+      "id": "com.example.robotarm",
+      "name": "Robot Arm",
+      "device": "spaceMouseEnterprise",
+      "app": "com.example.robotarm",
+      "blocks": [
+        {
+          "kind": "robotarm.grip",
+          "keys": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "action",
+          "keys": [
+            4
+          ],
+          "actions": {
+            "4": "open:https://example.com/robot/help"
+          },
+          "labels": {
+            "4": "Help"
+          }
+        }
+      ],
+      "keys": {
+        "esc": "key:escape@com.example.robotarm"
+      }
+    },
+    "layout.spaceMouseEnterprise.com.example.robotarm@teach": {
+      "version": 1,
+      "id": "com.example.robotarm@teach",
+      "name": "Robot Arm",
+      "device": "spaceMouseEnterprise",
+      "app": "com.example.robotarm",
+      "context": "teach",
+      "blocks": [
+        {
+          "kind": "action",
+          "keys": [
+            1
+          ],
+          "actions": {
+            "1": "key:t@com.example.robotarm"
+          },
+          "labels": {
+            "1": "Teach"
+          }
+        }
+      ]
+    },
+    "layout.spaceMouseEnterprise._pinned": [
+      {
+        "kind": "action",
+        "keys": [
+          12
+        ],
+        "actions": {
+          "12": "media:playPause"
+        }
+      }
+    ],
+    "layout.spaceMouseEnterprise._screenKeys": {
+      "V1": "claude",
+      "V3": ""
+    },
+    "focus.spaceMouseEnterprise.app.com.example.robotarm.behaviour": "request",
+    "focus.spaceMouseEnterprise.app.com.example.robotarm.snap": true,
+    "focus.spaceMouseEnterprise.part.cap": "follow",
+    "focus.spaceMouseEnterprise.lock": [
+      "display",
+      "keys"
+    ],
+    "special.spaceMouseEnterprise.pair.ctrl.esc": "media:mute"
+  },
+  "recipes": [
+    {
+      "id": "com.example.robotarm-recipe",
+      "text": "{\n  \"format\": \"openorbital.recipe\",\n  \"kind\": \"app\",\n  \"formatVersion\": 1,\n  \"id\": \"com.example.robotarm-recipe\",\n  \"name\": \"Robot Arm\",\n  \"version\": \"1.0\",\n  \"author\": \"Example Author\",\n  \"license\": \"MIT\",\n  \"app\": \"com.example.robotarm\",\n  \"module\": \"robotarm\",\n  \"summary\": \"Grip, home and speed keys\",\n  \"detail\": \"Example recipe: keys for a robot arm app\",\n  \"commands\": [\n    { \"id\": \"robotarm.home\", \"label\": \"Home\", \"symbol\": \"house\", \"hint\": \"Home\", \"run\": \"key:cmd+h@com.example.robotarm\" },\n    { \"id\": \"robotarm.grip\", \"label\": \"Grip\", \"symbol\": \"hand.raised\", \"run\": \"key:space@com.example.robotarm\" },\n    { \"id\": \"robotarm.release\", \"label\": \"Release\", \"symbol\": \"hand.raised.slash\", \"run\": \"key:shift+space@com.example.robotarm\" },\n    { \"id\": \"robotarm.stop\", \"label\": \"Stop\", \"symbol\": \"stop\", \"icon\": \"stop\", \"run\": \"key:escape@com.example.robotarm\" },\n    { \"id\": \"robotarm.mute\", \"label\": \"Mute\", \"symbol\": \"speaker.slash\", \"run\": \"media:mute\" }\n  ],\n  \"blocks\": [\n    {\n      \"kind\": \"robotarm.grip\",\n      \"label\": \"Gripper\",\n      \"symbol\": \"hand.raised\",\n      \"sizes\": [3],\n      \"keys\": { \"3\": [\"robotarm.grip\", \"robotarm.release\", \"robotarm.stop\"] }\n    }\n  ]\n}\n",
+      "sha256": "fc41cb77f945a4535a9e7b1f650e42ad7217e645522d1bf25fdac1262c14adda",
+      "approved": "2026-12-13T10:00:00Z"
+    },
+    {
+      "id": "com.example.cad-icons",
+      "text": "{\n  \"format\": \"openorbital.recipe\",\n  \"kind\": \"icons\",\n  \"formatVersion\": 1,\n  \"id\": \"com.example.cad-icons\",\n  \"name\": \"CAD Icons\",\n  \"version\": \"2.0\",\n  \"author\": \"Example Author\",\n  \"license\": \"ISC\",\n  \"source\": \"https://example.com/cad-icons\",\n  \"prefix\": \"cad\",\n  \"grid\": 24,\n  \"icons\": [\n    { \"name\": \"fillet\", \"paths\": [\"M4 20V10a6 6 0 0 1 6-6h10\", \"M4 20h16\"], \"tags\": [\"round\", \"edge\"] },\n    { \"name\": \"hole\", \"paths\": [\"M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0\"], \"filled\": [0] },\n    { \"name\": \"chamfer\", \"paths\": [\"M4 20V9l5-5h11\", \"M4 20h16\"], \"tags\": [\"bevel\", \"edge\"] },\n    { \"name\": \"extrude\", \"paths\": [\"M6 18h12\", \"M12 18V6\", \"m8 10 4-4 4 4\"], \"tags\": [\"pull\", \"solid\"] }\n  ],\n  \"translations\": {\n    \"nl\": { \"icon.fillet.tags\": [\"afronding\", \"rand\"], \"icon.chamfer.tags\": [\"afschuining\", \"rand\"] }\n  }\n}\n",
+      "sha256": "67560f3021e4f6fd2f87df1a6e1bef66e287a17f4d2c90fae18ffc0905b77036",
+      "approved": "2026-12-13T10:01:00Z"
+    }
+  ],
+  "files": {
+    "shortcuts.json": "{\n  \"claude.copy\": \"cmd+shift+c\"\n}\n"
+  }
+}

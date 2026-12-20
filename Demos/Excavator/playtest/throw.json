@@ -1,0 +1,173 @@
+{
+  "devices": 2,
+  "note": "A throw: pod 1 is taken from the rack, the tracks turn towards the pad, the cab winds up and swings, and Release mid-swing throws the pod; it lands on the pad, hops, slides and comes to rest there. Found by a search over the swing’s timing on this simulation: 0.1 s earlier or later moves the landing about a metre.",
+  "steps": [
+    {
+      "for": 0.5,
+      "snapshot": "start"
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 3.183333333333333,
+      "note": "pod 1: drive towards the rack"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "rz": 1
+      },
+      "for": 0.45,
+      "note": "pod 1: turn the cab to the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 0.6,
+      "note": "pod 1: up to the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "rx": 1
+      },
+      "for": 1.75,
+      "note": "pod 1: tilt the grapple level"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "y": 0.6
+      },
+      "for": 4.8,
+      "note": "pod 1: reach into the slot round the pod’s end"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "commands": [
+        "grip"
+      ],
+      "for": 0.6,
+      "note": "pod 1: grip"
+    },
+    {
+      "arm": {
+        "y": -1
+      },
+      "for": 0.7833333333333334,
+      "note": "pod 1: pull it straight out"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "rx": -1
+      },
+      "for": 1.75,
+      "note": "pod 1: point the grapple down"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 1.1,
+      "note": "pod 1: lift"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "rz": -1
+      },
+      "for": 0.4666666666666667,
+      "note": "pod 1: cab straight again"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "x": 1
+      },
+      "for": 1.3333333333333333,
+      "note": "pod 1: towards the pad: turn the tracks"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 1.0,
+      "note": "drive a little closer: the pad is about 7 m away"
+    },
+    {
+      "for": 0.6
+    },
+    {
+      "drive": {
+        "rz": 1
+      },
+      "for": 1.1,
+      "note": "wind up: turn the cab to the left"
+    },
+    {
+      "for": 0.8
+    },
+    {
+      "drive": {
+        "rz": -1
+      },
+      "for": 0.4,
+      "note": "swing the cab back to the right"
+    },
+    {
+      "commands": [
+        "release"
+      ],
+      "drive": {
+        "rz": -1
+      },
+      "for": 0.4,
+      "note": "release mid-swing: the pod leaves the jaws at about 2.7 m/s",
+      "snapshot": "release"
+    },
+    {
+      "for": 1.2,
+      "note": "it flies slowly, in lunar gravity, and lands on the pad",
+      "snapshot": "in-flight"
+    },
+    {
+      "for": 0.8,
+      "note": "a low hop",
+      "snapshot": "bounce"
+    },
+    {
+      "for": 2.0,
+      "note": "it slides a little and comes to rest on the pad: only now it counts",
+      "snapshot": "at-rest"
+    },
+    {
+      "for": 2.0
+    }
+  ]
+}

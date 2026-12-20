@@ -1,0 +1,11 @@
+Open Orbital — Copyright 2026 Kristof Deruyttere (https://github.com/KDRTT/OpenOrbital)
+Licensed under the MIT License (see LICENSE).
+
+Open Orbital is not affiliated with, endorsed by or sponsored by Anthropic, 3Dconnexion or Apple.
+"Claude" is a trademark of Anthropic. "3Dconnexion" and "SpaceMouse" are trademarks of 3Dconnexion.
+"Apple Music" is a trademark of Apple Inc.
+The block editor's built-in icons are Lucide 1.50.0 (https://lucide.dev), ISC License, Copyright (c) 2026 Lucide
+Icons and Contributors; the icons derived from Feather are MIT License, Copyright (c) 2013-present Cole Bemis. Lucide's
+LICENSE file ships whole in the app (Resources/Lucide-LICENSE.txt) and shows in the About window.
+The 3Dconnexion Navigation Library is not included; it is installed by the 3DxWare driver
+and is covered by 3Dconnexion's own SDK license.

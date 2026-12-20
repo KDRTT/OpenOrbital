@@ -1,0 +1,1 @@
+{"format":"openorbital.recipe","kind":"app","formatVersion":1,"id":"com.example.music2","name":"M","app":"com.apple.Music","module":"mymusic","commands":[{"id":"mymusic.x","label":"L","symbol":"s","run":"media:next"}]}

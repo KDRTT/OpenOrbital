@@ -1,0 +1,33 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 2,
+  "id": "com.example.robotarm-stream",
+  "name": "Robot Arm",
+  "version": "2.0",
+  "author": "Example Author",
+  "license": "MIT",
+  "app": "com.example.robotarm",
+  "module": "robotarm",
+  "summary": "The cap moves the arm",
+  "detail": "Example recipe: an app that speaks the motion stream",
+  "motion": { "axes": ["x", "y", "z", "rx", "ry", "rz"], "background": true },
+  "contexts": [
+    { "id": "teach", "label": "Teach" },
+    { "id": "run", "label": "Run" }
+  ],
+  "commands": [
+    { "id": "robotarm.grip", "label": "Grip", "symbol": "hand.raised", "run": "stream" },
+    { "id": "robotarm.home", "label": "Home", "symbol": "house", "run": "key:cmd+h@com.example.robotarm" }
+  ],
+  "blocks": [
+    { "kind": "robotarm.status", "label": "Status", "symbol": "gauge.medium", "sizes": [1, 2], "live": true },
+    {
+      "kind": "robotarm.keys",
+      "label": "Grip and home",
+      "symbol": "hand.raised",
+      "sizes": [2],
+      "keys": { "2": ["robotarm.grip", "robotarm.home"] }
+    }
+  ]
+}

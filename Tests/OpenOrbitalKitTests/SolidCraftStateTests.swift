@@ -1,0 +1,136 @@
+import Foundation
+import Testing
+@testable import OpenOrbitalCore
+@testable import OpenOrbitalKit
+
+/// SolidCraft says over its navigation bridge where the user is and which commands can't start (its change #32045): the
+/// device shows that mode's screen and draws those keys grey.
+@MainActor
+@Suite(.serialized) struct SolidCraftStateTests {
+    static let app = ModuleCatalog.solidCraftApp
+    typealias Wire = NavBridgeServerTests
+
+    /// With SolidCraft's recipe alone: Claude's screen would lie over the apps' screens until the user leaves it.
+    private func controller() -> StandaloneController {
+        StandaloneController(device: FakeDevice(), hooks: .init(send: { _, _ in true }, scroll: { _, _ in }, handBack: {}, now: { 0 }), settings: UserDefaults(suiteName: "csm-test-\(UUID().uuidString)")!,
+                             registry: try! RecipeRegistry(Recipes.builtIn.filter { $0.app?.provider == "solidcraft" }))
+    }
+
+    @Test func onlySolidCraftIsAskedAndOnlySolidCraftIsHeard() async throws {
+        let wire = Wire(), server = try await wire.server()
+        defer { server.stop() }
+        var contexts: [[String]] = [], unavailable: [[String]] = []
+        server.onContext = { contexts.append($0) }; server.onUnavailable = { unavailable.append($0) }
+        let demo = try LoopbackClient(port: server.listeningPort!)
+        demo.send(#"{"t":"hello","client":"Robot Arm demo"}"# + "\n" + #"{"t":"context","ids":["sketch"]}"# + "\n")
+        try await wire.until { demo.poll(); return demo.lines.count >= 1 }
+        #expect(demo.lines == [NavBridgeServer.hello] && !NavBridgeServer.hello.contains("state"))      // as ever
+        let solidCraft = try LoopbackClient(port: server.listeningPort!)
+        solidCraft.send(Wire.solidCraftHello)
+        try await wire.until { solidCraft.poll(); return solidCraft.lines.count >= 1 }
+        let hello = try #require(JSONSerialization.jsonObject(with: Data(solidCraft.lines[0].utf8)) as? [String: Any])
+        #expect(hello["state"] as? Int == 1 && hello["t"] as? String == "hello" && hello["device"] as? String == "SpaceMouse Enterprise" && hello.count == 4)
+        // The lines as SolidCraft writes them; one that breaks the rules is passed over and closes nothing.
+        solidCraft.send(#"{"ids":["Sketch!"],"t":"context"}"# + "\n" + #"{"ids":["sketch","sheetmetal","design"],"t":"context"}"# + "\n"
+                        + #"{"commands":["solid.extrude","solid.fillet"],"more":true,"t":"unavailable"}"# + "\n")
+        try await wire.until { !contexts.isEmpty && !unavailable.isEmpty }
+        #expect(contexts == [["sketch", "sheetmetal", "design"]] && unavailable == [["solid.extrude", "solid.fillet"]])
+        // A burst: the last state always comes.
+        for n in 0..<20 { solidCraft.send(#"{"ids":["m\#(n)"],"t":"context"}"# + "\n") }
+        try await wire.until { contexts.last == ["m19"] }
+        #expect(contexts.last == ["m19"] && !contexts.contains(["sketch"]))
+        // SolidCraft goes: its mode and its grey keys go with it. The demo is still there.
+        shutdown(solidCraft.fd, SHUT_RDWR)
+        try await wire.until { contexts.last == [] && unavailable.last == [] }
+        #expect(contexts.last == [] && unavailable.last == [] && server.clientCount == 1)
+    }
+
+    @Test func theModeChoosesTheScreenAndTheKeysGoGreyOverTheOldPort() async throws {
+        let wire = Wire(), server = try await wire.server(), c = controller()
+        defer { server.stop(); c.stop() }
+        c.follow(server); c.start()
+        let sketch = Layout(id: Self.app + "@sketch", name: "Sketch", device: "spaceMouseEnterprise", app: Self.app, context: "sketch",
+                            blocks: [.action(.command("solidcraft.line"), key: 1), .action(.command("solidcraft.move"), key: 2)])
+        let own = Layout(id: Self.app, name: "SolidCraft", device: "spaceMouseEnterprise", app: Self.app,
+                         blocks: [Block(kind: "solidcraft.modelTools", keys: [1, 2, 3]), .action(.command("solidcraft.line"), key: 4)])
+        c.layouts = [own]; c.contextLayouts = [sketch]
+        c.frontmostChanged(bundleID: Self.app, pid: 7)
+        #expect(c.state.layout == own)
+        let before = ScreenRenderer.render(c.state)
+        let solidCraft = try LoopbackClient(port: server.listeningPort!)
+        solidCraft.send(Wire.solidCraftHello + #"{"ids":["model","design"],"t":"context"}"# + "\n" + #"{"commands":["sketch.line","sketch.move"],"t":"unavailable"}"# + "\n")
+        try await wire.until { !c.state.greyCommands.isEmpty }
+        // Move starts in a model too, so its key stays; only Line can't start anything.
+        #expect(c.state.layout == own && c.state.greyCommands == ["solidcraft.line"])
+        let grey = ScreenRenderer.render(c.state)
+        #expect(grey != before)
+        var pressed = c.state; pressed.pressed = [4]
+        var same = pressed; same.greyCommands = []
+        #expect(ScreenRenderer.render(pressed) == ScreenRenderer.render(same))                          // it still works, and shows the press
+        solidCraft.send(#"{"ids":["sketch","model","design"],"t":"context"}"# + "\n" + #"{"commands":["solid.extrude","solid.move"],"t":"unavailable"}"# + "\n")
+        try await wire.until { c.state.layout == sketch && c.state.greyCommands == ["solidcraft.extrude"] }
+        #expect(c.state.layout == sketch && c.state.greyCommands == ["solidcraft.extrude"])
+        server.stop()                                                                                  // the port's setting goes off
+        #expect(c.state.layout == own && c.state.greyCommands.isEmpty && ScreenRenderer.render(c.state) == before)
+    }
+
+    /// SolidCraft is asked about its own ids for the commands its recipe offers (`watch`, SolidCraft #32045 after its
+    /// review): right after the hello, and again when the recipes change. Other clients never hear it.
+    @Test func solidCraftIsAskedAboutTheCommandsItsRecipeOffers() async throws {
+        let wire = Wire(), server = try await wire.server(), c = controller()
+        defer { server.stop(); c.stop() }
+        c.follow(server)
+        let offered = c.appCommands(of: Self.app)
+        #expect(offered.contains("sketch.line") && offered.contains("solid.move") && offered.contains("sketch.move"))
+        #expect(Set(offered).count == offered.count && c.appCommands(of: "com.example.none").isEmpty)
+        let demo = try LoopbackClient(port: server.listeningPort!)
+        demo.send(#"{"t":"hello","client":"Robot Arm demo"}"# + "\n")
+        let solidCraft = try LoopbackClient(port: server.listeningPort!)
+        solidCraft.send(Wire.solidCraftHello)
+        try await wire.until { solidCraft.poll(); return solidCraft.lines.count >= 2 }
+        let watch = try #require(JSONSerialization.jsonObject(with: Data(solidCraft.lines[1].utf8)) as? [String: Any])
+        #expect(watch["t"] as? String == "watch" && watch["commands"] as? [String] == offered)
+        server.watchedCommands = { ["solid.extrude"] }
+        server.watchChanged()
+        try await wire.until { solidCraft.poll(); return solidCraft.lines.count >= 3 }
+        #expect(solidCraft.lines[2] == #"{"t":"watch","commands":["solid.extrude"]}"#)
+        demo.poll()
+        #expect(demo.lines == [NavBridgeServer.hello])
+    }
+
+    /// The line names each id once, in order, and stays under SolidCraft's 4,096 bytes however many there are.
+    @Test func theWatchLineFitsSolidCraftsLine() throws {
+        #expect(NavBridgeServer.watchLine(["sketch.line", "solid.move", "sketch.line"]) == #"{"t":"watch","commands":["sketch.line","solid.move"]}"#)
+        #expect(NavBridgeServer.watchLine([]) == #"{"t":"watch","commands":[]}"#)
+        let many = (0..<400).map { "family\($0 % 7).command.\($0)" }
+        let line = NavBridgeServer.watchLine(many)
+        #expect(line.utf8.count < 4_000)
+        let read = try #require(JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any])
+        let kept = try #require(read["commands"] as? [String])
+        #expect(!kept.isEmpty && kept == Array(many.prefix(kept.count)))
+    }
+
+    @Test func overTheStreamToo() {
+        let s = StreamStage()
+        var heard: [String] = []
+        s.hub.onUnavailable = { heard.append($1 + ":" + $0.joined(separator: ",")) }
+        let robot = s.connect(StreamStage.program(StreamStage.robot, pid: 7))
+        s.say(#"{"t":"unavailable","commands":["arm.home"]}"#, robot.id)
+        s.hub.gone(robot.id)
+        #expect(heard == [StreamStage.robot + ":arm.home", StreamStage.robot + ":"])
+    }
+
+    @Test func theRecipeNamesTheAppsOwnCommands() throws {
+        let solidCraft = try #require(Recipes.registry().apps.first { $0.app == Self.app })
+        #expect(solidCraft.commands.first { $0.id == "solidcraft.move" }?.appCommands == ["solid.move", "sketch.move"])
+        #expect(solidCraft.commands.first { $0.id == "solidcraft.save" }?.appCommands == [])
+        func read(_ names: Any, version: Int = 2) throws -> [String]? {
+            let json: [String: Any] = ["format": "openorbital.recipe", "kind": "app", "formatVersion": version, "id": "com.example.x", "name": "X", "app": "com.example.x", "module": "x",
+                                       "commands": [["id": "x.a", "label": "A", "symbol": "a", "run": "key:a@front", "appCommands": names] as [String: Any]]]
+            return try RecipeValidator.read(JSONSerialization.data(withJSONObject: json), source: .user).app?.commands[0].appCommands
+        }
+        #expect(try read(["a.b", "plugin:x/y"]) == ["a.b", "plugin:x/y"])
+        #expect(try read(["a b"], version: 1) == [])                                                    // unknown in version 1, as before
+        for bad in [["a b"], [""], ["a", "a"], [1], Array(repeating: "a", count: 9), "a"] as [Any] { #expect(throws: RecipeError.self) { try read(bad) } }
+    }
+}

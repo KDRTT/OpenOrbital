@@ -1,0 +1,7 @@
+[
+  {"line": "{\"t\":\"hello\",\"stream\":2,\"name\":\"A\",\"profile\":\"axes\",\"want\":{\"devices\":\"yes\"}}", "code": "wrong-type", "field": "want.devices"},
+  {"line": "{\"t\":\"hello\",\"stream\":2,\"name\":\"A\",\"profile\":\"axes\",\"want\":{\"devices\":1}}", "code": "wrong-type", "field": "want.devices"},
+  {"line": "{\"t\":\"hello\",\"stream\":2,\"name\":\"A\",\"profile\":\"axes\",\"want\":{\"devices\":[]}}", "code": "wrong-type", "field": "want.devices"},
+  {"line": "{\"t\":\"hello\",\"stream\":2,\"name\":\"A\",\"profile\":\"axes\",\"want\":{\"devices\":{}}}", "code": "wrong-type", "field": "want.devices"},
+  {"line": "{\"t\":\"hello\",\"stream\":3,\"name\":\"A\",\"profile\":\"axes\",\"want\":{\"devices\":\"all\"}}", "code": "wrong-type", "field": "want.devices"}
+]

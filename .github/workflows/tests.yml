@@ -1,0 +1,79 @@
+# Runs the test suite on a pull request and on pushes to main.
+# No GitHub AI feature is used or allowed here: no Copilot review, no AI autofix, no code-scanning autofix.
+# This file was written without a GitHub runner at hand and has not been run yet: the first run is the test.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request or branch makes the older run pointless.
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # The code needs Swift 6.3 or later (Xcode 26.4+): macos-15's default Xcode 16.4 (Swift 6.1) can't build it.
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      # The runner has no 3Dconnexion driver. OPENORBITAL_NO_NAVLIB=1 (set explicitly below) builds the driver bridge as
+      # a stub that never opens a session. Without the variable, a Mac without the driver fails to build, on purpose.
+      # Xcode 26.6 when the image has it, else the newest Xcode 26.x it does have.
+      - name: Xcode 26.6
+        run: |
+          XCODE=/Applications/Xcode_26.6.app
+          if [ ! -d "$XCODE" ]; then
+            XCODE="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          fi
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+      - name: Swift version
+        run: swift --version
+      - name: Tests
+        env:
+          OPENORBITAL_NO_NAVLIB: "1"
+        run: scripts/test.sh
+      # The packaging in a stub build: the app, the helper and the pane are built, stripped and signed ad hoc, and the
+      # checks of scripts/build.sh run (no home folder or checkout path in the files). No notarisation, no secrets.
+      - name: Packaging smoke test (stub build)
+        env:
+          OPENORBITAL_NO_NAVLIB: "1"
+          ALLOW_STUB: "1"
+          SIGN_IDENTITY: "-"
+        run: scripts/build.sh
+      - name: Recipe check script
+        env:
+          OPENORBITAL_NO_NAVLIB: "1"
+        run: |
+          swift build --product OpenOrbital
+          scripts/ci/test-validate-changed-recipes.sh
+
+  demos:
+    # The demo program is a separate package: build and test it.
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Xcode 26.6
+        run: |
+          XCODE=/Applications/Xcode_26.6.app
+          if [ ! -d "$XCODE" ]; then
+            XCODE="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          fi
+          sudo xcode-select -s "$XCODE"
+      - name: Excavator demo
+        working-directory: Demos/Excavator
+        run: |
+          swift build
+          swift test

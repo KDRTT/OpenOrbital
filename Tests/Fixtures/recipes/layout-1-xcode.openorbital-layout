@@ -1,0 +1,119 @@
+{
+  "blocks" : [
+    {
+      "actions" : {
+        "1" : "key:cmd+r@front"
+      },
+      "keys" : [
+        1
+      ],
+      "kind" : "action",
+      "labels" : {
+        "1" : "Run"
+      }
+    },
+    {
+      "built" : {
+        "app" : "com.apple.dt.Xcode",
+        "behaviour" : {
+          "action" : "key:cmd+b@com.apple.dt.Xcode",
+          "active" : "appInFront",
+          "pressed" : "fill"
+        },
+        "icon" : {
+          "colour" : "#4C9BF5",
+          "size" : 24,
+          "source" : "line:hammer",
+          "weight" : "regular"
+        },
+        "id" : "b-build234",
+        "name" : "Build",
+        "size" : 2,
+        "text" : {
+          "bold" : true,
+          "colour" : "#FFFFFF",
+          "label" : "Build",
+          "place" : "below",
+          "size" : "medium"
+        },
+        "tile" : {
+          "background" : "#12233F",
+          "corners" : 8,
+          "outline" : 0,
+          "outlineColour" : "#4C9BF5"
+        }
+      },
+      "keys" : [
+        2,
+        3
+      ],
+      "kind" : "built"
+    },
+    {
+      "keys" : [
+        4,
+        5,
+        6
+      ],
+      "kind" : "music.nowPlaying"
+    },
+    {
+      "actions" : {
+        "7" : "open:https://developer.apple.com/documentation"
+      },
+      "keys" : [
+        7
+      ],
+      "kind" : "action"
+    },
+    {
+      "actions" : {
+        "8" : "media:playPause"
+      },
+      "keys" : [
+        8
+      ],
+      "kind" : "action"
+    }
+  ],
+  "builtBlocks" : [
+    {
+      "app" : "com.apple.dt.Xcode",
+      "behaviour" : {
+        "action" : "key:cmd+b@com.apple.dt.Xcode",
+        "active" : "appInFront",
+        "pressed" : "fill"
+      },
+      "icon" : {
+        "colour" : "#4C9BF5",
+        "size" : 24,
+        "source" : "line:hammer",
+        "weight" : "regular"
+      },
+      "id" : "b-build234",
+      "name" : "Build",
+      "size" : 1,
+      "text" : {
+        "bold" : true,
+        "colour" : "#FFFFFF",
+        "label" : "Build",
+        "place" : "below",
+        "size" : "medium"
+      },
+      "tile" : {
+        "background" : "#12233F",
+        "corners" : 8,
+        "outline" : 0,
+        "outlineColour" : "#4C9BF5"
+      }
+    }
+  ],
+  "device" : "spaceMouseEnterprise",
+  "format" : "openorbital.layout",
+  "keys" : {
+    "esc" : "key:cmd+.@front",
+    "tab" : "command:claude.newchat"
+  },
+  "name" : "Xcode",
+  "version" : 1
+}

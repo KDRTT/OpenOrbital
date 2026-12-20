@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/KDRTT/OpenOrbital/security/advisories/new
+    about: Do not open a public issue for a vulnerability. Use GitHub's private vulnerability reporting (Security tab, Report a vulnerability). Read SECURITY.md.
+  - name: Community chat (Discord)
+    url: https://discord.gg/8VnjCmJ9xg
+    about: Chat with other users and contributors. Questions and bugs still go to GitHub Issues; Discussions are not used.

@@ -1,0 +1,207 @@
+{
+  "device": "SpaceMouse Enterprise 256f:c633",
+  "source": "The maintainer's own measurement on his own device with a listen-only reader. Not from any vendor material.",
+  "measured": "2026-10-16 on the secondary test device, 3DconnexionHelper stopped",
+  "how": "HID input report 28 byte 1 = key code (0 on release); report 3 bits as byte.bit with the report id counted as byte 0",
+  "keys": [
+    {
+      "key": "KEY 1",
+      "code": 13,
+      "bits": [
+        "2.4"
+      ]
+    },
+    {
+      "key": "KEY 2",
+      "code": 14,
+      "bits": [
+        "2.5"
+      ]
+    },
+    {
+      "key": "KEY 3",
+      "code": 15,
+      "bits": [
+        "2.6"
+      ]
+    },
+    {
+      "key": "KEY 4",
+      "code": 16,
+      "bits": [
+        "2.7"
+      ]
+    },
+    {
+      "key": "KEY 5",
+      "code": 17,
+      "bits": [
+        "3.0"
+      ]
+    },
+    {
+      "key": "KEY 6",
+      "code": 18,
+      "bits": [
+        "3.1"
+      ]
+    },
+    {
+      "key": "KEY 7",
+      "code": 19,
+      "bits": [
+        "3.2"
+      ]
+    },
+    {
+      "key": "KEY 8",
+      "code": 20,
+      "bits": [
+        "3.3"
+      ]
+    },
+    {
+      "key": "KEY 9",
+      "code": 21,
+      "bits": [
+        "3.4"
+      ]
+    },
+    {
+      "key": "KEY 10",
+      "code": 22,
+      "bits": [
+        "3.5"
+      ]
+    },
+    {
+      "key": "KEY 11",
+      "code": 77,
+      "bits": []
+    },
+    {
+      "key": "KEY 12",
+      "code": 78,
+      "bits": []
+    },
+    {
+      "key": "ESC",
+      "code": 23,
+      "bits": [
+        "3.6"
+      ]
+    },
+    {
+      "key": "ENTER",
+      "code": 36,
+      "bits": []
+    },
+    {
+      "key": "DELETE",
+      "code": 37,
+      "bits": []
+    },
+    {
+      "key": "TAB",
+      "code": 175,
+      "bits": []
+    },
+    {
+      "key": "SHIFT",
+      "code": 25,
+      "bits": [
+        "4.0"
+      ]
+    },
+    {
+      "key": "CTRL",
+      "code": 26,
+      "bits": [
+        "4.1"
+      ]
+    },
+    {
+      "key": "ALT",
+      "code": 24,
+      "bits": [
+        "3.7"
+      ]
+    },
+    {
+      "key": "SPACE",
+      "code": 176,
+      "bits": []
+    },
+    {
+      "key": "V1",
+      "code": 103,
+      "bits": []
+    },
+    {
+      "key": "V2",
+      "code": 104,
+      "bits": []
+    },
+    {
+      "key": "V3",
+      "code": 105,
+      "bits": []
+    },
+    {
+      "key": "ROLL (rotate icon)",
+      "code": 9,
+      "bits": [
+        "2.0"
+      ]
+    },
+    {
+      "key": "T / B",
+      "code": 3,
+      "bits": [
+        "1.2"
+      ]
+    },
+    {
+      "key": "F / BK",
+      "code": 6,
+      "bits": [
+        "1.5"
+      ]
+    },
+    {
+      "key": "R / L",
+      "code": 5,
+      "bits": [
+        "1.4"
+      ]
+    },
+    {
+      "key": "ISO1 / ISO2",
+      "code": 11,
+      "bits": [
+        "2.2"
+      ]
+    },
+    {
+      "key": "LOCK (centre)",
+      "code": 27,
+      "bits": [
+        "4.2"
+      ]
+    },
+    {
+      "key": "MENU",
+      "code": 1,
+      "bits": [
+        "1.0"
+      ]
+    },
+    {
+      "key": "FIT",
+      "code": 2,
+      "bits": [
+        "1.1"
+      ]
+    }
+  ]
+}

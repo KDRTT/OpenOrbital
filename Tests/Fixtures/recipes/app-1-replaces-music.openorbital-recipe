@@ -1,0 +1,23 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 1,
+  "id": "com.example.my-music",
+  "name": "My Music Keys",
+  "version": "1.0",
+  "author": "Example Author",
+  "license": "MIT",
+  "app": "com.apple.Music",
+  "module": "mymusic",
+  "replaces": "openorbital.music",
+  "summary": "Play, skip and volume keys",
+  "commands": [
+    { "id": "mymusic.play", "label": "Play", "symbol": "playpause", "run": "media:playPause" },
+    { "id": "mymusic.next", "label": "Next", "symbol": "forward", "run": "media:next" },
+    { "id": "mymusic.previous", "label": "Previous", "symbol": "backward", "run": "media:previous" }
+  ],
+  "blocks": [
+    { "kind": "mymusic.transport", "label": "Transport", "symbol": "playpause", "sizes": [3],
+      "keys": { "3": ["mymusic.previous", "mymusic.play", "mymusic.next"] } }
+  ]
+}

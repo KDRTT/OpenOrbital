@@ -1,0 +1,33 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "language",
+  "formatVersion": 1,
+  "id": "lang.nl.core",
+  "name": "Open Orbital in het Nederlands",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "language": "nl",
+  "languageName": "",
+  "translates": "core",
+  "plural": "one-other",
+  "basedOn": "1.4.0",
+  "texts": {
+    "menu.quit": "Stop Open Orbital",
+    "settings.tabs.device": "Apparaat",
+    "settings.tabs.cap": "Kap",
+    "settings.device.enterprise.reverseScroll": "Scrollrichting omkeren",
+    "settings.device.shared.connectedVia": "Verbonden · {transport}",
+    "settings.iconPicker.count": {
+      "one": "{count} icoon",
+      "other": "{count} iconen"
+    },
+    "device.lock.title": "Mac vergrendeld",
+    "device.lock.hint": "Ontgrendel de Mac voor de SpaceMouse",
+    "device.tile.recipeOff": "{recipe} uit",
+    "error.recipe.read.tooBig": "Dit recept is {kb} KB; een recept mag hoogstens 2 MB zijn."
+  },
+  "checked": {
+    "menu.quit": "ec0e22b0"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "device",
+  "formatVersion": 1,
+  "id": "openorbital.cadmouse-pro-wireless",
+  "name": "CadMouse Pro Wireless",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "brand": "3Dconnexion",
+  "settingsKey": "cadMouseProWireless",
+  "match": {"vendorId": "0x256F", "productId": "0xC654"},
+  "driver": "tdx-cadmouse",
+  "has": {"pointer": true, "wheel": true, "battery": true},
+  "keys": [
+    {"id": "left", "label": "Left button", "assignable": false},
+    {"id": "right", "label": "Right button", "assignable": false},
+    {"id": "middle", "label": "Middle button"},
+    {"id": "thumbBack", "label": "Back thumb button (◀)", "default": "key:cmd+[@front"},
+    {"id": "thumbForward", "label": "Forward thumb button (▶)", "default": "key:cmd+]@front"},
+    {"id": "radial", "label": "Radial menu button", "default": "key:ctrl+up@front"}
+  ],
+  "drawings": [
+    {
+      "id": "top",
+      "width": 400,
+      "height": 690,
+      "outline": {
+        "path": "M 65 15 C 140 8 250 15 295 38 C 330 56 372 110 380 175 C 383 210 384 225 383 240 C 380 290 368 330 367 355 C 364 400 362 420 362 445 C 360 480 350 505 345 520 C 340 550 340 575 333 595 C 322 625 305 640 290 647 C 250 662 215 670 185 670 C 140 670 100 645 75 615 C 40 580 20 550 15 520 C 8 510 5 505 5 495 L 7 155 C 8 110 12 85 15 75 C 25 45 45 22 65 15 Z"
+      },
+      "details": [
+        {"rect": [135, 12, 55, 385], "radius": 10, "style": "line"},
+        {"rect": [144, 100, 37, 112], "radius": 6, "style": "fine"},
+        {"rect": [158, 350, 14, 8], "radius": 3, "style": "fine"},
+        {"path": "M 295 40 L 295 300", "style": "fine"},
+        {"path": "M 7 322 L 135 322", "style": "line"},
+        {"path": "M 190 313 L 379 297", "style": "line"},
+        {"path": "M 55 540 C 70 575 90 600 110 615", "style": "fine"},
+        {"path": "M 335 450 C 330 500 320 540 300 580", "style": "fine"},
+        {"path": "M 25 470 C 40 500 55 520 70 535", "style": "fine"},
+        {"path": "M 146 112 L 179 112", "style": "fine"},
+        {"path": "M 146 123 L 179 123", "style": "fine"},
+        {"path": "M 146 134 L 179 134", "style": "fine"},
+        {"path": "M 146 145 L 179 145", "style": "fine"},
+        {"path": "M 146 156 L 179 156", "style": "fine"},
+        {"path": "M 146 167 L 179 167", "style": "fine"},
+        {"path": "M 146 178 L 179 178", "style": "fine"},
+        {"path": "M 146 189 L 179 189", "style": "fine"},
+        {"path": "M 146 200 L 179 200", "style": "fine"}
+      ],
+      "keys": [
+        {
+          "key": "left",
+          "path": "M 7 322 L 7 155 C 8 110 12 85 15 75 C 25 45 45 22 65 15 C 100 11 120 11 135 12 L 135 322 Z",
+          "drawn": false
+        },
+        {
+          "key": "right",
+          "path": "M 190 12 C 225 13 262 20 295 38 C 330 56 372 110 380 175 C 383 210 384 225 383 240 L 379 297 L 190 313 Z",
+          "drawn": false
+        },
+        {"key": "middle", "rect": [144, 100, 37, 112], "radius": 6, "name": "Middle button (wheel click)"},
+        {"key": "radial", "ellipse": [147, 226, 34, 34]}
+      ]
+    },
+    {
+      "id": "side",
+      "width": 860,
+      "height": 350,
+      "outline": {
+        "path": "M 5 215 C 5 200 12 188 20 180 C 80 150 120 130 160 110 C 200 90 250 65 290 45 C 320 32 340 28 360 25 C 400 18 440 14 480 13 C 530 12 570 18 600 25 C 630 32 655 40 680 50 C 715 65 740 80 760 95 C 795 125 815 155 820 175 C 830 195 836 205 838 215 C 830 250 825 270 810 285 C 790 305 765 312 740 320 C 690 332 620 337 560 337 C 500 338 430 336 360 335 C 280 332 190 328 110 320 C 85 318 62 314 50 310 C 25 300 8 270 5 230 Z"
+      },
+      "details": [
+        {"path": "M 205 88 L 199 71 C 214 53 245 38 284 29 L 297 42 C 262 56 232 74 205 88 Z", "style": "line"},
+        {"path": "M 214 70 L 226 80", "style": "fine"},
+        {"path": "M 232 58 L 243 68", "style": "fine"},
+        {"path": "M 253 47 L 262 58", "style": "fine"},
+        {
+          "path": "M 20 215 L 29 212 L 38 208 L 48 205 L 57 202 L 66 198 L 76 195 L 86 192 L 96 188 L 106 185 L 116 182 L 126 178 L 136 175 L 146 172 L 156 168 L 167 165 L 177 162 L 188 158 L 199 155 L 210 152 L 220 148 L 231 145 L 242 142 L 253 139 L 264 136 L 276 132",
+          "style": "fine"
+        },
+        {"path": "M 438 93 L 450 90", "style": "fine"},
+        {"path": "M 630 63 L 642 62 L 654 61 L 666 60 L 678 59 L 690 58", "style": "fine"},
+        {"path": "M 90 250 C 300 285 560 280 770 232", "style": "fine"},
+        {"path": "M 120 272 C 320 304 560 300 760 258", "style": "fine"},
+        {"path": "M 150 292 C 330 318 560 316 730 284", "style": "fine"},
+        {"path": "M 360 117 L 340 127 L 360 137 Z", "style": "fine"},
+        {"path": "M 535 70 L 535 90 L 555 80 Z", "style": "fine"}
+      ],
+      "keys": [
+        {
+          "key": "thumbBack",
+          "path": "M 282 130 C 330 116 380 103 420 93 C 428 100 430 120 428 138 C 390 146 330 154 290 158 C 282 152 278 140 282 130 Z",
+          "name": "Back thumb button"
+        },
+        {
+          "key": "thumbForward",
+          "path": "M 457 75 C 500 70 560 66 612 64 C 622 70 621 88 617 96 C 570 100 510 106 462 112 C 455 100 453 85 457 75 Z",
+          "name": "Forward thumb button"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2570 @@
+{
+ "about": "The screens scripts/dev/snapshot-all.py draws for translators (docs/history/DESIGN-languages.md, section 6). arguments and environment: see Sources/OpenOrbital/Snapshot.swift; status: what the running app would report.",
+ "screens": [
+  {
+   "file": "general",
+   "arguments": [
+    "general",
+    "Recipes"
+   ]
+  },
+  {
+   "file": "general-pane",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_PANE": "1",
+    "SNAP_WIDTH": "620"
+   }
+  },
+  {
+   "file": "general-tall",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "2200"
+   }
+  },
+  {
+   "file": "about",
+   "arguments": [
+    "about",
+    "-"
+   ],
+   "environment": {
+    "SNAP_WIDTH": "560",
+    "SNAP_HEIGHT": "600"
+   }
+  },
+  {
+   "file": "enterprise-device",
+   "arguments": [
+    "enterprise",
+    "Device"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-device-official",
+   "arguments": [
+    "enterprise",
+    "Device",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-apps",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-apps-official",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-official",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-keys",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "keys",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-keys-official",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "keys",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-special",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "special",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-special-official",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "special",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-cap",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "cap",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-cap-official",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "cap",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-tools",
+   "arguments": [
+    "enterprise",
+    "Tools"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-tools-official",
+   "arguments": [
+    "enterprise",
+    "Tools",
+    "-",
+    "official"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "official",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-device-not-connected",
+   "arguments": [
+    "enterprise",
+    "Device"
+   ],
+   "status": {
+    "status.appRunning": false
+   }
+  },
+  {
+   "file": "enterprise-device-error",
+   "arguments": [
+    "enterprise",
+    "Device"
+   ],
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": false,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected",
+    "status.lastError": "Own mode stopped (the device went away); back to 3DxWare."
+   }
+  },
+  {
+   "file": "enterprise-apps-none",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-app-page",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APP": "com.apple.dt.Xcode",
+    "SNAP_HEIGHT": "1400",
+    "SNAP_APPTAB": "overview"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-app-claude",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APP": "com.anthropic.claudefordesktop",
+    "SNAP_HEIGHT": "1400",
+    "SNAP_APPTAB": "overview"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-app-solidcraft",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_HEIGHT": "1400",
+    "SNAP_APPTAB": "overview"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-app",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_CONFIGURE": "com.apple.dt.Xcode",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "com.apple.dt.Xcode"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-key1",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_CONFIGURE": "com.apple.dt.Xcode",
+    "SNAP_SCREENKEY": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "com.apple.dt.Xcode"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-key3",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_CONFIGURE": "com.apple.dt.Xcode",
+    "SNAP_SCREENKEY": "3",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "com.apple.dt.Xcode"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-key7",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_CONFIGURE": "com.apple.dt.Xcode",
+    "SNAP_SCREENKEY": "7",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "com.apple.dt.Xcode"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-mode",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_MODES": "1",
+    "SNAP_CONFIGURE": "io.tangencylabs.solidcraft@sketch",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "io.tangencylabs.solidcraft"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-screen-mode-none",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_MODES": "1",
+    "SNAP_CONFIGURE": "io.tangencylabs.solidcraft@sheetmetal",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "io.tangencylabs.solidcraft"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-block-editor",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_BLOCKEDITOR": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-icon-picker",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_ICONPICKER": "1",
+    "SNAP_HEIGHT": "1200",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-icon-picker-search",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_ICONPICKER": "1",
+    "SNAP_ICONSEARCH": "hammer",
+    "SNAP_HEIGHT": "1200",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-icon-picker-none",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_ICONPICKER": "1",
+    "SNAP_ICONSEARCH": "qqqq",
+    "SNAP_HEIGHT": "1200",
+    "SNAP_APPTAB": "screen",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-key-esc",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "esc"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "keys",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "enterprise-key-v1",
+   "arguments": [
+    "enterprise",
+    "Apps",
+    "v1"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_HEIGHT": "1600",
+    "SNAP_APPTAB": "keys",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "cadmouse-device",
+   "arguments": [
+    "cadMouse",
+    "Device"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "cadmouse-scrolling",
+   "arguments": [
+    "cadMouse",
+    "Scrolling"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "cadmouse-buttons",
+   "arguments": [
+    "cadMouse",
+    "Buttons"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "cadmouse-tools",
+   "arguments": [
+    "cadMouse",
+    "Tools"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "cadmouse-device-not-connected",
+   "arguments": [
+    "cadMouse",
+    "Device"
+   ]
+  },
+  {
+   "file": "cadmouse-battery-low",
+   "arguments": [
+    "cadMouse",
+    "Device"
+   ],
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 8,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": false,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "wireless-device",
+   "arguments": [
+    "wireless",
+    "Device"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "wireless-cap",
+   "arguments": [
+    "wireless",
+    "Cap"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "wireless-buttons",
+   "arguments": [
+    "wireless",
+    "Buttons"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "wireless-device-not-connected",
+   "arguments": [
+    "wireless",
+    "Device"
+   ]
+  },
+  {
+   "file": "added-device",
+   "arguments": [
+    "added",
+    "Device"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "900"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless",
+     "exampleSixKeys"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB",
+     "exampleSixKeys": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "added-cap",
+   "arguments": [
+    "added",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "900",
+    "SNAP_APPTAB": "cap",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless",
+     "exampleSixKeys"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB",
+     "exampleSixKeys": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "added-buttons",
+   "arguments": [
+    "added",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "900",
+    "SNAP_APPTAB": "keys",
+    "SNAP_APP": "any"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless",
+     "exampleSixKeys"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB",
+     "exampleSixKeys": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "added-device-not-connected",
+   "arguments": [
+    "added",
+    "Device"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "900"
+   }
+  },
+  {
+   "file": "general-ai-off",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "off"
+   }
+  },
+  {
+   "file": "general-ai-on",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "2100",
+    "SNAP_ASSISTANTS": "on"
+   }
+  },
+  {
+   "file": "general-ai-waiting",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "2100",
+    "SNAP_ASSISTANTS": "waiting"
+   }
+  },
+  {
+   "file": "general-ai-elsewhere",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "elsewhere"
+   }
+  },
+  {
+   "file": "general-ai-failed",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "failed"
+   }
+  },
+  {
+   "file": "general-ai-setup-claudecode",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "claudeCode"
+   }
+  },
+  {
+   "file": "general-ai-setup-claudedesktop",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "claudeDesktop"
+   }
+  },
+  {
+   "file": "general-ai-setup-codex",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "codex"
+   }
+  },
+  {
+   "file": "general-ai-setup-cursor",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "cursor"
+   }
+  },
+  {
+   "file": "general-ai-setup-geminicli",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "geminiCLI"
+   }
+  },
+  {
+   "file": "general-ai-setup-grokbuild",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "grokBuild"
+   }
+  },
+  {
+   "file": "general-ai-setup-vscode",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_ASSISTANTS": "on",
+    "SNAP_ASSISTANT_SETUP": "vsCode"
+   }
+  },
+  {
+   "file": "general-stream-programs",
+   "arguments": [
+    "general",
+    "Recipes"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "1900",
+    "SNAP_STREAM": "1"
+   }
+  },
+  {
+   "file": "appbar-a01-apps",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a02-solidcraft-screen-mode",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_MODES": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_CONFIGURE": "io.tangencylabs.solidcraft@model",
+    "SNAP_APPTAB": "screen",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a03-solidcraft-keys",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "keys",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a04-solidcraft-special",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "special",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a05-claude-cap-inherited",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "com.anthropic.claudefordesktop",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a06-solidcraft-cap-own",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a05-solidcraft-cap-inherited",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a07-stream-cap-own",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "com.example.robotarm",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a08-any-screen",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "any",
+    "SNAP_APPTAB": "screen",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a09-any-keys",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "any",
+    "SNAP_APPTAB": "keys",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a10-any-special",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "any",
+    "SNAP_APPTAB": "special",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a11-any-cap",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "any",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a12-solidcraft-overview",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_MODES": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "overview",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a13-xcode-overview",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "com.apple.dt.Xcode",
+    "SNAP_APPTAB": "overview",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a14-claude-recipe-off",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "com.anthropic.claudefordesktop",
+    "SNAP_APPTAB": "overview",
+    "SNAP_RECIPEOFF": "openorbital.claude",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a14-apps-recipe-off",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_RECIPEOFF": "openorbital.claude",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a15-xcode-screen",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "com.apple.dt.Xcode",
+    "SNAP_APPTAB": "screen",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a16-xcode-keys",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "com.apple.dt.Xcode",
+    "SNAP_APPTAB": "keys",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a17-xcode-special",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "com.apple.dt.Xcode",
+    "SNAP_APPTAB": "special",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a18-xcode-cap",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "com.apple.dt.Xcode",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-a19-claude-cap",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "com.anthropic.claudefordesktop",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-d01-device",
+   "arguments": [
+    "enterprise",
+    "Device"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-w01-wireless-cap-any",
+   "arguments": [
+    "wireless",
+    "Cap"
+   ],
+   "environment": {
+    "SNAP_APPBAR": "1",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-w02-wireless-cap-solidcraft",
+   "arguments": [
+    "wireless",
+    "Cap"
+   ],
+   "environment": {
+    "SNAP_APPBAR": "1",
+    "SNAP_CAPAPP": "io.tangencylabs.solidcraft",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-n01-pane-620",
+   "arguments": [
+    "enterprise",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_SAMPLE": "1",
+    "SNAP_APPBAR": "1",
+    "SNAP_STREAMAPP": "1",
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "cap",
+    "SNAP_PANE": "1",
+    "SNAP_WIDTH": "620",
+    "SNAP_HEIGHT": "1600"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-added-apps",
+   "arguments": [
+    "added",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_HEIGHT": "900"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  },
+  {
+   "file": "appbar-added-overview",
+   "arguments": [
+    "added",
+    "Apps"
+   ],
+   "environment": {
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "overview",
+    "SNAP_HEIGHT": "900"
+   },
+   "status": {
+    "status.connectedDevices": [
+     "spaceMouseEnterprise",
+     "cadMouseProWireless",
+     "spaceMouseWireless"
+    ],
+    "status.transports": {
+     "spaceMouseEnterprise": "USB",
+     "cadMouseProWireless": "Bluetooth Low Energy",
+     "spaceMouseWireless": "USB"
+    },
+    "status.runningMode": "own",
+    "status.accessibility": true,
+    "status.driverInstalled": true,
+    "status.profileAdded": true,
+    "status.cadMouseBattery": 80,
+    "status.spaceMouseWirelessBattery": 55,
+    "status.cadMouseRadialAvailable": true,
+    "status.cadMouseFirmware": "2.12",
+    "status.navBridge": "connected"
+   }
+  }
+ ]
+}

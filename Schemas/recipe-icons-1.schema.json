@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdrtt.github.io/OpenOrbital/schemas/recipe-icons-1.schema.json",
+  "title": "Open Orbital icon set recipe, format version 1",
+  "description": "An Open Orbital icon set recipe, format version 1: extra line icons for keys and blocks, used as <prefix>.<name>. A recipe is data, never code; an icon is a picture and does nothing. This schema checks the shape of the file. The app also checks these rules, which a schema cannot express (also checked by the app): (1) the file is UTF-8 JSON, at most 2 MB, nested at most 16 levels deep; (2) the id of a recipe does not start with 'openorbital.' (reserved for recipes built into the app), and ids are unique across loaded recipes; (3) 'prefix' is unique across loaded icon sets (the second set is refused); (4) icon names are unique in the set; (5) every index in 'filled' is smaller than the number of 'paths' of that icon; (6) every path follows the path grammar: it starts with M or m; a number is -?([0-9]+(\\.[0-9]+)?|\\.[0-9]+), read as long as it matches, at most 24 characters, with an absolute value of at most 96, except the 3rd value of A or a (the rotation, in degrees), at most 360; an arc flag (the 4th and 5th value of A or a) is one character 0 or 1; between two values there are spaces and at most one comma, and a comma stands only between two values; each command letter is followed by one or more whole groups of its values (M m L l T t: 2; H h V v: 1; C c: 6; S s Q q: 4; A a: 7); Z and z take none and are followed by a letter or the end; (7) a path has at most 300 values and 11 sub-paths (M or m), an icon at most 1,200 values, 27 sub-paths and 3 sub-paths that draw only a point; the pen stays inside -96 to 96 on both axes (every end point and control point, relative values added up) and the set at most 400,000 (arc flags count); (8) a translation key names an icon of the set; (9) a newer formatVersion than the app knows is refused with 'update Open Orbital'; every integer is written as a JSON integer, never with a fraction or an exponent (1.0, 1e0); (10) text is refused, never cut, when it is too long or holds a character of the Unicode general categories control (Cc), format (Cf), line separator (Zl) or paragraph separator (Zp), except U+200C and U+200D (zero width non-joiner and joiner, which Persian and the Indic scripts need); the text pattern lists the format characters of the Basic Multilingual Plane, and the app also refuses the format characters outside it (such as U+E0001 and the tag characters U+E0020 to U+E007F); lengths count Unicode code points. Besides the header, 'license', 'prefix' and 'icons' are required. The app ignores fields it does not know.",
+  "type": "object",
+  "required": [
+    "format",
+    "kind",
+    "formatVersion",
+    "id",
+    "name",
+    "license",
+    "prefix",
+    "icons"
+  ],
+  "properties": {
+    "format": {
+      "const": "openorbital.recipe",
+      "description": "Always the text openorbital.recipe."
+    },
+    "kind": {
+      "const": "icons",
+      "description": "The kind of recipe: icons for this file format."
+    },
+    "formatVersion": {
+      "const": 1,
+      "description": "The version of this file format; this schema is for version 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+      "description": "The recipe's own id: lower-case letters, digits, dots and hyphens, 1 to 64 characters; it must not start with openorbital."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The name shown to the user, 1 to 80 characters.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Your own version text for the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Who wrote the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The licence of the icons, 1 to 80 characters; required for an icon set.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^https://[^\\s/?#]+[^\\s]*$",
+      "description": "Optional https link to where the icons come from, at most 200 characters; shown as text, never opened."
+    },
+    "prefix": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]{0,23}$",
+      "not": {
+        "enum": [
+          "lucide",
+          "openorbital",
+          "line",
+          "letters",
+          "none"
+        ]
+      },
+      "description": "The set's short name: every icon is used as <prefix>.<name>; lucide, openorbital, line, letters and none are reserved."
+    },
+    "grid": {
+      "type": "integer",
+      "const": 24,
+      "description": "Optional size of the drawing grid; only 24 in version 1."
+    },
+    "icons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "description": "The icons, 1 to 2,000.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "paths"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,59}$",
+            "description": "The icon's name in the set: lower-case letters, digits and hyphens, 1 to 60 characters."
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "description": "1 to 16 SVG path data strings on a 24 by 24 grid; each is stroked.",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "pattern": "^ *[Mm][MmLlHhVvCcSsQqTtAaZz0-9 ,.\\-]*$"
+            }
+          },
+          "filled": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "description": "Optional indexes into paths (from 0) of the paths that are also filled."
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+              "description": "A word for search, 1 to 40 characters.",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "description": "Optional words to find the icon by, at most 32."
+          }
+        }
+      }
+    },
+    "translations": {
+      "type": "object",
+      "maxProperties": 40,
+      "description": "Optional translated search words: a map from language code to a map of icon.<name>.tags keys to lists of words.",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "maxProperties": 2000,
+        "propertyNames": {
+          "pattern": "^icon\\.[a-z0-9][a-z0-9-]{0,59}\\.tags$"
+        },
+        "additionalProperties": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "A translated search word, 1 to 40 characters.",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      }
+    }
+  }
+}

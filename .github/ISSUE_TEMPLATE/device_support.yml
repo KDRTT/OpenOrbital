@@ -1,0 +1,54 @@
+name: Device support request
+description: Ask for a new input device to be supported
+labels: ["device"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A device is described by a **device recipe**: a small data file with its ids and which byte is which key.
+        You can often write it yourself. Read docs/recipes/device.md. This form helps us see what is needed. A device recipe only **reads** a device; one with a screen or lights also needs a driver in the app, which is a code change.
+        Open Orbital cannot support keyboards, mice, pens, touch surfaces, security keys or Apple devices through a recipe.
+  - type: input
+    id: device
+    attributes:
+      label: Brand and model
+    validations:
+      required: true
+  - type: input
+    id: ids
+    attributes:
+      label: USB vendor id and product id, if you know them
+      description: "System Information > USB shows them. For example 0x256F and 0xC633."
+  - type: input
+    id: connection
+    attributes:
+      label: How it connects
+      placeholder: "cable, USB receiver, Bluetooth"
+  - type: checkboxes
+    id: has
+    attributes:
+      label: What does the device have?
+      options:
+        - label: Keys or buttons
+        - label: A cap, ball or other 3D movement
+        - label: A wheel or dial
+        - label: A screen
+        - label: Lights (LEDs)
+        - label: Something else (write it below)
+  - type: dropdown
+    id: measure
+    attributes:
+      label: Can you measure it?
+      description: |
+        Measuring means pressing each key and writing down which byte and bit of the device's report changes. You do it on your own device only.
+      options:
+        - "Yes, I can measure it and write the recipe"
+        - "Yes, if someone shows me how"
+        - "No, I can only test what others write"
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Which apps you want to use it with. Do not attach vendor documents that are marked confidential.

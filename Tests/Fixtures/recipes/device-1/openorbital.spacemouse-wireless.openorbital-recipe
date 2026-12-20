@@ -1,0 +1,56 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "device",
+  "formatVersion": 1,
+  "id": "openorbital.spacemouse-wireless",
+  "name": "SpaceMouse Wireless",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "brand": "3Dconnexion",
+  "settingsKey": "spaceMouseWireless",
+  "match": {"vendorId": "0x256F", "productId": "0xC652", "usagePage": "0xFF00"},
+  "driver": "tdx-receiver",
+  "has": {"cap": {"axes": ["x", "y", "z", "pitch", "roll", "yaw"]}, "battery": true},
+  "keys": [
+    {"id": "left", "label": "Left button", "default": "command:solidcraft.view.iso"},
+    {"id": "right", "label": "Right button", "default": "command:solidcraft.view.fit"}
+  ],
+  "input": {
+    "reports": [
+      {
+        "id": 1,
+        "minLength": 13,
+        "axes": [
+          {"axis": "x", "byte": 1, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "y", "byte": 3, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "z", "byte": 5, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "pitch", "byte": 7, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "roll", "byte": 9, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "yaw", "byte": 11, "size": 2, "signed": true, "order": "little", "full": 350}
+        ]
+      },
+      {"id": 3, "minLength": 2, "bits": [{"key": "left", "byte": 1, "bit": 0}, {"key": "right", "byte": 1, "bit": 1}]},
+      {"id": 23, "minLength": 2, "battery": {"byte": 1, "max": 100}}
+    ]
+  },
+  "drawings": [
+    {
+      "id": "top",
+      "width": 400,
+      "height": 400,
+      "outline": {
+        "path": "M 150 10 L 250 10 C 340 10 390 60 390 150 L 390 250 C 390 340 340 390 250 390 L 150 390 C 60 390 10 340 10 250 L 10 150 C 10 60 60 10 150 10 Z"
+      },
+      "details": [
+        {"ellipse": [86, 86, 228, 228], "style": "accent"},
+        {"ellipse": [94, 94, 212, 212], "style": "line"},
+        {"ellipse": [124, 124, 152, 152], "style": "fine"}
+      ],
+      "keys": [
+        {"key": "left", "path": "M 42 118 C 22 160 22 240 42 282 L 72 268 C 58 232 58 168 72 132 Z"},
+        {"key": "right", "path": "M 358 118 C 378 160 378 240 358 282 L 328 268 C 342 232 342 168 328 132 Z"}
+      ]
+    }
+  ]
+}

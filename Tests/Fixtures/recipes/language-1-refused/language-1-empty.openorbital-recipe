@@ -1,0 +1,19 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "language",
+  "formatVersion": 1,
+  "id": "lang.nl.core",
+  "name": "Open Orbital in het Nederlands",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "language": "nl",
+  "languageName": "Nederlands",
+  "translates": "core",
+  "plural": "one-other",
+  "basedOn": "1.4.0",
+  "texts": {},
+  "checked": {
+    "menu.quit": "ec0e22b0"
+  }
+}

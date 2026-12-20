@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "mode": "own",
+    "scrollInverted": true,
+    "usageWindow": "weekly",
+    "ledAttention": false,
+    "showSessions": false,
+    "navBridge": true,
+    "navBridgePort": false,
+    "bridgeSpeed": 1.5,
+    "language": "nl",
+    "assistantsEnabled": true,
+    "settingsFormatVersion": 1
+  },
+  "appCaps": {
+    "spaceMouseEnterprise": {
+      "io.tangencylabs.solidcraft": { "speed": 1.5 },
+      "com.anthropic.claudefordesktop": { "reverseScroll": true }
+    },
+    "exampleSixKeys": {
+      "com.anthropic.claudefordesktop": { "speed": 2, "reverseScroll": true }
+    }
+  },
+  "special": {
+    "fit.lock": "off",
+    "ctrl.esc": "media:mute",
+    "fit.lock@io.tangencylabs.solidcraft": "off"
+  },
+  "addedPairs": {
+    "key1.key2": "off",
+    "key1.key3": "media:next",
+    "key1.key3@com.example.robotarm": "media:mute"
+  },
+  "solidCraftZoomSource": "x",
+  "robotArmStream": { "x": { "source": "x", "invert": true, "speed": 2 } },
+  "streamApprovals": ["/usr/local/bin/python3"],
+  "streamBackground": { "com.example.robotarm": true },
+  "storedContextLayouts": ["com.example.robotarm@teach"],
+  "focus": { "cap": "io.tangencylabs.solidcraft", "lockParts": ["display", "keys"] },
+  "uiPlaces": { "ui.appsPage": true, "ui.appTab.spaceMouseEnterprise": "cap", "ui.appTab.exampleSixKeys": "special" },
+  "addedRecipes": ["com.example.cad-icons", "com.example.robotarm-recipe", "com.example.sixkeys"],
+  "problems": [],
+  "keysAddedByStart": []
+}

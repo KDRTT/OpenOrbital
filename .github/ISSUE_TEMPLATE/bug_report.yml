@@ -1,0 +1,68 @@
+name: Bug report
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please do not put personal information in this report. If you think this is a security problem, stop and read SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Open Orbital version
+      description: Run `OpenOrbital --version`, or open the About window from the menu-bar icon.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "for example 15.2"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Which device, and how it is connected (cable, USB receiver, Bluetooth).
+      placeholder: "for example SpaceMouse Enterprise, cable"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      description: Which mode was the app in? The menu-bar icon shows it.
+      options:
+        - Own screen mode (the app draws the screen)
+        - 3DxWare mode (Claude only)
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: driver
+    attributes:
+      label: Is the 3Dconnexion driver (3DxWare) installed?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The steps to repeat it, if you know them.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Run the app from a terminal so the log shows there, or attach the key log (`~/Library/Application Support/OpenOrbital/keys.log`, if you switched it on).
+        Read it first and remove anything private, such as chat titles or file names.
+      render: text
+    validations:
+      required: false

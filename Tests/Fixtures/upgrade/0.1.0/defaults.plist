@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ledAttention</key>
+	<false/>
+	<key>mode</key>
+	<string>own</string>
+	<key>scrollInverted</key>
+	<true/>
+	<key>setupShown</key>
+	<true/>
+	<key>showSessions</key>
+	<false/>
+	<key>usageWindow</key>
+	<string>weekly</string>
+</dict>
+</plist>

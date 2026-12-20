@@ -1,0 +1,237 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "device",
+  "formatVersion": 1,
+  "id": "openorbital.spacemouse-enterprise",
+  "name": "SpaceMouse Enterprise",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "brand": "3Dconnexion",
+  "settingsKey": "spaceMouseEnterprise",
+  "match": {"vendorId": "0x256F", "productId": "0xC633", "usagePage": "0x0001", "usage": "0x0008"},
+  "driver": "tdx-enterprise",
+  "has": {
+    "screen": {
+      "width": 640,
+      "height": 150,
+      "cell": {"width": 100, "height": 68, "gapX": 4, "gapY": 6},
+      "groups": [
+        {"x": 6, "y": 4, "rows": [[1, 2, 3], [7, 8, 9]]},
+        {"x": 326, "y": 4, "rows": [[4, 5, 6], [10, 11, 12]]}
+      ]
+    },
+    "cap": {"axes": ["x", "y", "z", "pitch", "roll", "yaw"]},
+    "lights": ["ring", "lockKey"]
+  },
+  "keys": [
+    {"id": "display1", "label": "Key 1", "job": "screenKey", "cell": 1, "canHold": true},
+    {"id": "display2", "label": "Key 2", "job": "screenKey", "cell": 2, "canHold": true},
+    {"id": "display3", "label": "Key 3", "job": "screenKey", "cell": 3, "canHold": true},
+    {"id": "display4", "label": "Key 4", "job": "screenKey", "cell": 4, "canHold": true},
+    {"id": "display5", "label": "Key 5", "job": "screenKey", "cell": 5, "canHold": true},
+    {"id": "display6", "label": "Key 6", "job": "screenKey", "cell": 6, "canHold": true},
+    {"id": "display7", "label": "Key 7", "job": "screenKey", "cell": 7, "canHold": true},
+    {"id": "display8", "label": "Key 8", "job": "screenKey", "cell": 8, "canHold": true},
+    {"id": "display9", "label": "Key 9", "job": "screenKey", "cell": 9, "canHold": true},
+    {"id": "display10", "label": "Key 10", "job": "screenKey", "cell": 10, "canHold": true},
+    {"id": "display11", "label": "Key 11", "job": "screenKey", "cell": 11},
+    {"id": "display12", "label": "Key 12", "job": "screenKey", "cell": 12},
+    {
+      "id": "esc",
+      "label": "Esc",
+      "default": "key:escape@front",
+      "does": "Sends the key to the app in front.",
+      "canHold": true
+    },
+    {"id": "enter", "label": "Enter", "default": "key:return@front", "does": "Sends the key to the app in front."},
+    {"id": "tab", "label": "Tab", "default": "key:tab@front", "does": "Sends the key to the app in front."},
+    {"id": "shift", "label": "Shift", "does": "Does nothing yet.", "modifier": true, "canHold": true},
+    {"id": "ctrl", "label": "Ctrl", "does": "Does nothing yet.", "modifier": true, "canHold": true},
+    {"id": "alt", "label": "Alt", "does": "Does nothing yet.", "modifier": true, "canHold": true},
+    {"id": "space", "label": "Space", "default": "key:space@front", "does": "Sends the key to the app in front."},
+    {"id": "menu", "label": "Menu", "does": "Does nothing yet.", "modifier": true, "canHold": true},
+    {"id": "delete", "label": "Delete", "default": "key:delete@front", "does": "Sends the key to the app in front."},
+    {"id": "v1", "label": "V1", "job": "showScreen", "shows": "V1"},
+    {"id": "v2", "label": "V2", "job": "showScreen", "shows": "V2"},
+    {"id": "v3", "label": "V3", "job": "showScreen", "shows": "V3"},
+    {"id": "roll", "label": "Roll", "does": "Does nothing yet.", "canHold": true},
+    {"id": "topBottom", "label": "T/B", "does": "Standard view in SolidCraft. Hold for the opposite view."},
+    {"id": "frontBack", "label": "F/BK", "does": "Standard view in SolidCraft. Hold for the opposite view."},
+    {"id": "rightLeft", "label": "R/L", "does": "Standard view in SolidCraft. Hold for the opposite view."},
+    {"id": "lock", "label": "Lock", "job": "lock", "canHold": true},
+    {"id": "iso", "label": "ISO", "does": "Isometric view in SolidCraft.", "canHold": true},
+    {"id": "fit", "label": "Fit", "does": "Fit all in SolidCraft.", "canHold": true}
+  ],
+  "pairs": [
+    {"first": "shift", "second": "lock", "run": "system:lockMac"},
+    {"first": "fit", "second": "lock", "run": "system:lockMac"}
+  ],
+  "input": {
+    "reports": [
+      {
+        "id": 1,
+        "minLength": 13,
+        "axes": [
+          {"axis": "x", "byte": 1, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "y", "byte": 3, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "z", "byte": 5, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "pitch", "byte": 7, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "roll", "byte": 9, "size": 2, "signed": true, "order": "little", "full": 350},
+          {"axis": "yaw", "byte": 11, "size": 2, "signed": true, "order": "little", "full": 350}
+        ]
+      },
+      {
+        "id": 3,
+        "minLength": 2,
+        "bits": [
+          {"key": "menu", "byte": 1, "bit": 0},
+          {"key": "fit", "byte": 1, "bit": 1},
+          {"key": "topBottom", "byte": 1, "bit": 2},
+          {"key": "rightLeft", "byte": 1, "bit": 4},
+          {"key": "frontBack", "byte": 1, "bit": 5},
+          {"key": "roll", "byte": 2, "bit": 0},
+          {"key": "iso", "byte": 2, "bit": 2},
+          {"key": "display1", "byte": 2, "bit": 4},
+          {"key": "display2", "byte": 2, "bit": 5},
+          {"key": "display3", "byte": 2, "bit": 6},
+          {"key": "display4", "byte": 2, "bit": 7},
+          {"key": "display5", "byte": 3, "bit": 0},
+          {"key": "display6", "byte": 3, "bit": 1},
+          {"key": "display7", "byte": 3, "bit": 2},
+          {"key": "display8", "byte": 3, "bit": 3},
+          {"key": "display9", "byte": 3, "bit": 4},
+          {"key": "display10", "byte": 3, "bit": 5},
+          {"key": "esc", "byte": 3, "bit": 6},
+          {"key": "alt", "byte": 3, "bit": 7},
+          {"key": "shift", "byte": 4, "bit": 0},
+          {"key": "ctrl", "byte": 4, "bit": 1},
+          {"key": "lock", "byte": 4, "bit": 2}
+        ]
+      },
+      {
+        "id": 28,
+        "minLength": 2,
+        "code": {
+          "byte": 1,
+          "release": 0,
+          "codes": [
+            {"key": "display1", "code": 13},
+            {"key": "display2", "code": 14},
+            {"key": "display3", "code": 15},
+            {"key": "display4", "code": 16},
+            {"key": "display5", "code": 17},
+            {"key": "display6", "code": 18},
+            {"key": "display7", "code": 19},
+            {"key": "display8", "code": 20},
+            {"key": "display9", "code": 21},
+            {"key": "display10", "code": 22},
+            {"key": "display11", "code": 77},
+            {"key": "display12", "code": 78},
+            {"key": "esc", "code": 23},
+            {"key": "enter", "code": 36},
+            {"key": "tab", "code": 175},
+            {"key": "shift", "code": 25},
+            {"key": "ctrl", "code": 26},
+            {"key": "alt", "code": 24},
+            {"key": "space", "code": 176},
+            {"key": "menu", "code": 1},
+            {"key": "delete", "code": 37},
+            {"key": "v1", "code": 103},
+            {"key": "v2", "code": 104},
+            {"key": "v3", "code": 105},
+            {"key": "roll", "code": 9},
+            {"key": "topBottom", "code": 3},
+            {"key": "frontBack", "code": 6},
+            {"key": "rightLeft", "code": 5},
+            {"key": "lock", "code": 27},
+            {"key": "iso", "code": 11},
+            {"key": "fit", "code": 2}
+          ]
+        }
+      }
+    ]
+  },
+  "drawings": [
+    {
+      "id": "top",
+      "width": 420,
+      "height": 690,
+      "outline": {
+        "path": "M 31 26 C 120 6 300 6 385 26 C 400 70 413 120 413 180 L 413 310 C 413 350 392 380 380 410 C 368 440 363 480 362 540 L 365 650 C 366 668 340 676 300 677 L 120 677 C 80 676 60 668 58 650 L 58 540 C 58 500 60 480 52 450 C 44 410 7 360 7 310 L 7 180 C 7 120 20 70 31 26 Z"
+      },
+      "details": [
+        {"rect": [48, 58, 334, 80], "radius": 7, "style": "line"},
+        {"rect": [55, 65, 320, 66], "radius": 3, "style": "fine"},
+        {"path": "M 215 65 L 215 131", "style": "fine"},
+        {"rect": [62, 76, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [115, 76, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [167, 76, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [220, 76, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [273, 76, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [325, 76, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [62, 105, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [115, 105, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [167, 105, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [220, 105, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [273, 105, 26, 18], "radius": 3, "style": "fine"},
+        {"rect": [325, 105, 26, 18], "radius": 3, "style": "fine"},
+        {"ellipse": [132, 222, 152, 152], "style": "accent"},
+        {"ellipse": [140, 230, 136, 136], "style": "line"},
+        {"ellipse": [158, 248, 100, 100], "style": "line"},
+        {"ellipse": [172, 262, 72, 72], "style": "fine"},
+        {"path": "M 70 505 C 130 540 290 540 350 505", "style": "fine"},
+        {"rect": [376, 217, 8, 3], "radius": 1, "style": "accent"},
+        {"rect": [374, 242, 8, 3], "radius": 1, "style": "accent"},
+        {"rect": [369, 268, 8, 3], "radius": 1, "style": "accent"}
+      ],
+      "keys": [
+        {"key": "display1", "rect": [29, 144, 51, 20], "radius": 4, "text": "1", "textSize": 9},
+        {"key": "display2", "rect": [85, 144, 52, 20], "radius": 4, "text": "2", "textSize": 9},
+        {"key": "display3", "rect": [141, 144, 52, 20], "radius": 4, "text": "3", "textSize": 9},
+        {"key": "display4", "rect": [248, 144, 44, 20], "radius": 4, "text": "4", "textSize": 9},
+        {"key": "display5", "rect": [297, 144, 44, 20], "radius": 4, "text": "5", "textSize": 9},
+        {"key": "display6", "rect": [345, 144, 45, 20], "radius": 4, "text": "6", "textSize": 9},
+        {"key": "display7", "rect": [29, 169, 51, 20], "radius": 4, "text": "7", "textSize": 9},
+        {"key": "display8", "rect": [85, 169, 52, 20], "radius": 4, "text": "8", "textSize": 9},
+        {"key": "display9", "rect": [141, 169, 52, 20], "radius": 4, "text": "9", "textSize": 9},
+        {"key": "display10", "rect": [248, 169, 44, 20], "radius": 4, "text": "10", "textSize": 9},
+        {"key": "display11", "rect": [297, 169, 44, 20], "radius": 4, "text": "11", "textSize": 9},
+        {"key": "display12", "rect": [345, 169, 45, 20], "radius": 4, "text": "12", "textSize": 9},
+        {"key": "esc", "rect": [26, 213, 58, 23], "radius": 5, "text": "ESC"},
+        {"key": "enter", "rect": [92, 207, 57, 21], "radius": 5, "text": "ENTER"},
+        {"key": "tab", "rect": [28, 247, 68, 30], "radius": 5, "text": "TAB"},
+        {"key": "shift", "rect": [32, 281, 20, 48], "radius": 5, "text": "SHIFT", "textSize": 7, "textRotation": -90},
+        {"key": "ctrl", "rect": [59, 286, 50, 40], "radius": 5, "text": "CTRL"},
+        {"key": "alt", "rect": [51, 333, 62, 36], "radius": 5, "text": "ALT"},
+        {"key": "space", "rect": [56, 375, 63, 22], "radius": 5, "text": "SPACE"},
+        {"key": "menu", "rect": [72, 411, 45, 16], "radius": 4, "text": "MENU", "textSize": 7},
+        {"key": "delete", "rect": [271, 205, 56, 20], "radius": 5, "text": "DELETE"},
+        {"key": "v1", "rect": [330, 211, 61, 20], "radius": 4, "text": "V1"},
+        {"key": "v2", "rect": [328, 236, 61, 20], "radius": 4, "text": "V2"},
+        {"key": "v3", "rect": [323, 262, 64, 20], "radius": 4, "text": "V3"},
+        {"key": "roll", "rect": [309, 286, 35, 36], "radius": 7, "text": "ROLL", "textSize": 7},
+        {"key": "topBottom", "rect": [350, 290, 35, 36], "radius": 7, "text": "T/B", "name": "Top / Bottom"},
+        {"key": "lock", "rect": [333, 329, 28, 25], "radius": 6, "text": "LOCK", "textSize": 6},
+        {
+          "key": "frontBack",
+          "rect": [310, 358, 32, 29],
+          "radius": 7,
+          "text": "F/BK",
+          "textSize": 7,
+          "name": "Front / Back"
+        },
+        {
+          "key": "rightLeft",
+          "rect": [352, 362, 32, 29],
+          "radius": 7,
+          "text": "R/L",
+          "textSize": 7,
+          "name": "Right / Left"
+        },
+        {"key": "iso", "rect": [302, 397, 62, 22], "radius": 5, "text": "ISO"},
+        {"key": "fit", "rect": [306, 431, 44, 16], "radius": 4, "text": "FIT", "textSize": 7}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+name: Screen file
+description: A screen file (.openorbital-layout) is refused, looks wrong, or you want to share one
+labels: ["recipe", "layout"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A **screen file** holds one screen and the side keys of one device, for one app. Read docs/recipes/screen.md.
+        You can share one as a pull request in `Recipes/community/layouts/` (CONTRIBUTING.md). Check it before you send it:
+        it holds what you typed (labels, links). Remove anything private.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it about?
+      options:
+        - "I want to share a screen file"
+        - "The app refuses a screen file"
+        - "A screen file opens, but a key or block is wrong"
+        - "Something else"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Open Orbital version
+      description: Run `OpenOrbital --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the validator
+      description: Run `OpenOrbital --validate-recipe <your file>` and paste what it prints. Remove anything private.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: What happened, and what did you expect?

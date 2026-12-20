@@ -1,0 +1,1 @@
+{"format": "openorbital.recipe", "kind": "app", "formatVersion": 1, "id": "com.example.t", "name": "T", "app": "com.example.t", "module": "t", "commands": [{"id": "t.a", "label": "L", "symbol": "star", "run": "key:a"}], "blocks": [{"kind": "t.b", "label": "B", "symbol": "star", "sizes": [1, 2], "keys": {"1": ["t.a"]}}]}

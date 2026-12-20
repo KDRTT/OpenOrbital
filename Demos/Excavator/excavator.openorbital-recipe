@@ -1,0 +1,51 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 2,
+  "id": "com.kdrtt.excavator-demo-recipe",
+  "name": "Moon Excavator",
+  "version": "2.2",
+  "author": "Open Orbital contributors",
+  "license": "MIT",
+  "app": "com.kdrtt.excavator-demo",
+  "module": "excavator",
+  "summary": "Two caps drive an excavator on the Moon",
+  "detail": "One cap moves the grapple, the other drives and turns the cab; the keys grip, release, view, home and stop",
+  "motion": { "axes": ["x", "y", "z", "rx", "ry", "rz"] },
+  "contexts": [
+    { "id": "empty", "label": "Empty" },
+    { "id": "carrying", "label": "Carrying" },
+    { "id": "inreach", "label": "Pod in reach" },
+    { "id": "pulling", "label": "Pulling out of the rack" },
+    { "id": "overpad", "label": "Over the pad" },
+    { "id": "stopped", "label": "Stopped" },
+    { "id": "finished", "label": "Lift-off" }
+  ],
+  "commands": [
+    { "id": "excavator.grip", "label": "Grip", "symbol": "hand.raised.fill", "icon": "excavator.grip", "run": "stream", "appCommands": ["grip"] },
+    { "id": "excavator.release", "label": "Release", "symbol": "hand.raised", "icon": "excavator.release", "run": "stream", "appCommands": ["release"] },
+    { "id": "excavator.view", "label": "View", "symbol": "eye", "icon": "excavator.cab", "run": "stream" },
+    { "id": "excavator.home", "label": "Home", "symbol": "house", "icon": "excavator.home", "run": "stream" },
+    { "id": "excavator.stop", "label": "Stop", "symbol": "stop.circle", "icon": "excavator.stop", "run": "stream" }
+  ],
+  "blocks": [
+    { "kind": "excavator.target", "label": "Next", "symbol": "scope", "sizes": [2, 3], "live": true },
+    { "kind": "excavator.cargo", "label": "Cargo", "symbol": "shippingbox", "sizes": [1, 2], "live": true },
+    { "kind": "excavator.machine", "label": "Reach", "symbol": "gauge.medium", "sizes": [1, 2], "live": true },
+    { "kind": "excavator.clock", "label": "Time", "symbol": "stopwatch", "sizes": [1, 2], "live": true },
+    {
+      "kind": "excavator.grapple",
+      "label": "Grapple",
+      "symbol": "hand.raised",
+      "sizes": [2, 3],
+      "keys": { "2": ["excavator.grip", "excavator.release"], "3": ["excavator.grip", "excavator.release", "excavator.view"] }
+    },
+    {
+      "kind": "excavator.controls",
+      "label": "View, home and stop",
+      "symbol": "house",
+      "sizes": [2, 3],
+      "keys": { "2": ["excavator.home", "excavator.stop"], "3": ["excavator.view", "excavator.home", "excavator.stop"] }
+    }
+  ]
+}

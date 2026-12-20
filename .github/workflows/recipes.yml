@@ -1,0 +1,64 @@
+# Checks the recipe, icon-set, language and screen files of a pull request with the app's own validator
+# (OpenOrbital --validate-recipe). The logic is in scripts/ci/validate-changed-recipes.sh.
+#
+# Safety rules of this file (change none of them without the maintainer):
+#  - trigger `pull_request` only (never the variant that runs with the base repository's secrets): a fork's pull request runs with a read-only token and no secrets;
+#  - no secrets are used anywhere in this file;
+#  - `permissions: contents: read` and nothing else;
+#  - every action is pinned to a full commit hash (the comment says the version);
+#  - the checker AND the script are taken from the BASE branch, built there; the pull request's files are only read as data,
+#    never built, never executed;
+#  - file names are untrusted: the script lets only names of a fixed pattern through, and they never reach a shell as code;
+#  - no GitHub AI feature is used or allowed here: no Copilot review, no AI autofix, no code-scanning autofix.
+# This file was written without a GitHub runner at hand and has not been run yet: the first run is the test.
+# It works only once the base branch contains `--validate-recipe` for layout files too, and scripts/ci/.
+name: recipes
+
+on:
+  pull_request:
+    paths:
+      - "Recipes/community/**"
+      - "Resources/Languages/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    # Swift 6.3 or later builds the checker (see tests.yml).
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+      - name: Checkout the base branch (the checker and the script)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Checkout the pull request (the files, as data)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build the checker (from the base branch)
+        working-directory: base
+        env:
+          # The runner has no 3DxWare driver. The stub is chosen here, explicitly, and only for this check.
+          OPENORBITAL_NO_NAVLIB: "1"
+        run: swift build --product OpenOrbital
+      - name: Validate the changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -o pipefail
+          # The files the pull request changed since it left the base branch (the merge base, three dots), not every
+          # difference to the base branch's newest commit: a file changed on the base meanwhile is not the PR's.
+          git -C pr diff -z --name-only --diff-filter=ACMR "$BASE_SHA...$HEAD_SHA" -- Recipes/community Resources/Languages \
+            | base/scripts/ci/validate-changed-recipes.sh "$PWD/base/.build/debug/OpenOrbital" "$PWD/pr"

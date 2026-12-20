@@ -1,0 +1,149 @@
+{
+  "device": "SpaceMouse Enterprise 256f:c633",
+  "source": "The maintainer's own measurement on his own device with a listen-only reader. Not from any vendor material.",
+  "measured": "2026-10-16, secondary test device, 3DconnexionHelper stopped",
+  "how": "HID input report 1, 13 bytes: byte 0 = report id, then six little-endian int16 at bytes 1-2, 3-4, 5-6, 7-8, 9-10, 11-12. Range about +/-350.",
+  "axes": [
+    {
+      "index": 0,
+      "bytes": "1-2",
+      "name": "x (slide)",
+      "negative": "left",
+      "positive": "right"
+    },
+    {
+      "index": 1,
+      "bytes": "3-4",
+      "name": "y (push/pull)",
+      "negative": "push forward",
+      "positive": "pull back",
+      "note": "inferred from the second-largest value in the push/pull tests (-227 / +240); pushing also tilts the cap, so axis 3 was larger there"
+    },
+    {
+      "index": 2,
+      "bytes": "5-6",
+      "name": "z (lift/press)",
+      "negative": "lift up",
+      "positive": "press down"
+    },
+    {
+      "index": 3,
+      "bytes": "7-8",
+      "name": "pitch (tilt forward/back)",
+      "negative": "tilt forward",
+      "positive": "tilt back"
+    },
+    {
+      "index": 4,
+      "bytes": "9-10",
+      "name": "roll (tilt left/right)",
+      "negative": "tilt right",
+      "positive": "tilt left"
+    },
+    {
+      "index": 5,
+      "bytes": "11-12",
+      "name": "yaw (twist)",
+      "negative": "counter-clockwise",
+      "positive": "clockwise"
+    }
+  ],
+  "raw": [
+    {
+      "axis": 3,
+      "sign": "-",
+      "move": "PUSH FORWARD",
+      "peak": -350,
+      "samples": 57,
+      "skipped": 0
+    },
+    {
+      "axis": 3,
+      "sign": "+",
+      "move": "PULL BACK",
+      "peak": 310,
+      "samples": 32,
+      "skipped": 0
+    },
+    {
+      "axis": 0,
+      "sign": "-",
+      "move": "SLIDE LEFT",
+      "peak": -336,
+      "samples": 59,
+      "skipped": 0
+    },
+    {
+      "axis": 0,
+      "sign": "+",
+      "move": "SLIDE RIGHT",
+      "peak": 350,
+      "samples": 30,
+      "skipped": 0
+    },
+    {
+      "axis": 2,
+      "sign": "-",
+      "move": "LIFT UP",
+      "peak": -350,
+      "samples": 56,
+      "skipped": 0
+    },
+    {
+      "axis": 2,
+      "sign": "+",
+      "move": "PRESS DOWN",
+      "peak": 350,
+      "samples": 36,
+      "skipped": 0
+    },
+    {
+      "axis": 3,
+      "sign": "-",
+      "move": "TILT FORWARD",
+      "peak": -317,
+      "samples": 59,
+      "skipped": 0
+    },
+    {
+      "axis": 3,
+      "sign": "+",
+      "move": "TILT BACK",
+      "peak": 320,
+      "samples": 59,
+      "skipped": 0
+    },
+    {
+      "axis": 4,
+      "sign": "+",
+      "move": "TILT LEFT",
+      "peak": 329,
+      "samples": 47,
+      "skipped": 0
+    },
+    {
+      "axis": 4,
+      "sign": "-",
+      "move": "TILT RIGHT",
+      "peak": -350,
+      "samples": 20,
+      "skipped": 0
+    },
+    {
+      "axis": 5,
+      "sign": "+",
+      "move": "TWIST CLOCKWISE",
+      "peak": 337,
+      "samples": 42,
+      "skipped": 0
+    },
+    {
+      "axis": 5,
+      "sign": "-",
+      "move": "TWIST COUNTER-CLOCKWISE",
+      "peak": -350,
+      "samples": 28,
+      "skipped": 0
+    }
+  ]
+}

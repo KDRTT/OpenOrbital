@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 3DconnexionNavlib.framework is installed by the 3DxWare driver and signed by
+	     3Dconnexion's team. Under the hardened runtime, library validation would refuse
+	     to load it (the weak link then looks like "driver not installed"). -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+	<!-- Sends Apple events to Music (play, pause, next, volume, now playing). -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+</dict>
+</plist>

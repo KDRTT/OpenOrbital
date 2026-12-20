@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(~/Library/Preferences/3Dconnexion/**)",
+      "Edit(~/Library/Preferences/com.3dconnexion.mappingsV2.plist)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "p=$(git -C \"$CLAUDE_PROJECT_DIR\" config core.hooksPath); case \"$p\" in scripts/git-hooks) exit 0;; /*/scripts/git-hooks) [ -x \"$p/pre-commit\" ] && exit 0;; esac; echo 'The pre-commit gate is not installed. Run scripts/install-git-hooks.sh first.' >&2; exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}

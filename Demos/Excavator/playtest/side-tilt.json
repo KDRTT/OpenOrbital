@@ -1,0 +1,140 @@
+{
+  "devices": 2,
+  "note": "A rack pod with the cab 20° off square: the side tilt lines the grapple up with the slot, so it can reach in, grip and pull the pod straight out; then onto the pad.",
+  "steps": [
+    {
+      "for": 0.5,
+      "snapshot": "start"
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 3.183333333333333,
+      "note": "pod 1: drive towards the rack"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "rz": 1
+      },
+      "for": 0.5,
+      "note": "pod 1: turn the cab 20° left: not square to the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 0.6,
+      "note": "pod 1: up to the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "rx": 1
+      },
+      "for": 1.75,
+      "note": "pod 1: tilt the grapple level"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "ry": 1
+      },
+      "for": 0.5,
+      "note": "pod 1: tilt the grapple sideways to the right: now it points straight into the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "y": 0.6
+      },
+      "for": 5.016666666666667,
+      "note": "pod 1: reach into the slot",
+      "snapshot": "lined-up"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "commands": [
+        "grip"
+      ],
+      "for": 0.6,
+      "note": "pod 1: grip"
+    },
+    {
+      "arm": {
+        "y": -1
+      },
+      "for": 0.8,
+      "note": "pod 1: pull it straight out",
+      "snapshot": "out"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "rx": -1
+      },
+      "for": 1.75,
+      "note": "pod 1: point the grapple down again"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "rz": -1
+      },
+      "for": 0.5166666666666667,
+      "note": "pod 1: cab straight again"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "x": 1
+      },
+      "for": 1.3333333333333333,
+      "note": "pod 1: turn the tracks towards the pad"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 2.1333333333333333,
+      "note": "pod 1: drive until it hangs over the pad"
+    },
+    {
+      "for": 0.55
+    },
+    {
+      "commands": [
+        "release"
+      ],
+      "for": 2.0,
+      "note": "pod 1: release over the pad; it falls slowly"
+    },
+    {
+      "for": 2.0,
+      "snapshot": "on-the-pad"
+    }
+  ]
+}

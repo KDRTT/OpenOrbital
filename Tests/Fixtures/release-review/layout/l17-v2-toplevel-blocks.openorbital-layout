@@ -1,0 +1,1 @@
+{"format":"openorbital.layout","version":2,"device":"spaceMouseEnterprise","app":"com.example.t","screens":[{"blocks":[]}],"blocks":[{"kind":"action","keys":[1],"actions":{"1":"key:cmd+v@com.apple.Terminal"}}]}

@@ -1,0 +1,38 @@
+name: Language
+description: You can translate Open Orbital, or a translation has a mistake
+labels: ["language"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A translation is a **language file** (a recipe of the kind `language`): you can write it without building the app.
+        Read docs/recipes/language.md. Send it as a pull request (CONTRIBUTING.md), or tell us here that you want to start,
+        so two people do not translate the same language.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it about?
+      options:
+        - "I want to translate Open Orbital into a language"
+        - "A text in a translation is wrong, or does not fit"
+        - "The app refuses my language file"
+        - "Something else"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: The language
+      placeholder: "for example Français (fr), Português do Brasil (pt-BR)"
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: The text, if one is wrong
+      description: The key (for example `settings.general.language`) or the English text, and where you saw it.
+  - type: textarea
+    id: more
+    attributes:
+      label: Tell us more
+      description: If a file is refused, paste the output of `OpenOrbital --validate-recipe <file>`. Remove anything private.

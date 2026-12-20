@@ -1,0 +1,31 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 1,
+  "id": "openorbital.claude",
+  "name": "Claude",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "app": "com.anthropic.claudefordesktop",
+  "module": "claude",
+  "summary": "Screen · side keys · tilt scrolls",
+  "detail": "Built-in module: chats, usage, voice",
+  "provider": "claude",
+  "callsForUser": true,
+  "screen": { "layer": "claude", "key": "V1" },
+  "commands": [
+    { "id": "claude.newchat", "label": "New chat", "symbol": "square.and.pencil", "run": "provider" },
+    { "id": "claude.sidebar", "label": "Sidebar", "symbol": "sidebar.left", "run": "provider" },
+    { "id": "claude.search", "label": "Search", "symbol": "magnifyingglass", "run": "provider" },
+    { "id": "claude.send", "label": "Send", "symbol": "paperplane", "run": "provider" },
+    { "id": "claude.accept", "label": "Accept", "symbol": "checkmark", "run": "provider" },
+    { "id": "claude.stop", "label": "Stop", "symbol": "stop", "run": "provider" }
+  ],
+  "blocks": [
+    { "kind": "claude.chats", "label": "Recent chats", "symbol": "bubble.left.and.bubble.right", "sizes": [3, 6] },
+    { "kind": "claude.voice", "label": "Voice", "symbol": "mic", "sizes": [1] },
+    { "kind": "claude.usage", "label": "Usage gauge", "symbol": "gauge.medium", "sizes": [3] },
+    { "kind": "claude.status", "label": "Status", "symbol": "info.circle", "sizes": [2] },
+    { "kind": "claude.usageAndStatus", "label": "Usage and status", "symbol": "gauge.with.dots.needle.33percent", "sizes": [2] }
+  ]
+}

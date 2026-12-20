@@ -1,0 +1,1130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdrtt.github.io/OpenOrbital/schemas/recipe-device-1.schema.json",
+  "title": "Open Orbital device recipe, format version 1",
+  "description": "An Open Orbital device recipe, format version 1: it describes one input device (its ids, keys, cap and drawing) and how its input reports are read. A recipe is data, never code, and it can never send anything to a device. This schema checks the shape of the file. The app also checks these rules, which a schema cannot express (also checked by the app): (1) the file is UTF-8 JSON, at most 2 MB, nested at most 16 levels deep; (2) the recipe id does not start with 'openorbital.', and settingsKey is not spaceMouseEnterprise, cadMouseProWireless or spaceMouseWireless (reserved for the recipes built into the app); settingsKey is unique across loaded recipes; (3) two loaded recipes with the same vendorId and productId both give usagePage and differ in usagePage or usage, otherwise the second is refused; (4) for a known driver, 'match' must be an id that driver accepts, or the recipe is refused; an unknown driver name loads but everything that needs a driver counts as absent; (5) has.screen needs a driver that provides a screen of exactly that width and height; each light in has.lights, and has.pointer, has.wheel or has.battery set to true, needs a driver that provides it (battery may instead come from a 'battery' part in input); (6) screen cells: the cell numbers run 1 to n without gaps (n at most 64), each used once; every cell lies inside the screen and no two cells overlap; (7) key ids are unique; a cell belongs to at most one key; 'shows' values are unique; (8) a key with canHold true is in a 'bits' list of input; (9) every pair has two different keys, and its first key has canHold true; (10) every key named in input, pairs or drawings is a key of this recipe; (11) report ids are unique; each axis of has.cap appears exactly once across all reports, and no other axis appears; (12) in one report, each byte and bit and each key appears at most once in 'bits'; in 'code', codes and keys are unique and no code equals 'release'; (13) a path in a drawing starts with M, uses the right number of numbers for each command, has at most 2,000 numbers, and a recipe has at most 40,000 drawing numbers in all; (14) a key appears at most once in one drawing; (15) a translation key names an existing field, and the translated text keeps that field's length limit; (16) text that is too long or holds a character of the Unicode general categories control (Cc), format (Cf), line separator (Zl) or paragraph separator (Zp) is refused, never cut, except U+200C and U+200D (zero width non-joiner and joiner, which Persian and the Indic scripts need); the text pattern lists the format characters of the Basic Multilingual Plane, and the app also refuses the format characters outside it (such as U+E0001 and the tag characters U+E0020 to U+E007F); every length, a path's included, counts Unicode code points; (17) an axis's value lies inside the first 64 bytes (byte + size at most 64), and its 'full' fits its size and sign; (18) 'radius' belongs to a rect only; (19) a pair (first, second) appears once, and drawing ids are unique; (20) match.usage needs match.usagePage, and usagePage 0x0001 needs a usage; usagePage 0x000D (digitizer: pens, touch) is refused like 0x0007; a recipe with input gives match.usagePage unless it names a known driver (built into the app, which reads the device itself); (21) with a known driver that provides a pointer or a wheel, has.pointer and has.wheel say so and the recipe has no 'input'; (22) every integer is written as a JSON integer, never with a fraction or an exponent (10.0, 1e1). The app ignores fields it does not know.",
+  "type": "object",
+  "required": [
+    "format",
+    "kind",
+    "formatVersion",
+    "id",
+    "name",
+    "brand",
+    "settingsKey",
+    "match"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "has"
+            ],
+            "properties": {
+              "has": {
+                "required": [
+                  "pointer"
+                ],
+                "properties": {
+                  "pointer": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "has"
+            ],
+            "properties": {
+              "has": {
+                "required": [
+                  "wheel"
+                ],
+                "properties": {
+                  "wheel": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "input"
+        ],
+        "not": {
+          "required": [
+            "driver"
+          ],
+          "properties": {
+            "driver": {
+              "enum": [
+                "tdx-enterprise",
+                "tdx-cadmouse",
+                "tdx-receiver"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "match": {
+            "required": [
+              "usagePage"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "format": {
+      "const": "openorbital.recipe",
+      "description": "Always the text openorbital.recipe."
+    },
+    "kind": {
+      "const": "device",
+      "description": "The kind of recipe: device for this file format."
+    },
+    "formatVersion": {
+      "const": 1,
+      "description": "The version of this file format; this schema is for version 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+      "description": "The recipe's own id: lower-case letters, digits, dots and hyphens, 1 to 64 characters; it must not start with openorbital."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The device's name shown to the user, 1 to 80 characters.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Your own version text, at most 80 characters.",
+      "maxLength": 80
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Who wrote the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The licence of the recipe, at most 80 characters.",
+      "maxLength": 80
+    },
+    "brand": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The brand; the settings group devices by it, 1 to 40 characters.",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "settingsKey": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9-]{0,39}$",
+      "not": {
+        "const": "other"
+      },
+      "description": "The stable name the app stores this device's settings under; unique, never changes once released, and not 'other'."
+    },
+    "match": {
+      "type": "object",
+      "description": "The exact USB ids of the device; no lists, ranges or wildcards.",
+      "required": [
+        "vendorId",
+        "productId"
+      ],
+      "properties": {
+        "vendorId": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{4}$",
+          "not": {
+            "enum": [
+              "0x0000",
+              "0xFFFF"
+            ]
+          },
+          "description": "The vendor id as 0x and 4 capital hex digits, not 0x0000 or 0xFFFF, and never Apple's 0x05AC or 0x004C (the app checks this)."
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{4}$",
+          "not": {
+            "enum": [
+              "0x0000",
+              "0xFFFF"
+            ]
+          },
+          "description": "The product id as 0x and 4 capital hex digits, not 0x0000 or 0xFFFF."
+        },
+        "usagePage": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{4}$",
+          "description": "Optional HID usage page as 0x and 4 capital hex digits. Never 0x0007 (keyboard), 0x000D (digitizer: pens and touch), 0x000B (telephony), 0x0010 (Unicode), 0x0041 (Braille), 0x008E (magnetic stripe: card readers) or 0xF1D0 (FIDO: security keys); 0x0001 (generic desktop) only with a usage that is not a pointer, mouse, keyboard or keypad.",
+          "not": {
+            "enum": [
+              "0x0007",
+              "0x000D",
+              "0x000B",
+              "0x0010",
+              "0x0041",
+              "0x008E",
+              "0xF1D0"
+            ]
+          }
+        },
+        "usage": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{4}$",
+          "description": "Optional HID usage as 0x and 4 capital hex digits."
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "usagePage",
+              "usage"
+            ],
+            "properties": {
+              "usagePage": {
+                "const": "0x0001"
+              },
+              "usage": {
+                "enum": [
+                  "0x0001",
+                  "0x0002",
+                  "0x0006",
+                  "0x0007"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "usagePage"
+            ],
+            "properties": {
+              "usagePage": {
+                "const": "0x0001"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "usage"
+            ]
+          }
+        }
+      ],
+      "dependentRequired": {
+        "usage": [
+          "usagePage"
+        ]
+      }
+    },
+    "driver": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$",
+      "description": "Optional name of a driver built into the app (tdx-enterprise, tdx-cadmouse or tdx-receiver); an unknown name loads but driver parts count as absent."
+    },
+    "has": {
+      "type": "object",
+      "description": "What the device has; every part is optional.",
+      "properties": {
+        "screen": {
+          "type": "object",
+          "description": "The device's screen: its size in pixels, the size of one cell and where the cells are.",
+          "required": [
+            "width",
+            "height",
+            "cell",
+            "groups"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2048,
+              "description": "Screen width in pixels, 1 to 2048."
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2048,
+              "description": "Screen height in pixels, 1 to 2048."
+            },
+            "cell": {
+              "type": "object",
+              "description": "The size of one cell and the gaps between cells.",
+              "required": [
+                "width",
+                "height",
+                "gapX",
+                "gapY"
+              ],
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2048,
+                  "description": "Cell width in pixels, 1 to 2048."
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2048,
+                  "description": "Cell height in pixels, 1 to 2048."
+                },
+                "gapX": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 256,
+                  "description": "Horizontal gap between cells, 0 to 256."
+                },
+                "gapY": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 256,
+                  "description": "Vertical gap between cells, 0 to 256."
+                }
+              }
+            },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "description": "One to 8 groups of cells.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y",
+                  "rows"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Left edge of the group in pixels."
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Top edge of the group in pixels."
+                  },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "description": "One to 4 rows, each a list of cell numbers.",
+                    "items": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 64
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cap": {
+          "type": "object",
+          "description": "The cap (the part that is pushed and tilted) and the axes it reports.",
+          "required": [
+            "axes"
+          ],
+          "properties": {
+            "axes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z",
+                  "pitch",
+                  "roll",
+                  "yaw"
+                ]
+              },
+              "description": "One to 6 different axis names."
+            }
+          }
+        },
+        "wheel": {
+          "type": "boolean",
+          "description": "True when the device has a wheel; needs a driver that provides it, and the recipe then has no input."
+        },
+        "pointer": {
+          "type": "boolean",
+          "description": "True when the device moves the pointer; needs a driver that provides it, and the recipe then has no input."
+        },
+        "lights": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]{0,23}$"
+          },
+          "description": "One to 8 light ids; each needs a driver that provides that light."
+        },
+        "battery": {
+          "type": "boolean",
+          "description": "True when the device reports a battery level; needs a driver or a battery part in input."
+        }
+      }
+    },
+    "keys": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "description": "One key of the device.",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]{0,31}$",
+            "description": "The key's stable id: a lower-case letter then letters and digits, at most 32 characters, no dots; it is stored in users' settings and never changes."
+          },
+          "label": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "The text printed on the key, 1 to 24 characters.",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "job": {
+            "enum": [
+              "key",
+              "screenKey",
+              "showScreen",
+              "lock"
+            ],
+            "default": "key",
+            "description": "What kind of key it is: key (the default), screenKey, showScreen or lock."
+          },
+          "cell": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "description": "For job screenKey only: the number of the screen cell this key is, 1 to 64."
+          },
+          "shows": {
+            "enum": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "description": "For job showScreen only: which screen the key shows, V1, V2 or V3."
+          },
+          "assignable": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the user can give the key another job; true is allowed only with job key."
+          },
+          "default": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^(?:builtin|none|command:[A-Za-z0-9.]{1,64}|key:(?:(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)*(?:[a-z0-9=\\-\\]\\[';\\\\,/.`]|return|enter|tab|space|delete|escape|esc|left|right|up|down)|(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)+\\+)(?:@(?:front|[A-Za-z0-9.-]{1,155}))?|media:(?:playPause|next|previous|volumeUp|volumeDown|mute)|open:(?:https://[!-\\\"$-.0->A-\\[\\]-~]+(?:[/?#][!-\\[\\]-~]*)?|[A-Za-z0-9.-]{1,155})|system:(?:lockMac|sleepDisplay|handBack))$",
+            "description": "For job key only: the key's default action, in the stored action form (builtin, none, command:<id>, key:, media:, open: or system:)."
+          },
+          "does": {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "For job key only: what the key does when nothing is assigned, 1 to 120 characters.",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "canHold": {
+            "type": "boolean",
+            "default": false,
+            "description": "True when the key may be the first key of a pair; needs the key in a bits list of input."
+          },
+          "modifier": {
+            "type": "boolean",
+            "default": false,
+            "description": "For job key only: true when the key does nothing alone, so a pair that starts with it slows no key."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "job"
+              ],
+              "properties": {
+                "job": {
+                  "const": "screenKey"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "cell"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "cell"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "job"
+              ],
+              "properties": {
+                "job": {
+                  "const": "showScreen"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "shows"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "shows"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "job"
+              ],
+              "properties": {
+                "job": {
+                  "enum": [
+                    "screenKey",
+                    "showScreen",
+                    "lock"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "assignable": {
+                  "const": false
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "default"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "does"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "modifier"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "description": "The device's keys, at most 128, in the order the settings list them."
+    },
+    "pairs": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "description": "A default special action: press the second key while holding the first.",
+        "required": [
+          "first",
+          "second",
+          "run"
+        ],
+        "properties": {
+          "first": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]{0,31}$",
+            "description": "The key id held first; it has canHold true."
+          },
+          "second": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]{0,31}$",
+            "description": "The key id pressed second; it differs from the first."
+          },
+          "run": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^(?:key:(?:(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)*(?:[a-z0-9=\\-\\]\\[';\\\\,/.`]|return|enter|tab|space|delete|escape|esc|left|right|up|down)|(?:(?:cmd|command|shift|opt|option|alt|ctrl|control)\\+)+\\+)(?:@(?:front|[A-Za-z0-9.-]{1,155}))?|media:(?:playPause|next|previous|volumeUp|volumeDown|mute)|open:(?:https://[!-\\\"$-.0->A-\\[\\]-~]+(?:[/?#][!-\\[\\]-~]*)?|[A-Za-z0-9.-]{1,155})|system:(?:lockMac|sleepDisplay|handBack))$",
+            "description": "The action, in the stored form: key:, media:, open: or system: (not builtin, none or command:)."
+          }
+        }
+      },
+      "description": "Default special actions, at most 16."
+    },
+    "input": {
+      "type": "object",
+      "description": "Optional: how to read the device's input reports; version 1 of the app stores it and does not use it yet.",
+      "required": [
+        "reports"
+      ],
+      "properties": {
+        "reports": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "description": "One input report the device sends.",
+            "required": [
+              "id"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "axes"
+                ]
+              },
+              {
+                "required": [
+                  "bits"
+                ]
+              },
+              {
+                "required": [
+                  "code"
+                ]
+              },
+              {
+                "required": [
+                  "battery"
+                ]
+              }
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255,
+                "description": "The report id, 0 to 255; 0 means the device sends no report id, and is then the only report (the app checks this)."
+              },
+              "minLength": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64,
+                "description": "Optional: shortest report that is read, 1 to 64 bytes (default 1), counted with the report id as byte 0. It must hold the code byte and the battery byte (the app checks this)."
+              },
+              "axes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "description": "Cap axes in this report, 1 to 6.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "axis",
+                    "byte",
+                    "size",
+                    "signed",
+                    "full"
+                  ],
+                  "properties": {
+                    "axis": {
+                      "enum": [
+                        "x",
+                        "y",
+                        "z",
+                        "pitch",
+                        "roll",
+                        "yaw"
+                      ],
+                      "description": "Which cap axis this is."
+                    },
+                    "byte": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 63,
+                      "description": "The first byte of the value, 1 to 63 (byte 0 is the report id)."
+                    },
+                    "size": {
+                      "enum": [
+                        1,
+                        2,
+                        4
+                      ],
+                      "description": "The value's size in bytes: 1, 2 or 4."
+                    },
+                    "signed": {
+                      "type": "boolean",
+                      "description": "True when the value can be negative."
+                    },
+                    "order": {
+                      "enum": [
+                        "little",
+                        "big"
+                      ],
+                      "default": "little",
+                      "description": "Byte order: little (the default) or big."
+                    },
+                    "full": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 999999999,
+                      "description": "The raw value at full push, 1 to 999999999; the reader scales it to plus or minus 350."
+                    },
+                    "invert": {
+                      "type": "boolean",
+                      "description": "Optional: true to turn the direction round."
+                    }
+                  }
+                }
+              },
+              "bits": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "description": "Keys read from bits, 1 to 256; a set bit means pressed.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "key",
+                    "byte",
+                    "bit"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "pattern": "^[a-z][A-Za-z0-9]{0,31}$",
+                      "description": "The id of the key this bit is."
+                    },
+                    "byte": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 63,
+                      "description": "The byte, 1 to 63 (byte 0 is the report id)."
+                    },
+                    "bit": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 7,
+                      "description": "The bit in the byte, 0 (lowest) to 7."
+                    }
+                  }
+                }
+              },
+              "code": {
+                "type": "object",
+                "description": "Keys read from one byte that holds a code, one key at a time.",
+                "required": [
+                  "byte",
+                  "codes"
+                ],
+                "properties": {
+                  "byte": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 63,
+                    "description": "The byte that holds the code, 1 to 63 (byte 0 is the report id)."
+                  },
+                  "release": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "description": "The code that means no key is pressed, 0 to 255; default 0.",
+                    "default": 0
+                  },
+                  "codes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 256,
+                    "description": "The codes, 1 to 256.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "key",
+                        "code"
+                      ],
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "pattern": "^[a-z][A-Za-z0-9]{0,31}$",
+                          "description": "The id of the key this code is."
+                        },
+                        "code": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255,
+                          "description": "The code, 0 to 255, different from release."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "battery": {
+                "type": "object",
+                "description": "Where the battery level is.",
+                "required": [
+                  "byte"
+                ],
+                "properties": {
+                  "byte": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 63,
+                    "description": "The byte that holds the level, 1 to 63 (byte 0 is the report id)."
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 255,
+                    "description": "The value at 100 percent, 1 to 255; default 100.",
+                    "default": 100
+                  }
+                }
+              }
+            }
+          },
+          "description": "One to 16 reports."
+        }
+      }
+    },
+    "drawings": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "description": "A drawing of the device with clickable keys.",
+        "required": [
+          "id",
+          "width",
+          "height",
+          "outline"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,23}$",
+            "description": "The drawing's id: a lower-case letter then lower-case letters, digits and hyphens, at most 24 characters."
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096,
+            "description": "Drawing width, 1 to 4096."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096,
+            "description": "Drawing height, 1 to 4096."
+          },
+          "outline": {
+            "type": "object",
+            "description": "The outline of the device, one shape.",
+            "properties": {
+              "rect": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "integer",
+                  "minimum": -4096,
+                  "maximum": 8192
+                },
+                "description": "A rectangle as [x, y, width, height]."
+              },
+              "radius": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Corner radius of a rect, 0 to 100."
+              },
+              "ellipse": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "integer",
+                  "minimum": -4096,
+                  "maximum": 8192
+                },
+                "description": "An ellipse as [x, y, width, height] of its bounding box."
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 8000,
+                "pattern": "^M[MLCZ0-9, -]*$",
+                "description": "A path using only absolute M, L, C and Z, whole numbers, spaces and commas, starting with M, at most 8,000 characters."
+              }
+            },
+            "required": [],
+            "oneOf": [
+              {
+                "required": [
+                  "rect"
+                ]
+              },
+              {
+                "required": [
+                  "ellipse"
+                ]
+              },
+              {
+                "required": [
+                  "path"
+                ]
+              }
+            ]
+          },
+          "details": {
+            "type": "array",
+            "maxItems": 400,
+            "description": "Up to 400 shapes drawn inside the outline.",
+            "items": {
+              "type": "object",
+              "description": "A shape with a style.",
+              "properties": {
+                "rect": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -4096,
+                    "maximum": 8192
+                  },
+                  "description": "A rectangle as [x, y, width, height]."
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "Corner radius of a rect, 0 to 100."
+                },
+                "ellipse": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -4096,
+                    "maximum": 8192
+                  },
+                  "description": "An ellipse as [x, y, width, height] of its bounding box."
+                },
+                "path": {
+                  "type": "string",
+                  "maxLength": 8000,
+                  "pattern": "^M[MLCZ0-9, -]*$",
+                  "description": "A path using only absolute M, L, C and Z, whole numbers, spaces and commas, starting with M, at most 8,000 characters."
+                },
+                "style": {
+                  "enum": [
+                    "line",
+                    "fine",
+                    "accent"
+                  ],
+                  "description": "How the shape is drawn: line, fine or accent."
+                }
+              },
+              "required": [
+                "style"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "rect"
+                  ]
+                },
+                {
+                  "required": [
+                    "ellipse"
+                  ]
+                },
+                {
+                  "required": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          "keys": {
+            "type": "array",
+            "maxItems": 128,
+            "description": "Up to 128 clickable key shapes.",
+            "items": {
+              "type": "object",
+              "description": "A key's shape.",
+              "properties": {
+                "rect": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -4096,
+                    "maximum": 8192
+                  },
+                  "description": "A rectangle as [x, y, width, height]."
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "Corner radius of a rect, 0 to 100."
+                },
+                "ellipse": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -4096,
+                    "maximum": 8192
+                  },
+                  "description": "An ellipse as [x, y, width, height] of its bounding box."
+                },
+                "path": {
+                  "type": "string",
+                  "maxLength": 8000,
+                  "pattern": "^M[MLCZ0-9, -]*$",
+                  "description": "A path using only absolute M, L, C and Z, whole numbers, spaces and commas, starting with M, at most 8,000 characters."
+                },
+                "key": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z0-9]{0,31}$",
+                  "description": "The id of the key this shape is."
+                },
+                "name": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+                  "description": "Optional name shown for the key, 1 to 40 characters; default is the key's label.",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "text": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+                  "description": "Optional text drawn on the key, 1 to 12 characters.",
+                  "minLength": 1,
+                  "maxLength": 12
+                },
+                "textSize": {
+                  "type": "integer",
+                  "minimum": 4,
+                  "maximum": 32,
+                  "description": "Optional text size, 4 to 32; default 8."
+                },
+                "textRotation": {
+                  "type": "integer",
+                  "minimum": -180,
+                  "maximum": 180,
+                  "description": "Optional text rotation in degrees, -180 to 180; default 0."
+                },
+                "drawn": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Optional; false makes the key clickable but not drawn."
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "rect"
+                  ]
+                },
+                {
+                  "required": [
+                    "ellipse"
+                  ]
+                },
+                {
+                  "required": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "description": "Drawings of the device, at most 4."
+    },
+    "translations": {
+      "type": "object",
+      "maxProperties": 40,
+      "description": "Optional translated text: a map from language code to a map of text keys to text.",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "maxProperties": 1000,
+        "propertyNames": {
+          "pattern": "^(?:name|brand|key\\.[a-z][A-Za-z0-9]{0,31}\\.(?:label|does)|drawing\\.[a-z][a-z0-9-]{0,23}\\.key\\.[a-z][A-Za-z0-9]{0,31}\\.(?:name|text))$"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$"
+        }
+      }
+    }
+  }
+}

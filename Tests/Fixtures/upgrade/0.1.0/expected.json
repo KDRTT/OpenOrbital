@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "mode": "own",
+    "scrollInverted": true,
+    "usageWindow": "weekly",
+    "setupShown": true,
+    "ledAttention": false,
+    "showSessions": false
+  },
+  "shortcuts": {
+    "claude.newchat": "cmd+shift+o"
+  },
+  "keysAddedByStart": ["layout.migrated"],
+  "storedLayouts": [],
+  "claudeScreenShowsChats": false,
+  "addedRecipes": [],
+  "problems": []
+}

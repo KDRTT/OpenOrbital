@@ -1,0 +1,39 @@
+name: Icon set
+description: You want to add your own icons, or an icon set is refused or drawn wrongly
+labels: ["recipe", "icons"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **icon set** is a recipe of the kind `icons`: small line pictures written as path text, used on keys and blocks as
+        `<prefix>.<name>`. Read docs/recipes/icons.md. The icons must be your own work, or free work whose licence you name.
+        Never a brand's logo and never a trace of someone else's picture.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it about?
+      options:
+        - "I want to send an icon set"
+        - "The app refuses my icon set"
+        - "An icon is drawn wrongly on the screen"
+        - "Something else"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Open Orbital version
+      description: Run `OpenOrbital --version`.
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the validator
+      description: Run `OpenOrbital --validate-recipe <your file>` and paste what it prints. Remove anything private.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Tell us more
+      description: Where the icons come from, and under which licence.
+    validations:
+      required: true

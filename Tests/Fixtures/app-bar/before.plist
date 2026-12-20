@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bridgeSpeed</key>
+	<real>2.0</real>
+	<key>device.exampleSixKeys.bridgeSpeed</key>
+	<real>3.0</real>
+	<key>device.exampleSixKeys.pair.key1.key2</key>
+	<string>none</string>
+	<key>device.exampleSixKeys.pair.key1.key3</key>
+	<string>media:next</string>
+	<key>device.exampleSixKeys.scrollInverted</key>
+	<false/>
+	<key>device.spaceMouseWireless.bridgeSpeed</key>
+	<real>0.5</real>
+	<key>mode</key>
+	<string>own</string>
+	<key>navBridge</key>
+	<true/>
+	<key>scrollInverted</key>
+	<true/>
+	<key>special.spaceMouseEnterprise.pair.ctrl.esc</key>
+	<string>media:mute</string>
+	<key>special.spaceMouseEnterprise.pair.fit.lock</key>
+	<string>none</string>
+	<key>stream.app.com.example.robotarm.background</key>
+	<true/>
+	<key>ui.configure</key>
+	<string>io.tangencylabs.solidcraft</string>
+	<key>ui.device</key>
+	<string>spaceMouseEnterprise</string>
+	<key>ui.enterpriseTab</key>
+	<string>Cap</string>
+	<key>ui.tab.exampleSixKeys</key>
+	<string>Buttons</string>
+	<key>ui.wirelessTab</key>
+	<string>Cap</string>
+</dict>
+</plist>

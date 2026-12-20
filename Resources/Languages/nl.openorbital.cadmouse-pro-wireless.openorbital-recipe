@@ -1,0 +1,39 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "language",
+  "formatVersion": 1,
+  "id": "lang.nl.openorbital.cadmouse-pro-wireless",
+  "name": "CadMouse Pro Wireless in het Nederlands",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "language": "nl",
+  "languageName": "Nederlands",
+  "translates": "openorbital.cadmouse-pro-wireless",
+  "texts": {
+    "name": "CadMouse Pro Wireless",
+    "brand": "3Dconnexion",
+    "key.left.label": "Linkerknop",
+    "key.right.label": "Rechterknop",
+    "key.middle.label": "Middelste knop",
+    "key.thumbBack.label": "Achterste duimknop (◀)",
+    "key.thumbForward.label": "Voorste duimknop (▶)",
+    "key.radial.label": "Radiale menuknop",
+    "drawing.top.key.middle.name": "Middelste knop (klik met het wiel)",
+    "drawing.side.key.thumbBack.name": "Achterste duimknop",
+    "drawing.side.key.thumbForward.name": "Voorste duimknop"
+  },
+  "checked": {
+    "name": "c9c890b0",
+    "brand": "9ef6b592",
+    "key.left.label": "58b63cfd",
+    "key.right.label": "361fd907",
+    "key.middle.label": "f971c1b5",
+    "key.thumbBack.label": "c01161a3",
+    "key.thumbForward.label": "b5160ede",
+    "key.radial.label": "8ec97270",
+    "drawing.top.key.middle.name": "ae5bdf4e",
+    "drawing.side.key.thumbBack.name": "e22b04af",
+    "drawing.side.key.thumbForward.name": "eab2a41d"
+  }
+}

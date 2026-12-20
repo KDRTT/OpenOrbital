@@ -1,0 +1,45 @@
+{
+  "format": "openorbital.layout",
+  "version": 1,
+  "name": "Robot Arm",
+  "app": "com.example.robotarm",
+  "context": "teach",
+  "device": "spaceMouseEnterprise",
+  "blocks": [
+    { "kind": "action", "keys": [1], "actions": { "1": "open:https://example.com/robot/help" }, "labels": { "1": "Help" } },
+    {
+      "kind": "built",
+      "keys": [2, 3],
+      "built": {
+        "id": "b-k3m9qr2a",
+        "name": "Speed",
+        "app": "com.example.robotarm",
+        "size": 2,
+        "icon": { "source": "line:cad.extrude", "weight": "regular", "size": 24, "colour": "#4C9BF5" },
+        "text": { "label": "Speed up", "size": "medium", "bold": true, "place": "below", "colour": "#FFFFFF" },
+        "tile": { "background": "#12233F", "outline": 0, "outlineColour": "#4C9BF5", "corners": 8 },
+        "behaviour": { "action": "key:cmd+up@com.example.robotarm", "pressed": "fill", "active": "appInFront" }
+      }
+    },
+    { "kind": "robotarm.grip", "keys": [4, 5, 6] },
+    { "kind": "action", "keys": [7], "actions": { "7": "media:mute" } },
+    { "kind": "action", "keys": [8], "actions": { "8": "system:lockMac" }, "labels": { "8": "Lock" } }
+  ],
+  "keys": {
+    "esc": "key:escape@com.example.robotarm",
+    "fit": "command:robotarm.home",
+    "menu": "open:mailto:someone@example.com"
+  },
+  "builtBlocks": [
+    {
+      "id": "b-k3m9qr2a",
+      "name": "Speed",
+      "app": "com.example.robotarm",
+      "size": 2,
+      "icon": { "source": "line:cad.extrude", "weight": "regular", "size": 24, "colour": "#4C9BF5" },
+      "text": { "label": "Speed up", "size": "medium", "bold": true, "place": "below", "colour": "#FFFFFF" },
+      "tile": { "background": "#12233F", "outline": 0, "outlineColour": "#4C9BF5", "corners": 8 },
+      "behaviour": { "action": "key:cmd+up@com.example.robotarm", "pressed": "fill", "active": "appInFront" }
+    }
+  ]
+}

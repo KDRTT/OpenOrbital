@@ -1,0 +1,229 @@
+import Foundation
+import OpenOrbitalCore
+
+/// Switches between the two routes and guarantees the device is handed back to 3DxWare when it matters:
+/// - leaving own mode always restarts 3DconnexionHelper (verified);
+/// - if own mode cannot start or fails later, we fall back to the official route;
+/// - quitting while in own mode hands the device back first, also when the quit comes in the middle of a switch;
+/// - after a crash the hand-back guard's flag makes the next launch start 3DconnexionHelper again (`HandBackGuard`).
+@MainActor
+public final class ModeController {
+    public enum State: Equatable, Sendable {
+        case stopped
+        case running(AppMode)
+    }
+
+    public private(set) var state: State = .stopped
+    /// The last problem, in plain words (for the menu and the settings window). Cleared by the next successful start.
+    public private(set) var lastError: String?
+    public var onChange: (() -> Void)?
+    /// Own mode could not start or stopped because the SpaceMouse Enterprise's recipe is switched off (A2 review, F2):
+    /// the app then saves 3DxWare mode as the chosen mode, so the next settings change does not try own mode again, and
+    /// switching the recipe back on does not bring own mode back by itself (the user chooses the mode).
+    public var onOwnModeUnavailable: (() -> Void)?
+
+    private let official: Route
+    private let own: Route
+    private let helper: DriverHelperControl
+    private let handBack: HandBackGuard?
+    private var busy = false
+    /// Own mode quit (or was about to quit) 3DconnexionHelper and it has not been seen running again since. While this is
+    /// true every way out starts it again. Read from the hand-back guard at launch: a crash left it set.
+    public private(set) var helperReleasedByUs: Bool
+    /// `shutdown` began: no switch starts anything any more.
+    private var shuttingDown = false
+    /// `shutdown` finished: the app may end.
+    private var hasShutDown = false
+
+    /// How long `shutdown` waits for a switch in progress (own mode's start retries the device for up to 5 s).
+    public var shutdownWait: TimeInterval = 10
+
+    public init(official: Route, own: Route, helper: DriverHelperControl, handBack: HandBackGuard? = nil) {
+        self.official = official
+        self.own = own
+        self.helper = helper
+        self.handBack = handBack
+        helperReleasedByUs = handBack?.isSet ?? false
+        official.onFailure = { [weak self] message in self?.routeFailed(.official, message) }
+        own.onFailure = { [weak self] message in self?.routeFailed(.own, message) }
+        own.onHandBackRequest = { [weak self] in
+            guard let self, self.state == .running(.own) else { return }
+            Task { @MainActor in await self.switchTo(.official) }
+        }
+    }
+
+    /// Starts in `mode` (the saved one at app start). Returns the mode that is actually running, or nil.
+    @discardableResult
+    public func start(_ mode: AppMode) async -> AppMode? {
+        // The last run ended without its hand-back (a crash, a Force Quit; `helperReleasedByUs` came from the guard's flag):
+        // the switch gives 3DxWare its helper back first, under `busy` like every other step (`startOfficial`, also when own
+        // mode can't start and falls back). Own mode that starts would quit it again, so it keeps the flag.
+        await switchTo(mode)
+        if case let .running(running) = state { return running }
+        return nil
+    }
+
+    /// True when `mode` is running afterwards. A failed own mode falls back to the official route and returns false.
+    @discardableResult
+    public func switchTo(_ mode: AppMode) async -> Bool {
+        guard !busy, !shuttingDown else { return false }
+        busy = true
+        defer { busy = false }
+        if state == .running(mode) { return true }
+
+        let previous = state
+        stopCurrent()
+        lastError = nil
+        let started: Bool
+        switch mode {
+        case .official: started = await startOfficial()
+        case .own: started = await startOwn()
+        }
+        if shuttingDown {
+            // The app quits while this switch ran: start nothing more; `shutdown` hands the device back.
+            if started, mode == .own { own.stop() } else if started { official.stop() }
+            state = .stopped
+            return false
+        }
+        if started { state = .running(mode) }
+        else if mode == .own {
+            // Could not take over the device: go back to the official route so 3DxWare keeps working.
+            _ = previous
+            let fellBack = await startOfficial()
+            state = fellBack ? .running(.official) : .stopped
+            if !own.isAvailable { onOwnModeUnavailable?() }
+        } else { state = .stopped }
+        onChange?()
+        return started
+    }
+
+    /// True until `shutdown` has handed everything back: the app must not end before (`applicationShouldTerminate`).
+    public var mustShutDownBeforeQuit: Bool { !hasShutDown && (state != .stopped || busy || helperReleasedByUs) }
+
+    /// Hand-back on quit: stop whatever runs; if own mode was running, or a switch to it had already quit the helper, start
+    /// 3DconnexionHelper again and verify. A switch in progress is waited for (at most `shutdownWait` seconds, without
+    /// blocking the main thread), and nothing starts after this began.
+    /// Every caller waits for the same one: two quits close together stop and restart nothing twice.
+    public func shutdown() async {
+        if let shutdownTask { await shutdownTask.value; return }
+        let task = Task { await performShutdown() }
+        shutdownTask = task
+        await task.value
+    }
+
+    /// As `shutdown`, but returns after at most `seconds` whatever happened (the app must end: `.terminateLater` has no
+    /// deadline of its own). True when the hand-back finished. When it did not, the flag stays set: the watchdog and the
+    /// next launch start the helper.
+    public func shutdown(within seconds: TimeInterval) async -> Bool {
+        let outcome = Outcome()
+        return await withCheckedContinuation { (done: CheckedContinuation<Bool, Never>) in
+            Task { @MainActor in
+                await self.shutdown()
+                if outcome.settle() { done.resume(returning: true) }
+            }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: UInt64(max(seconds, 0) * 1_000_000_000))
+                if outcome.settle() { NSLog("[OpenOrbital] the hand-back did not finish within %.0f s; quitting anyway", seconds); done.resume(returning: false) }
+            }
+        }
+    }
+
+    /// The first of two racing ends wins.
+    @MainActor private final class Outcome {
+        private var settled = false
+        func settle() -> Bool { defer { settled = true }; return !settled }
+    }
+
+    private var shutdownTask: Task<Void, Never>?
+
+    private func performShutdown() async {
+        shuttingDown = true
+        // A switch to own mode still retrying the device gives up at once (`OwnRoute.stop` bumps its generation; safe when
+        // own mode is not running).
+        if busy { own.stop() }
+        var waited: TimeInterval = 0
+        while busy, waited < shutdownWait {
+            try? await Task.sleep(nanoseconds: 50_000_000)
+            waited += 0.05
+        }
+        let wasOwn = state == .running(.own)
+        stopCurrent()
+        // A switch to own mode still waiting for the device: its start gives up (`OwnRoute.stop` is safe when not running).
+        if !wasOwn, helperReleasedByUs { own.stop() }
+        if wasOwn || helperReleasedByUs {
+            if await !helperBack() { lastError = tr("error.mode.helperNotRestarted", "3DconnexionHelper did not start again. Open it from Applications.") }
+        }
+        state = .stopped
+        hasShutDown = true
+        onChange?()
+    }
+
+    /// Starts 3DconnexionHelper again (or finds it running, or not installed); only then is the hand-back done.
+    private func helperBack() async -> Bool {
+        let ok = await helper.ensureRunning()
+        if ok {
+            helperReleasedByUs = false
+            handBack?.helperBack()
+        }
+        return ok
+    }
+
+    private func stopCurrent() {
+        switch state {
+        case .running(.official): official.stop()
+        case .running(.own): own.stop()
+        case .stopped: break
+        }
+    }
+
+    private func startOfficial() async -> Bool {
+        guard await helperBack() else {
+            lastError = tr("error.mode.helperNotRunning", "3DconnexionHelper is not running and could not be started. Is 3DxWare installed?")
+            return false
+        }
+        do { try await official.start(); return true }
+        catch { lastError = error.localizedDescription; return false }
+    }
+
+    private func startOwn() async -> Bool {
+        guard own.isAvailable else {
+            lastError = tr("error.mode.ownStartOff", "Own mode could not start: {reason}.", ["reason": OwnRoute.offMessage])
+            return false
+        }
+        // No SpaceMouse Enterprise: nothing to take, so 3DxWare keeps its helper (L4).
+        guard own.isDevicePresent else {
+            lastError = tr("error.mode.ownNoDevice", "Own mode could not start: no SpaceMouse Enterprise is connected.")
+            return false
+        }
+        // Remembered before the helper goes: from here on every way out (a quit, a crash) starts it again.
+        helperReleasedByUs = true
+        handBack?.helperReleased()
+        let released = await helper.releaseDevice()
+        guard !shuttingDown else { return false }            // the app quits: start nothing (`shutdown` hands back)
+        guard released else {
+            lastError = tr("error.mode.helperWontQuit", "3DconnexionHelper would not quit, so the screen is still taken.")
+            return false
+        }
+        do { try await own.start(); return true }
+        catch { lastError = tr("error.mode.ownStartFailed", "Own mode could not start: {reason}", ["reason": error.localizedDescription]); return false }
+    }
+
+    private func routeFailed(_ mode: AppMode, _ message: String) {
+        guard state == .running(mode), !shuttingDown else { return }
+        lastError = message
+        if mode == .own { Task { @MainActor in await self.fallBackFromOwn(message) } }
+        else { onChange?() }
+    }
+
+    private func fallBackFromOwn(_ message: String) async {
+        guard !busy, !shuttingDown else { return }
+        busy = true
+        defer { busy = false }
+        own.stop()
+        let ok = await startOfficial()
+        state = ok ? .running(.official) : .stopped
+        lastError = tr("error.mode.ownStopped", "Own mode stopped ({reason}); back to 3DxWare.", ["reason": message])
+        if !own.isAvailable { onOwnModeUnavailable?() }
+        onChange?()
+    }
+}

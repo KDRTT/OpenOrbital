@@ -1,0 +1,26 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "app",
+  "formatVersion": 1,
+  "id": "openorbital.music",
+  "name": "Music",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "app": "com.apple.Music",
+  "module": "music",
+  "summary": "Screen · transport · volume",
+  "detail": "Built-in module: now playing, transport, volume",
+  "provider": "music",
+  "screen": { "layer": "music", "key": "V2" },
+  "commands": [
+    { "id": "music.playpause", "label": "Play / Pause", "symbol": "playpause", "run": "provider" },
+    { "id": "music.previous", "label": "Previous", "symbol": "backward.end", "run": "provider" },
+    { "id": "music.next", "label": "Next", "symbol": "forward.end", "run": "provider" },
+    { "id": "music.volumedown", "label": "Volume down", "symbol": "speaker.wave.1", "run": "provider" },
+    { "id": "music.volumeup", "label": "Volume up", "symbol": "speaker.wave.3", "run": "provider" },
+    { "id": "music.open", "label": "Open Music", "symbol": "macwindow", "run": "provider" }
+  ],
+  "blocks": [
+    { "kind": "music.nowPlaying", "label": "Now playing", "symbol": "music.note", "sizes": [3, 6] }
+  ]
+}

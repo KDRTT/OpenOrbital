@@ -1,0 +1,178 @@
+{
+  "devices": 2,
+  "note": "Mistakes on purpose at the ground pod: grip far too high, lower the closed jaws onto it (a tine lands on its top), grip on closed jaws (they open), lower again and grip, push out to full reach while carrying, stop and home while carrying, drop beside the pad.",
+  "steps": [
+    {
+      "for": 0.5
+    },
+    {
+      "drive": {
+        "x": 1
+      },
+      "for": 1.35,
+      "note": "pod 3: turn the tracks"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 6.35,
+      "note": "pod 3: drive there"
+    },
+    {
+      "for": 0.55
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 1.6666666666666667,
+      "note": "pod 3: lift the grapple over the rock"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "x": 1
+      },
+      "for": 2.6,
+      "note": "pod 3 (face it): turn the tracks"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "y": 1
+      },
+      "for": 0.6333333333333333,
+      "note": "pod 3: grapple out over it"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "commands": [
+        "grip"
+      ],
+      "for": 0.8,
+      "note": "grip far too high: nothing in reach",
+      "snapshot": "toast-nothing"
+    },
+    {
+      "arm": {
+        "z": -1
+      },
+      "for": 2.0,
+      "note": "lower the closed jaws: a tine lands on the pod’s top",
+      "snapshot": "pod-in-the-way"
+    },
+    {
+      "commands": [
+        "grip"
+      ],
+      "for": 0.8,
+      "note": "grip on closed empty jaws opens them"
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 0.5,
+      "note": "lift a little"
+    },
+    {
+      "for": 0.3
+    },
+    {
+      "arm": {
+        "z": -1
+      },
+      "for": 1.0,
+      "note": "lower the open tines round it"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "commands": [
+        "grip"
+      ],
+      "for": 0.6,
+      "note": "grip",
+      "snapshot": "toast-gripped"
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 1.5,
+      "note": "lift"
+    },
+    {
+      "for": 0.3
+    },
+    {
+      "arm": {
+        "y": 1
+      },
+      "for": 4.0,
+      "note": "push out to full reach",
+      "snapshot": "full-reach"
+    },
+    {
+      "arm": {
+        "y": 1
+      },
+      "commands": [
+        "stop"
+      ],
+      "for": 0.5,
+      "note": "stop while carrying: everything freezes",
+      "snapshot": "stopped"
+    },
+    {
+      "commands": [
+        "home"
+      ],
+      "for": 3.5,
+      "note": "home: back to rest, the pod stays held",
+      "snapshot": "home-carrying"
+    },
+    {
+      "drive": {
+        "x": -1
+      },
+      "for": 3.4833333333333334,
+      "note": "beside the pad: turn the tracks towards the pad"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 0.016666666666666666,
+      "note": "beside the pad: drive until it hangs over the pad"
+    },
+    {
+      "for": 0.55
+    },
+    {
+      "commands": [
+        "release"
+      ],
+      "for": 2.0,
+      "note": "release beside the pad"
+    },
+    {
+      "for": 2.5,
+      "snapshot": "toast-dropped"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "devices": 2,
+  "note": "One pod onto the pad with two devices: drive to the rack, turn the cab to the lower slot, tilt the grapple level, reach in round the pod’s end, grip, pull it straight out, point the grapple down, drive to the pad, release. Made by a planner that measured each step on the simulation.",
+  "steps": [
+    {
+      "for": 0.5,
+      "snapshot": "start"
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 3.183333333333333,
+      "note": "pod 1: drive towards the rack"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "rz": 1
+      },
+      "for": 0.45,
+      "note": "pod 1: turn the cab to the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "z": 1
+      },
+      "for": 0.6,
+      "note": "pod 1: up to the slot"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "rx": 1
+      },
+      "for": 1.75,
+      "note": "pod 1: tilt the grapple level"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "y": 0.6
+      },
+      "for": 4.8,
+      "note": "pod 1: reach into the slot round the pod’s end"
+    },
+    {
+      "for": 0.4,
+      "snapshot": "in-reach"
+    },
+    {
+      "commands": [
+        "grip"
+      ],
+      "for": 0.6,
+      "note": "pod 1: grip"
+    },
+    {
+      "arm": {
+        "y": -1
+      },
+      "for": 0.7833333333333334,
+      "note": "pod 1: pull it straight out"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "arm": {
+        "rx": -1
+      },
+      "for": 1.75,
+      "note": "pod 1: point the grapple down again"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "rz": -1
+      },
+      "for": 0.4666666666666667,
+      "note": "pod 1: cab straight again"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "x": 1
+      },
+      "for": 1.3333333333333333,
+      "note": "pod 1: turn the tracks towards the pad"
+    },
+    {
+      "for": 0.4
+    },
+    {
+      "drive": {
+        "y": 1
+      },
+      "for": 2.15,
+      "note": "pod 1: drive until it hangs over the pad"
+    },
+    {
+      "for": 0.55,
+      "snapshot": "over-the-pad"
+    },
+    {
+      "commands": [
+        "release"
+      ],
+      "for": 2.6,
+      "note": "pod 1: release over the pad; it falls slowly",
+      "snapshot": "loaded-toast"
+    },
+    {
+      "for": 1.5,
+      "snapshot": "on-the-pad"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# SwiftPM / build output
+.build/
+build/
+.swiftpm/
+*.xcresult
+
+# OS
+.DS_Store
+
+# Local, per-machine Claude Code settings
+.claude/settings.local.json
+
+# Machine-specific local paths — never commit
+.claude/local.md
+
+# Agent worktrees created by Claude Code — never commit
+.claude/worktrees/
+
+# Env files
+.env
+.env.*
+
+# Release output
+dist/
+
+# Editor settings
+.vscode/

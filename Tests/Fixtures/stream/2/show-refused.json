@@ -1,0 +1,16 @@
+[
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"tone\":\"pink\"}", "code": "bad-value", "field": "tone"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"tone\":\"#FF0000\"}", "code": "bad-value", "field": "tone"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"tone\":\"Go\"}", "code": "bad-value", "field": "tone"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"tone\":\"\"}", "code": "bad-value", "field": "tone"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"tone\":1}", "code": "wrong-type", "field": "tone"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"tone\":[\"go\"]}", "code": "wrong-type", "field": "tone"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"Hand\"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"\"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"/System/icon.png\"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"a.b.c\"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"line:hand\"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"hand \"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":\"x\\u202eb\"}", "code": "bad-value", "field": "icon"},
+  {"line": "{\"t\":\"show\",\"kind\":\"robotarm.status\",\"icon\":7}", "code": "wrong-type", "field": "icon"}
+]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="150" viewBox="0 0 640 150">
+<title>07-handback</title>
+<desc>Short screen shown while the device is handed over between 3DxWare and own mode.</desc>
+<rect width="640" height="150" fill="#0d0d0d"/>
+<text x="320" y="58" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle" >3DxWare mode</text><text x="320" y="88" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#b3b3b3" text-anchor="middle" >The official screen is active. Open the menu-bar icon to use the whole screen.</text><rect x="210" y="104" width="220" height="34" rx="17" fill="#333333" /><text x="320" y="127" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#d97857" text-anchor="middle" >Press key 12 to start own mode</text>
+</svg>

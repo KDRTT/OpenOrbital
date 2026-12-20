@@ -1,0 +1,29 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "language",
+  "formatVersion": 1,
+  "id": "lang.nl.openorbital.claude",
+  "name": "Claude in het Nederlands",
+  "version": "1",
+  "author": "Open Orbital",
+  "license": "MIT",
+  "language": "nl",
+  "languageName": "Nederlands",
+  "translates": "openorbital.claude",
+  "texts": {
+    "name": "Claude",
+    "summary": "Scherm · zijtoetsen · kantelen scrolt",
+    "detail": "Ingebouwde module: chats, verbruik, stem",
+    "command.claude.newchat.label": "Nieuwe chat",
+    "command.claude.sidebar.label": "Zijbalk",
+    "command.claude.search.label": "Zoeken",
+    "command.claude.send.label": "Verstuur",
+    "command.claude.accept.label": "Aanvaard",
+    "command.claude.stop.label": "Stop",
+    "block.claude.chats.label": "Recente chats",
+    "block.claude.voice.label": "Stem",
+    "block.claude.usage.label": "Verbruiksmeter",
+    "block.claude.status.label": "Status",
+    "block.claude.usageAndStatus.label": "Verbruik en status"
+  }
+}

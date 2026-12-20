@@ -1,0 +1,1 @@
+{"t":"hello","stream":1,"name":"Robot Arm","profile":"axes","want":{"axes":["x","y","z","rx","ry","rz"],"keys":true,"rate":60,"blocks":true}}

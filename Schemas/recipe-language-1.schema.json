@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdrtt.github.io/OpenOrbital/schemas/recipe-language-1.schema.json",
+  "title": "Open Orbital language recipe, format version 1",
+  "description": "An Open Orbital language file, format version 1: the texts of one language, for Open Orbital itself (translates: core) or for one app or device recipe (translates: that recipe's id). A recipe is data, never code; a language file only changes the texts you read. This schema checks the shape of the file. The app also checks these rules, which a schema cannot express: (1) the file is UTF-8 JSON, at most 2 MB, nested at most 16 levels deep; (2) id is exactly lang.<language>.<translates>; (3) a core file's keys follow the key pattern ^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9-]+){1,7}$ (no colon: the app keeps recipe:<recipe id>:<field> for the files that translate a recipe) and are at most 120 characters; a file that translates a recipe writes only that recipe's fields: name, summary, detail, command.<id>.label, command.<id>.hint, block.<kind>.label, context.<id>.label (app), name, brand, key.<id>.label, key.<id>.does, drawing.<id>.key.<key>.name, drawing.<id>.key.<key>.text (device), each with that field's own length limit (name 80, summary and detail 120, brand 40, command, block and context labels 40, hint 6, key label 24, does 120, drawing name 40, drawing text 12); (4) a plural object gives exactly the categories of the file's plural family (one-other: one, other; french: one, many, other; none: other; east-slavic, polish, czech: one, few, many, other; arabic: zero, one, two, few, many, other), and only in a core file; (5) placeholders are {name} with name ^[a-z][A-Za-z0-9]{0,23}$, {{ and }} write a brace, any other brace is refused, at most 20 placeholders in a text; (6) no markup: < before a letter or /, ](, ** and a backtick are refused; (7) when the English is known (the app's English table, or the translated recipe's own fields), a translation has the same set of placeholder names (in a plural, each form has the English other's names; zero, one and two may leave out {count}) and the same form (one text or plural forms); keys the English lacks are dropped, not refused; (8) text is refused, never cut, when it is too long or holds a character of the Unicode general categories control (Cc), format (Cf), line separator (Zl) or paragraph separator (Zp), except U+200C and U+200D; the text pattern lists the format characters of the Basic Multilingual Plane, and the app also refuses the format characters above it, the variation selectors U+FE00-U+FE0D and U+E0100-U+E01EF and the invisible fillers; lengths count Unicode code points; (9) a newer formatVersion than the app knows is refused with 'update Open Orbital'. Unknown fields are ignored. Also checked: a text must have a visible character (not only spaces, U+200C, U+200D or U+2800); an added file may not translate 'core' into English (any 'en' tag), nor a recipe into a kind of English (en-GB); 'plural' must be the family of the language when the app knows it; a plural form leaves out {count} only where it always means one number.",
+  "type": "object",
+  "required": [
+    "format",
+    "kind",
+    "formatVersion",
+    "id",
+    "name",
+    "language",
+    "languageName",
+    "translates",
+    "texts"
+  ],
+  "properties": {
+    "format": {
+      "const": "openorbital.recipe",
+      "description": "Always the text openorbital.recipe."
+    },
+    "kind": {
+      "const": "language",
+      "description": "The kind of recipe: language for this file format."
+    },
+    "formatVersion": {
+      "const": 1,
+      "description": "The version of this file format; this schema is for version 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^lang\\.[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?\\.(core|[a-z0-9][a-z0-9.-]{0,63})$",
+      "description": "lang.<language>.<translates>, for example lang.nl.core or lang.nl.openorbital.claude."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The name shown to the user, 1 to 80 characters.",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Your own version text for the file, at most 80 characters.",
+      "maxLength": 80
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Who wrote the translation, at most 80 characters.",
+      "maxLength": 80
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The licence of the translation, at most 80 characters.",
+      "maxLength": 80
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$",
+      "description": "The language tag: nl, pt-BR, zh-Hant, zh-Hant-TW."
+    },
+    "languageName": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "The language's own name, as the language picker shows it (Nederlands), 1 to 40 characters.",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "translates": {
+      "type": "string",
+      "pattern": "^(core|[a-z0-9][a-z0-9.-]{0,63})$",
+      "description": "core for Open Orbital's own texts, or the id of the app or device recipe this file translates."
+    },
+    "direction": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ],
+      "description": "Optional: rtl for a language written right to left. Default ltr."
+    },
+    "plural": {
+      "enum": [
+        "one-other",
+        "french",
+        "none",
+        "east-slavic",
+        "polish",
+        "czech",
+        "arabic"
+      ],
+      "description": "Optional: the language's plural rule family. Default one-other."
+    },
+    "basedOn": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+      "description": "Optional: the app version the translator worked from (1.4.0), 1 to 20 characters. Information only.",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "texts": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 5000,
+      "description": "Key to translated text (1 to 1,000 code points, or the limit of the recipe field it translates), or, in a core file, to a plural object.",
+      "propertyNames": {
+        "maxLength": 120
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+            "description": "A translated text.",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 6,
+            "propertyNames": {
+              "enum": [
+                "zero",
+                "one",
+                "two",
+                "few",
+                "many",
+                "other"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD\\u070F\\u0890\\u0891\\u08E2\\u180E\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]*$",
+              "description": "One plural form.",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "description": "Plural forms: exactly the categories of the file's plural family."
+          }
+        ]
+      }
+    },
+    "checked": {
+      "type": "object",
+      "maxProperties": 5000,
+      "description": "Optional: key to the first 8 hex digits of SHA-256 of the English text the translator saw. Reports outdated texts; never a reason to refuse.",
+      "propertyNames": {
+        "maxLength": 120
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}$"
+      }
+    }
+  }
+}

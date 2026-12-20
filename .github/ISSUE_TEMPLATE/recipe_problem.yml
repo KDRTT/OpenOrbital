@@ -1,0 +1,60 @@
+name: Recipe problem
+description: A recipe, icon set, language file or screen file does not load, is refused, or does the wrong thing
+labels: ["recipe"]
+body:
+  - type: input
+    id: recipe
+    attributes:
+      label: Which recipe (its id, or the file name)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Open Orbital version
+      description: Run `OpenOrbital --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: filekind
+    attributes:
+      label: What kind of file
+      options:
+        - App recipe, format version 1
+        - App recipe, format version 2 (motion stream)
+        - Device recipe
+        - Icon set
+        - Language file
+        - Screen file (.openorbital-layout)
+        - Backup file (.openorbital-backup)
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: The app and its version, or the device
+      description: For an app recipe, the app the recipe is for. For a device recipe, the device.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - The app refuses the file
+        - A key or command does the wrong thing
+        - The recipe stopped working after an update of the app it is for
+        - The review sheet shows something wrong or confusing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the validator
+      description: Run `OpenOrbital --validate-recipe <your file>` and paste what it prints. Remove anything private.
+      render: text
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
