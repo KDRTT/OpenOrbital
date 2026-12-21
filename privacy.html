@@ -20,7 +20,7 @@
 <nav class="crumb"><a href="index.html">Help</a></nav>
 <h1>Privacy policy</h1>
 <p class="lead">Open Orbital has no account, no ads, no analytics, no crash reports, no telemetry and no tracking. It has no server of its own to talk to. What you set up stays on your Mac. The one thing that can leave your Mac by itself is a search for an album cover.</p>
-<p class="muted">This policy applies to Open Orbital 0.9.0 and later. Last changed 20 December 2026.</p>
+<p class="muted">This policy applies to Open Orbital 0.9.0 and later. Last changed 21 December 2026.</p>
 
 <h2>What the app reads</h2>
 <p>Open Orbital reads only what a screen or key you use needs.</p>
@@ -39,7 +39,9 @@
   <li><strong>Files in</strong> <code>~/Library/Application Support/OpenOrbital/</code>: the recipes you added (<code>Recipes</code>), the exact copy of each recipe you approved (<code>Approved</code>), and automatic backups (<code>Backups</code>). The app keeps the ten newest automatic backups.</li>
   <li><strong>Small helper files</strong> in the same folder: a connection file for apps that receive the cap, a connection file for the AI helper, a temporary file for an album cover, and a flag file (<code>helper-released</code>) that says 3Dconnexion's helper was quit and must be started again.</li>
   <li><strong>If you install the optional Claude Code steps:</strong> two small scripts, a log of the last events that say a chat needs you or has finished (<code>attention.log</code>, kept small), and the usage numbers (<code>usage.json</code>). Hooks and a status line are added to Claude Code's <code>~/.claude/settings.json</code>, with a backup of that file first. The scripts say that nothing leaves your Mac.</li>
-  <li><strong>A key log,</strong> only if you turn it on yourself for a problem. See <a href="support.html">Support</a>.</li>
+  <li><strong>A small log</strong> in <code>~/Library/Logs/OpenOrbital/</code> (<code>OpenOrbital.log</code>, and one older file). It is always on and never grows past about 1 MB. It records when the app starts, mode switches, devices that come and go (by model), 3Dconnexion's helper being quit and started, SolidCraft's link, and errors. It records no key presses and nothing of Claude, and your home folder is written as <code>~</code>. It never leaves your Mac by itself. See <a href="troubleshooting.html#log">Where is the log?</a></li>
+  <li><strong>A key log</strong> (<code>keys.log</code>), only if you turn it on yourself for a problem, in <strong>Settings &rsaquo; General &rsaquo; Troubleshooting</strong>. It records when each key of the device goes down and up. See <a href="troubleshooting.html#key-log">How do I turn on the key log?</a></li>
+  <li><strong>A diagnostic report,</strong> only when you ask for one (<strong>Help &rsaquo; Save Diagnostic Report&hellip;</strong>), and only where you save it. You see the whole report before it is saved. It holds no key presses, no serial numbers, nothing of Claude, and not your name, email address or computer name. The app never sends it anywhere: you decide whether to send it to someone. See <a href="troubleshooting.html#report">How do I send a diagnostic report?</a></li>
   <li><strong>Files you export,</strong> where you save them.</li>
 </ul>
 <p>The app never writes 3Dconnexion's settings files. Nothing is stored inside the app itself.</p>
@@ -55,6 +57,7 @@
 <ul>
   <li><strong>SolidCraft's navigation connection</strong> is a port on the loopback address (<code>127.0.0.1</code>) only. It is not reachable from another computer. It accepts only programs of your own user account.</li>
   <li><strong>The motion stream and the AI helper</strong> use files in your user folder, not network ports. Only your user account can open them.</li>
+  <li><strong>The log and the diagnostic report</strong> stay on your Mac. Open Orbital has no way to send them over the network; you can, by attaching the file yourself. An AI assistant you connected can also read the report (<code>get_diagnostics</code>), but only while <strong>Let AI assistants help</strong> is on. The assistant then sends it to its own AI provider, as it does with everything it reads. See <a href="troubleshooting.html#assistant-diagnostics">Can an AI assistant read the diagnostics?</a></li>
   <li><strong>Links you put on a key,</strong> and the &ldquo;Open page&rdquo; button in the setup window, open in your browser or in another app. That app then does its own network use.</li>
   <li><strong>An AI assistant that you connect</strong> can see only what <a href="for-makers.html">For makers</a> lists, and only while the switch is on. What that assistant does with it is governed by that assistant's own provider. The helper uses no network.</li>
 </ul>
@@ -66,7 +69,7 @@
 <p>The icons in the block editor are the open-source Lucide library, stored inside the app. They are not downloaded.</p>
 
 <h2>Removing your data</h2>
-<p>Quit Open Orbital and delete its folder in <code>~/Library/Application Support/</code>. To remove the settings too, delete the app's preferences file. If you installed the Claude Code steps, remove the hooks with <strong>Remove the Claude Code hooks</strong> at the end of the General page, and remove the <code>statusLine</code> entry by editing <code>~/.claude/settings.json</code>.</p>
+<p>Quit Open Orbital and delete its folder in <code>~/Library/Application Support/</code> and its log folder <code>~/Library/Logs/OpenOrbital/</code>. To remove the settings too, delete the app's preferences file. If you installed the Claude Code steps, remove the hooks with <strong>Remove the Claude Code hooks</strong> at the end of the General page, and remove the <code>statusLine</code> entry by editing <code>~/.claude/settings.json</code>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the new version appears on this page with a date. The same facts are in the project's README, under Privacy.</p>

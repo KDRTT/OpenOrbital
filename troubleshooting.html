@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting &middot; Open Orbital help</title>
-<meta name="description" content="Fixes for common problems in Open Orbital: device not found, the driver not coming back, permissions, keys that say an app is not running and more.">
+<meta name="description" content="Fixes for common problems in Open Orbital: SolidCraft not moving in own screen mode, the diagnostic report, the log and the key log, device not found, the driver not coming back, permissions and more.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -20,6 +20,37 @@
 <nav class="crumb"><a href="index.html">Help</a></nav>
 <h1>Troubleshooting</h1>
 <p class="lead">If your problem is not here, see <a href="support.html">Support</a>. The top of the menu shows the last problem, in plain words. Read that line first.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3 id="solidcraft-own-mode">My SpaceMouse stops working in SolidCraft in own screen mode</h3>
+<p>In 3DxWare mode SolidCraft reads the SpaceMouse through 3Dconnexion's driver. In own screen mode Open Orbital holds the SpaceMouse and passes the cap's movement to SolidCraft through a link on your Mac. SolidCraft only uses that link when you allow it, and it is off when SolidCraft is new. Turn on two switches:</p>
+<ol>
+  <li>In SolidCraft, open <strong>Preferences &rsaquo; 3D mouse</strong> and, under <strong>Advanced</strong>, turn on <strong>Navigate with a device app on this computer</strong>. Leave the port at 8765. (In some SolidCraft versions the page is <strong>Preferences &rsaquo; Input &rsaquo; 3D mouse</strong>.)</li>
+  <li>In Open Orbital, keep <strong>Move SolidCraft's view</strong> on: <strong>Settings &rsaquo; Devices &rsaquo; SpaceMouse Enterprise &rsaquo; Apps &rsaquo; SolidCraft &rsaquo; Cap</strong>. It is on unless you turned it off. A change here applies the next time own screen mode starts.</li>
+</ol>
+<p>Open Orbital tells you when SolidCraft is open but not connected. The setup window shows an orange <strong>SolidCraft navigation</strong> line, the device's <strong>Device</strong> tab and SolidCraft's page under <strong>Apps</strong> show a warning, the <strong>Tools</strong> tab says <strong>Open, not connected</strong>, and the device's screen says <strong>SolidCraft is not connected</strong> when you move the cap. Once SolidCraft connects, its Cap page says <strong>Connected</strong>.</p>
+<figure><img src="img/setup-solidcraft.png" alt="The setup window in own screen mode, scrolled down: SolidCraft navigation is orange and says SolidCraft is open but not connected, and to turn on Navigate with a device app on this computer in SolidCraft's Preferences, 3D mouse, Advanced." width="560" height="548" loading="lazy" style="max-width:560px"><figcaption>The setup window: SolidCraft is open but not connected.</figcaption></figure>
+<figure><img src="img/device-page-solidcraft.png" alt="Settings, Devices, SpaceMouse Enterprise, Device tab in own screen mode, with a warning: SolidCraft is open but not connected, so the cap does not move its view, and how to fix it." width="720" height="658" loading="lazy"><figcaption>The Device tab says the same.</figcaption></figure>
+<figure><img src="img/cap-tab-solidcraft.png" alt="SolidCraft's Cap page: Move SolidCraft's view is on, the SolidCraft line says Open, not connected, and a warning says how to fix it." width="720" height="782" loading="lazy"><figcaption>SolidCraft's Cap page, with Move SolidCraft's view and the state of the link.</figcaption></figure>
+<figure><img src="img/screen-solidcraft-not-connected.png" alt="The device's screen with an orange warning over the lower keys: SolidCraft is not connected; in SolidCraft, turn on Navigate with a device app." width="640" height="150" loading="lazy"><figcaption>The device's screen when you move the cap while SolidCraft is not connected.</figcaption></figure>
+<p>Want SolidCraft to read the SpaceMouse through 3Dconnexion's driver again? Choose <strong>Mode &rsaquo; 3DxWare</strong> in the menu. 3DxWare then has the SpaceMouse again, and the device's screen shows 3DxWare's screens.</p>
+
+<h3 id="report">How do I send a diagnostic report?</h3>
+<p>Choose <strong>Help &rsaquo; Save Diagnostic Report&hellip;</strong> in the Open Orbital menu, or <strong>Save Report&hellip;</strong> in <strong>Settings &rsaquo; General &rsaquo; Troubleshooting</strong>. A window shows the whole report first, so you can read exactly what is in it. Press <strong>Save&hellip;</strong> and choose where it goes. Then attach the file to a <a href="https://github.com/KDRTT/OpenOrbital/issues">GitHub issue</a> or send it in the <a href="https://discord.gg/8VnjCmJ9xg">Discord</a>.</p>
+<p>The report holds: the Open Orbital and macOS versions, the chip, the mode, your devices by model and connection (no serial numbers), whether 3DxWare and its helper are installed and running, the SolidCraft link and its state, which apps have screens, the setup checks, and the last 300 lines of the log. It holds no key presses, nothing of Claude (no chat titles, prompts or usage), and not your name, email address or computer name. Your home folder is written as <code>~</code>. Open Orbital never sends the report anywhere: you do, if you want to.</p>
+<figure><img src="img/diagnostic-report.png" alt="The Diagnostic report window: an explanation at the top, the report text in a scrolling box, and Close and Save buttons." width="640" height="628" loading="lazy" style="max-width:640px"><figcaption>The report, before it is saved.</figcaption></figure>
+
+<h3 id="log">Where is the log?</h3>
+<p>In <code>~/Library/Logs/OpenOrbital/OpenOrbital.log</code>. Choose <strong>Help &rsaquo; Show Log in Finder</strong> in the menu, or <strong>Show in Finder</strong> next to <strong>Log</strong> in <strong>Settings &rsaquo; General &rsaquo; Troubleshooting</strong>. The log is always on and stays small: at 512 KB it starts a new file and keeps one older file, <code>OpenOrbital.1.log</code>. It records when the app starts, mode switches, devices that come and go (by model), when 3Dconnexion's helper is quit and started again, SolidCraft's link, and errors. It records no key presses and nothing of Claude. Delete it whenever you like.</p>
+<figure><img src="img/troubleshooting-settings.png" alt="Settings, General, Troubleshooting: Diagnostic report with a Save Report button, Log with a Show in Finder button, and Key log with a Show in Finder button and a switch." width="720" height="215" loading="lazy"><figcaption>Settings &rsaquo; General &rsaquo; Troubleshooting.</figcaption></figure>
+
+<h3 id="key-log">How do I turn on the key log?</h3>
+<p>Only when you are asked for one, for a problem with the device's keys. Turn on <strong>Key log</strong> in <strong>Settings &rsaquo; General &rsaquo; Troubleshooting</strong>, then switch to 3DxWare mode and back to own screen mode (the change applies the next time own screen mode starts). Open Orbital then writes when each key goes down and up to <code>~/Library/Application Support/OpenOrbital/keys.log</code>. <strong>Show in Finder</strong> next to the switch opens it. The key log is a separate file and never goes into the diagnostic report. Look at it before you send it, and turn the switch off again when you are done.</p>
+
+<h3 id="assistant-diagnostics">Can an AI assistant read the diagnostics?</h3>
+<p>Yes, if you let it. An assistant you connected to Open Orbital (for example a Claude session that helps you with a problem; see <a href="for-makers.html">For makers</a>) can ask for the diagnostic report with the tool <code>get_diagnostics</code>. It gets the same text as <strong>Help &rsaquo; Save Diagnostic Report&hellip;</strong>: the versions, the mode, your devices by model and connection, 3DxWare, SolidCraft's link, the apps with screens, the setup checks and up to 300 lines of the log. The same things are left out: no key presses, nothing of Claude, not your name, email address or computer name, and your home folder is written as <code>~</code>. The key log is never part of it.</p>
+<p>This works only while Open Orbital runs and <strong>Let AI assistants help</strong> is on in <strong>Settings &rsaquo; General</strong>. It is off until you turn it on. Open Orbital itself sends nothing over the network, but be aware: an assistant that reads the report passes it to its own AI service (for Claude, to Anthropic), as it does with everything it reads. If you would rather choose what goes out, save the report yourself, read it, and send it.</p>
 
 <h2>The menu says &ldquo;No device connected&rdquo;</h2>
 <p>Open Orbital does not see a SpaceMouse. With no SpaceMouse Enterprise plugged in, own screen mode does not start, and 3Dconnexion's helper is left alone. Unplugging the Enterprise while own screen mode runs ends it at once and hands the device back. Plug it in directly or through a hub, and try another port or cable. The setup window shows whether the <strong>SpaceMouse Enterprise</strong> line is green. A device whose recipe is switched off is left alone: check <strong>Settings &rsaquo; General &rsaquo; Recipes that come with Open Orbital &rsaquo; Devices</strong>.</p>
@@ -72,10 +103,10 @@
 <h2>The cap moves the pointer, or SolidCraft's view does not move</h2>
 <ul>
   <li>The mode must be <strong>Own Screen</strong>. SolidCraft's Cap page says &ldquo;Needs own screen mode&rdquo; otherwise.</li>
-  <li><strong>Move SolidCraft's view</strong> must be on in Open Orbital (Apps &rsaquo; SolidCraft &rsaquo; Cap), and <strong>Navigate with a device app on this computer</strong> on in SolidCraft. After changing the first, restart own screen mode.</li>
+  <li><strong>Move SolidCraft's view</strong> must be on in Open Orbital (Apps &rsaquo; SolidCraft &rsaquo; Cap), and <strong>Navigate with a device app on this computer</strong> on in SolidCraft. After changing the first, restart own screen mode. See <a href="#solidcraft-own-mode">My SpaceMouse stops working in SolidCraft in own screen mode</a>.</li>
   <li>The view link runs only while the SpaceMouse is really held. If macOS refused to let Open Orbital hold it, the menu and the settings say so.</li>
   <li>SolidCraft must have the cap: be in front, be locked onto, or <strong>Keep the cap on SolidCraft</strong> in the app's Overview. In another app, the cap does its own job.</li>
-  <li>The status says &ldquo;Waiting for SolidCraft&rdquo; or &ldquo;Not running&rdquo;: start SolidCraft.</li>
+  <li>The status says &ldquo;Waiting for SolidCraft&rdquo; or &ldquo;Not running&rdquo;: start SolidCraft. It says &ldquo;Open, not connected&rdquo;: SolidCraft's own switch is off.</li>
   <li>A movement goes the wrong way? Use <strong>Reverse</strong> in the <strong>Axes</strong> table.</li>
   <li>The view feels sluggish or too fast? SolidCraft starts at 1.5&times; until you set an overall speed. Set one on the Cap page.</li>
   <li>Your SolidCraft is older? Keep <strong>Also for older versions of SolidCraft</strong> on.</li>

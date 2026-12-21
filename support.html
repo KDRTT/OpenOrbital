@@ -24,6 +24,7 @@
 <h2>Report a problem</h2>
 <p>Open an issue on the project's GitHub page: <a href="https://github.com/KDRTT/OpenOrbital/issues">github.com/KDRTT/OpenOrbital/issues</a>. Questions and bugs both go there. GitHub Discussions are not used.</p>
 <p>You can also ask in the community <a href="https://discord.gg/8VnjCmJ9xg">Discord</a>.</p>
+<p>The quickest way to give the details below is a diagnostic report: <strong>Help &rsaquo; Save Diagnostic Report&hellip;</strong> in the menu. You read it before you save it. See <a href="troubleshooting.html#report">How do I send a diagnostic report?</a></p>
 <p>Please say:</p>
 <ul>
   <li>your macOS version, and the Open Orbital version (<strong>About Open Orbital</strong> in the menu);</li>
@@ -36,7 +37,7 @@
 <p>Do not post private things. The recipe or screen file you used is welcome, but read it first. Names and links on your keys are in it as you typed them.</p>
 
 <h2>A key log, for a key problem</h2>
-<p>For a problem with the device's keys, the project may ask you for a key log. You make one in Terminal with <code>defaults write com.kdrtt.openorbital debugKeys -bool true</code>, then restart own screen mode. The app writes every press of the device's keys to <code>keys.log</code> in <code>~/Library/Application Support/OpenOrbital/</code>. Switch it off again with <code>defaults delete com.kdrtt.openorbital debugKeys</code>. Look at the file before you send it.</p>
+<p>For a problem with the device's keys, the project may ask you for a key log. Turn on <strong>Key log</strong> in <strong>Settings &rsaquo; General &rsaquo; Troubleshooting</strong>, then restart own screen mode. The app writes every press of the device's keys to <code>keys.log</code> in <code>~/Library/Application Support/OpenOrbital/</code>; <strong>Show in Finder</strong> under the switch opens it. Turn the switch off again when you are done. Look at the file before you send it. (The switch is the same setting as <code>defaults write com.kdrtt.openorbital debugKeys -bool true</code>.) See <a href="troubleshooting.html#key-log">How do I turn on the key log?</a></p>
 
 <h2>A security problem</h2>
 <p>Do not post it in a public issue. Report it privately through GitHub's private vulnerability reporting: <a href="https://github.com/KDRTT/OpenOrbital/security/advisories/new">report a vulnerability</a>. Please say what you found and what it lets someone do, the steps to repeat it, and the versions of Open Orbital and macOS. The maintainer works on this alone and in spare time: expect an answer in about a week. The project's <code>SECURITY.md</code> says what the app does and does not protect you from.</p>
