@@ -41,6 +41,10 @@ public enum SettingsLink {
     public static let bridgeStateKey = "status.navBridge"
     /// What the connected program calls itself, when that is not SolidCraft ("": it gives no name); absent otherwise.
     public static let bridgeClaimKey = "status.navBridgeClaim"
+    /// SolidCraft is open (Bool) and installed (Bool): with own screen mode and the bridge, whether to tell the user to
+    /// turn on SolidCraft's "Navigate with a device app on this computer".
+    public static let solidCraftRunningKey = "status.solidCraftRunning"
+    public static let solidCraftInstalledKey = "status.solidCraftInstalled"
     /// Posted (distributed) by the app after it changed the added recipes; the pane reads them again
     /// (docs/history/PLAN-open-platform.md, "Notices between the app and the pane"; the name is stable).
     public static let recipesChanged = Notification.Name("com.kdrtt.openorbital.recipesChanged")
@@ -99,6 +103,13 @@ public final class SettingsStore: ObservableObject {
     @Published public private(set) var addedDevices: [String: AddedDeviceState] = [:]
     @Published private var addedBatteries: [String: (percent: Int, date: Date?)] = [:]
     @Published public private(set) var bridgeClaim: String?
+    @Published public private(set) var solidCraftRunning = false
+    @Published public private(set) var solidCraftInstalled = false
+    /// Whether SolidCraft gets the cap through the bridge now (own screen mode running, "Move SolidCraft's view" on).
+    public var solidCraftLink: SolidCraftLink {
+        SolidCraftLink.state(ownMode: runningMode == .own, bridgeOn: navBridge && bridgeState != "off", installed: solidCraftInstalled,
+                             running: solidCraftRunning, connected: bridgeState == "connected")
+    }
     /// The status line while a program is on the bridge. Any name is the program's own claim, so it is never stated as fact.
     public static func bridgeConnected(claim: String?) -> String {
         guard let claim else { return tr("settings.device.bridge.connected", "Connected") }
@@ -259,6 +270,8 @@ public final class SettingsStore: ObservableObject {
             .reduce(into: [:]) { $0[$1.key] = ($1.value, dates[$1.key]) }
         bridgeState = defaults.string(forKey: SettingsLink.bridgeStateKey) ?? "off"
         bridgeClaim = defaults.string(forKey: SettingsLink.bridgeClaimKey)
+        solidCraftRunning = defaults.bool(forKey: SettingsLink.solidCraftRunningKey)
+        solidCraftInstalled = defaults.bool(forKey: SettingsLink.solidCraftInstalledKey)
     }
 
     /// A device's last battery level, when the app has read one.

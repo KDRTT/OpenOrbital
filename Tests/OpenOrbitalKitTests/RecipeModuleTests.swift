@@ -204,6 +204,7 @@ struct RecipeModuleTests {
         #expect(off != on && c.layouts == [layout])
         // On again: the keys work and look as before.
         registry.setSwitchedOff([])
+        c.state.note = ""      // the last press's note shows in a strip on this screen for a few seconds (NoteBannerTests)
         c.redrawIfNeeded()
         #expect(ScreenRenderer.render(c.screenState) == on)
         press(c, key: 1); press(c, key: 5)

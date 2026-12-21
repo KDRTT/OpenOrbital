@@ -52,7 +52,7 @@ import Testing
         #expect(client.modern("logging/setLevel", ["level": "debug"])?.errorCode == -32601)
     }
 
-    @Test func toolsListHasTheFifteenToolsInTheDesignsOrder() throws {
+    @Test func toolsListHasTheSixteenToolsInTheDesignsOrder() throws {
         let client = MCPTestClient()
         let result = try #require(client.modern("tools/list")?.result)
         #expect(result["resultType"] == "complete")
@@ -63,7 +63,7 @@ import Testing
         #expect(tools.compactMap { $0["name"]?.stringValue } == [
             "get_status", "list_devices", "describe_device", "list_apps", "read_app_menus", "get_recipe_format",
             "validate_recipe", "search_icons", "get_layout", "watch_device", "stop_watching", "preview_screen",
-            "propose_recipe", "propose_layout", "get_proposal_status",
+            "propose_recipe", "propose_layout", "get_proposal_status", "get_diagnostics",
         ])
         for tool in tools {
             #expect(tool["title"]?.stringValue?.isEmpty == false)
@@ -87,7 +87,8 @@ import Testing
         #expect(withOutput == ToolCatalog.all.filter { $0.needs != .later }.map(\.name))
         let readOnly = tools.filter { $0.at("annotations", "readOnlyHint") == true }.compactMap { $0["name"]?.stringValue }
         #expect(Set(readOnly) == ["get_status", "list_devices", "describe_device", "list_apps", "get_recipe_format",
-                                  "validate_recipe", "search_icons", "get_layout", "preview_screen", "get_proposal_status"])
+                                  "validate_recipe", "search_icons", "get_layout", "preview_screen", "get_proposal_status",
+                                  "get_diagnostics"])
     }
 
     @Test func withoutAWayToTheAppEveryToolThatNeedsItSaysSo() throws {

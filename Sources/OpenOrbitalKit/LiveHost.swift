@@ -15,7 +15,7 @@ public extension StandaloneController.Hooks {
             media: { MediaKeyPoster.post($0) },
             open: { Opener.open($0) },
             system: { action in
-                let log: @Sendable (String) -> Void = { NSLog("[OpenOrbital] %@", $0) }
+                let log: @Sendable (String) -> Void = { NSLog("[OpenOrbital] %@", $0); AppLog.log(.error, $0) }
                 switch action {
                 case .lockMac: return MacActions.lockMac(log: log)
                 case .sleepDisplay: return MacActions.sleepDisplay(log: log)

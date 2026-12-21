@@ -15,6 +15,8 @@ public enum UntrustedText {
     public static let errorSentenceLimit = 400
     public static let linkLimit = 200
     public static let promptArgumentLimit = 40
+    /// One line of the diagnostic report or of the app's log (`get_diagnostics`).
+    public static let reportLineLimit = 400
 
     /// Removed from every outside string: C0 and C1 controls, U+200B–U+200F, U+202A–U+202E, U+2060–U+2069, U+FEFF;
     /// and (review finding F3) the characters that draw nothing and can carry hidden text: the variation selectors

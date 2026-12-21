@@ -143,6 +143,13 @@ public final class OwnRoute: Route {
         let names = navBridge?.clientNames ?? []
         return NavBridgeServer.claim(of: names)
     }
+    /// What the bridge's clients call themselves (quoted, cut), for the log and the diagnostic report. "SolidCraft" for the
+    /// client on the stream's socket, whom macOS names.
+    public var navBridgeClientNames: [String] {
+        var names: [String] = bridgeLinks.socket?.hasClient == true ? ["SolidCraft (socket)"] : []
+        for name in navBridge?.clientNames ?? [] { names.append(name.map { RecipeText.quote($0, limit: 60) } ?? "(no name)") }
+        return names
+    }
     /// The bridge got or lost a client.
     public var onBridgeChange: (() -> Void)?
     /// Something about this run the user should know, that does not stop it (the Enterprise could not be held; the SpaceMouse
@@ -227,9 +234,11 @@ public final class OwnRoute: Route {
                                               claudeParts: { ClaudeParts.live(window: settings.usageWindow) })
         adopt(controller)
         adapter.onWriteFailed = { [weak controller] in controller?.screenWriteFailed() }
-        if UserDefaults.standard.bool(forKey: "debugKeys") {            // defaults write com.kdrtt.openorbital debugKeys -bool true
-            let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/OpenOrbital/keys.log")
+        if settings.keyLog {            // Settings › General › Troubleshooting, or defaults write com.kdrtt.openorbital debugKeys -bool true
+            let url = AppLog.keyLogURL
+            try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             FileManager.default.createFile(atPath: url.path, contents: nil)
+            AppLog.log(.app, "key log on: own screen mode writes key timing to ~/Library/Application Support/OpenOrbital/keys.log")
             let handle = try? FileHandle(forWritingTo: url)
             controller.keyTrace = { line in try? handle?.write(contentsOf: Data((line + "\n").utf8)) }
         }
@@ -315,7 +324,7 @@ public final class OwnRoute: Route {
         let port = wanted.bridge && settings.navBridgePort
         if port, navBridge == nil {
             let bridge = NavBridgeServer()
-            bridge.log = { NSLog("[OpenOrbital] %@", $0) }
+            bridge.log = { NSLog("[OpenOrbital] %@", $0); AppLog.log(.bridge, $0) }
             bridge.onChange = { [weak self] in self?.controller?.bridgeClientChanged(); self?.onBridgeChange?() }
             controller.follow(bridge)
             bridge.start()

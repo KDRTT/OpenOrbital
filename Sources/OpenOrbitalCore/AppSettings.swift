@@ -94,6 +94,15 @@ public final class AppSettings: @unchecked Sendable {
         set { if newValue.isEmpty { defaults.removeObject(forKey: Self.recipesOffKey) } else { defaults.set(newValue.sorted(), forKey: Self.recipesOffKey) } }
     }
 
+    /// The key log (`debugKeys`): own screen mode writes each key's timing to
+    /// ~/Library/Application Support/OpenOrbital/keys.log from its next start. Off by default; a switch in Settings ›
+    /// General › Troubleshooting, and never in a backup (`StoredKeys.notStored`).
+    public static let keyLogKey = "debugKeys"
+    public var keyLog: Bool {
+        get { defaults.bool(forKey: Self.keyLogKey) }
+        set { if newValue { defaults.set(true, forKey: Self.keyLogKey) } else { defaults.removeObject(forKey: Self.keyLogKey) } }
+    }
+
     public var showSessions: Bool {
         get { defaults.object(forKey: Self.showSessionsKey) as? Bool ?? true }
         set { defaults.set(newValue, forKey: Self.showSessionsKey) }

@@ -9,7 +9,7 @@ import Testing
     @Test func bridgeOpsNeverGrowSilently() {
         #expect(BridgeOp.allCases.map(\.rawValue) == [
             "status", "devices.list", "devices.describe", "apps.list", "apps.menus", "layout.get", "recipe.check", "preview.render",
-            "watch.poll", "watch.stop", "propose.recipe", "propose.layout", "proposal.status",
+            "watch.poll", "watch.stop", "propose.recipe", "propose.layout", "proposal.status", "diagnostics",
         ], "a new operation is a reviewed change: docs/history/DESIGN-mcp.md 1.3 and 2.1 first")
         #expect(BridgeOp.allCases.allSatisfy { $0.isBuilt })
         #expect(Set(BridgeOp.allCases.map(\.tool)).count == BridgeOp.allCases.count)

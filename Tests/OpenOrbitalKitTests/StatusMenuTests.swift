@@ -51,7 +51,10 @@ struct StatusMenuTests {
         #expect(picture(menu) == [["SpaceMouse Enterprise · Own screen"], ["Screen", "Lock to Safari"], ["Mode"],
                                   ["SpaceMouse Enterprise", "CadMouse Pro Wireless", "Claude"],
                                   ["Add Recipe…"],
-                                  ["Settings…", "Setup Guide…", "Start at Login", "About Open Orbital"], ["Quit Open Orbital"]])
+                                  ["Settings…", "Setup Guide…", "Help", "Start at Login", "About Open Orbital"], ["Quit Open Orbital"]])
+        // Help: the diagnostic report and the log.
+        #expect(item(menu, "Help")!.children.map(\.title) == ["Save Diagnostic Report…", "Show Log in Finder"])
+        #expect(item(menu, "Help")!.children.map(\.action) == [.saveDiagnosticReport, .showLog])
         // Screen: follows the apps, then each V key's screen with its key; V1's screen is shown at the start.
         let screen = item(menu, "Screen")!.children
         #expect(screen.map(\.title) == ["Follows the Apps", "Claude", "Music"])

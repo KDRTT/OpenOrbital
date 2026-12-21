@@ -72,6 +72,7 @@ public final class ModeController {
         if state == .running(mode) { return true }
 
         let previous = state
+        AppLog.log(.mode, "switching to \(mode.rawValue) (was \(Self.describe(previous)))")
         stopCurrent()
         lastError = nil
         let started: Bool
@@ -93,6 +94,8 @@ public final class ModeController {
             state = fellBack ? .running(.official) : .stopped
             if !own.isAvailable { onOwnModeUnavailable?() }
         } else { state = .stopped }
+        AppLog.log(.mode, started ? "\(mode.rawValue) mode runs" : "\(mode.rawValue) mode did not start; now \(Self.describe(state))"
+                 + (lastError.map { ": " + $0 } ?? ""))
         onChange?()
         return started
     }
@@ -151,10 +154,13 @@ public final class ModeController {
         // A switch to own mode still waiting for the device: its start gives up (`OwnRoute.stop` is safe when not running).
         if !wasOwn, helperReleasedByUs { own.stop() }
         if wasOwn || helperReleasedByUs {
-            if await !helperBack() { lastError = tr("error.mode.helperNotRestarted", "3DconnexionHelper did not start again. Open it from Applications.") }
+            let back = await helperBack()
+            AppLog.log(.helper, back ? "hand-back on quit: 3DconnexionHelper runs" : "hand-back on quit FAILED: 3DconnexionHelper did not start")
+            if !back { lastError = tr("error.mode.helperNotRestarted", "3DconnexionHelper did not start again. Open it from Applications.") }
         }
         state = .stopped
         hasShutDown = true
+        AppLog.log(.mode, "stopped")
         onChange?()
     }
 
@@ -210,6 +216,7 @@ public final class ModeController {
 
     private func routeFailed(_ mode: AppMode, _ message: String) {
         guard state == .running(mode), !shuttingDown else { return }
+        AppLog.log(.error, "\(mode.rawValue) mode failed: \(message)")
         lastError = message
         if mode == .own { Task { @MainActor in await self.fallBackFromOwn(message) } }
         else { onChange?() }
@@ -223,7 +230,16 @@ public final class ModeController {
         let ok = await startOfficial()
         state = ok ? .running(.official) : .stopped
         lastError = tr("error.mode.ownStopped", "Own mode stopped ({reason}); back to 3DxWare.", ["reason": message])
+        AppLog.log(.mode, "own mode stopped, fell back: now \(Self.describe(state))")
         if !own.isAvailable { onOwnModeUnavailable?() }
         onChange?()
+    }
+
+    /// "own", "official" or "stopped", for the log.
+    static func describe(_ state: State) -> String {
+        switch state {
+        case .running(let mode): mode.rawValue
+        case .stopped: "stopped"
+        }
     }
 }

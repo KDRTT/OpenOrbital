@@ -36,7 +36,14 @@ extension DeviceSettingsView {
         Section {
             ForEach(rows, id: \.rawValue) { aboutRow($0, page) }
         } header: {
-            Text(tr("settings.device.enterprise.about", "About"))
+            VStack(alignment: .leading, spacing: 0) {
+                // The cap drives SolidCraft through the bridge (the Enterprise, the SpaceMouse Wireless): say when SolidCraft
+                // is open but its own switch keeps it away. In this header, so the form keeps its header style.
+                if !page.isAdded, page.hasScreen || page.keyStore == .wireless, SolidCraftWarningCard.shows(store.solidCraftLink) {
+                    SolidCraftWarningCard().padding(.bottom, 20)
+                }
+                Text(tr("settings.device.enterprise.about", "About"))
+            }
         } footer: {
             if page.keyStore == .wireless {
                 Text(tr("settings.device.wireless.aboutNote", "Works in own screen mode, with the SolidCraft navigation switched on. The Universal Receiver shows as connected even when the SpaceMouse is switched off."))
@@ -245,6 +252,7 @@ extension DeviceSettingsView {
     @ViewBuilder private func toolsContent(_ page: DevicePage) -> some View {
         Section(tr("settings.device.enterprise.status", "Status")) {
             ForEach(page.checks, id: \.rawValue) { checkRow($0) }
+            if page.hasScreen { solidCraftCheckRow }
         }
         if page.keyStore == .cadMouse {
             Section {

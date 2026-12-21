@@ -39,7 +39,9 @@ public final class LiveDriverHelper: DriverHelperControl {
             if !app.isTerminated { app.forceTerminate() }
         }
         try? await Task.sleep(nanoseconds: 500_000_000)
-        return running().isEmpty
+        let free = running().isEmpty
+        AppLog.log(.helper, free ? "3DconnexionHelper quit (own screen mode takes the device)" : "3DconnexionHelper would not quit")
+        return free
     }
 
     /// Never waits on the main thread: `open` runs as its own process and is awaited through its termination handler, and
@@ -51,10 +53,11 @@ public final class LiveDriverHelper: DriverHelperControl {
         for _ in 1...3 {
             await Self.open(path)
             for _ in 0..<30 {
-                if !running().isEmpty { return true }
+                if !running().isEmpty { AppLog.log(.helper, "3DconnexionHelper started (hand-back)"); return true }
                 try? await Task.sleep(nanoseconds: 100_000_000)
             }
         }
+        AppLog.log(.helper, "3DconnexionHelper did not start (hand-back failed)")
         return false
     }
 

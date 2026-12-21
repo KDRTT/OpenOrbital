@@ -18,6 +18,8 @@ public enum GuardedTexts {
         // The General page where recipes wait, are refused, switched and removed, and the AI assistant's switch.
         "general.recipes.", "general.remove.", "general.problem.", "general.trash.", "general.saveCopy.", "general.backup.", "general.ai.",
         "settings.general.assistants.",
+        // The diagnostic report's window: what it holds and the promise that the app never sends it.
+        "report.",
         // Why something was refused or went wrong, and the names of an app's modes (the sheet's question names them).
         "error.", "recipe.",
         // Permissions and changes to other apps' settings the setup guide asks for.
@@ -28,7 +30,7 @@ public enum GuardedTexts {
         // "Add a Device…": what it promises before it listens, its warnings, and the reasons a device is refused.
         "settings.addDevice.",
         // What the device says when a key did not do its work, is locked, or the Mac is.
-        "device.claude.note.", "device.controller.note.", "device.solidcraft.note.", "device.stream.note.", "device.lock.",
+        "device.claude.note.", "device.controller.note.", "device.solidcraft.note.", "device.solidcraft.notConnected.", "device.stream.note.", "device.lock.",
         // The menu's lock, mode and state: which driver has the device, and what went wrong.
         "menu.lock.", "menu.mode.", "menu.status.", "general.startAtLogin.",
         // The motion stream's question about a program, and the list of the programs allowed.
@@ -57,7 +59,10 @@ public enum GuardedTexts {
         "settings.device.enterprise.profileNotRequired",
         // Which program gets the cap: one that only calls itself SolidCraft is named with care.
         "settings.device.bridge.move", "settings.device.bridge.note", "settings.device.bridge.connected", "settings.device.bridge.connectedAs",
-        "settings.device.bridge.connectedNoName",
+        "settings.device.bridge.connectedNoName", "settings.device.bridge.openNotConnected",
+        "settings.device.bridge.notOpen",
+        // SolidCraft not connected: the card on its page and the device's tabs.
+        "settings.apps.solidcraft.notConnected.title", "settings.apps.solidcraft.notConnected.fix", "settings.apps.solidcraft.openSolidCraft",
         // Buttons that delete, reset, replace or import, and the notes that say what goes.
         "settings.blockLibrary.deleteFromLibrary", "settings.blockLibrary.shareNote", "settings.blockLibrary.openScreen",
         "settings.blockLibrary.noteKey", "settings.blockLibrary.putOnKey", "settings.blockEditor.save",

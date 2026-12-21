@@ -19,7 +19,7 @@ public enum OfflineTools {
 
     /// Without the app; with it, and what comes in a later version.
     public static let canDo = ["formats", "validate", "icons"]
-    public static let needsApp = ["devices", "apps", "layouts", "preview", "propose", "watch", "menus"]
+    public static let needsApp = ["devices", "apps", "layouts", "preview", "propose", "watch", "menus", "diagnostics"]
     public static let comesLater: [String] = []
     public static let cannotDo = ["install", "change settings", "press keys", "run actions", "read keyboards or mice",
                                   "start Open Orbital"]

@@ -891,6 +891,23 @@ public final class StandaloneController {
     /// the next tick writes the screen again, also when nothing on it changes, until a write works or the route gives up.
     public func screenWriteFailed() { drawn = nil }
 
+    /// The note seen last (its `noteSerial`) and when.
+    private var noteSeen: (serial: Int, at: TimeInterval) = (0, 0)
+    /// The warning seen last (its `warningSerial`) and when.
+    private var warningSeen: (serial: Int, at: TimeInterval) = (0, 0)
+    /// A screen without a status tile shows a new note in a strip for `noteBannerSeconds`: one redraw to show it (the note's
+    /// own) and one to take it away. On a Claude screen nothing changes, so nothing is drawn again.
+    func showNoteBanner() {
+        let now = hooks.now()
+        if state.noteSerial != noteSeen.serial { noteSeen = (state.noteSerial, now) }
+        if state.warningSerial != warningSeen.serial { warningSeen = (state.warningSerial, now) }
+        // A warning shows on every screen, the Claude screens too, and puts the note's strip aside while it shows.
+        let warning = state.warning != nil && now - warningSeen.at < ScreenRenderer.noteBannerSeconds
+        if state.warningShown != warning { state.warningShown = warning }
+        let show = !warning && !state.note.isEmpty && now - noteSeen.at < ScreenRenderer.noteBannerSeconds && !ScreenRenderer.showsNote(state.screenLayout)
+        if state.noteBanner != show { state.noteBanner = show }
+    }
+
     /// Redraws only when something changed (the device takes about 30 frames per second).
     public func redrawIfNeeded() {
         guard drawsScreen else { return }
@@ -902,6 +919,7 @@ public final class StandaloneController {
         modules.forEach { $0.beforeRedraw() }
         refreshDefaultScreen()
         state.pulse = pulseLevel()
+        showNoteBanner()
         checkAttention()
         syncStream()
         guard state != drawn else { return }

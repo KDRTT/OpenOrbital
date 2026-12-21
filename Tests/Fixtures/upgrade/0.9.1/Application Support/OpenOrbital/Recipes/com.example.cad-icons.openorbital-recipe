@@ -1,0 +1,22 @@
+{
+  "format": "openorbital.recipe",
+  "kind": "icons",
+  "formatVersion": 1,
+  "id": "com.example.cad-icons",
+  "name": "CAD Icons",
+  "version": "2.0",
+  "author": "Example Author",
+  "license": "ISC",
+  "source": "https://example.com/cad-icons",
+  "prefix": "cad",
+  "grid": 24,
+  "icons": [
+    { "name": "fillet", "paths": ["M4 20V10a6 6 0 0 1 6-6h10", "M4 20h16"], "tags": ["round", "edge"] },
+    { "name": "hole", "paths": ["M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"], "filled": [0] },
+    { "name": "chamfer", "paths": ["M4 20V9l5-5h11", "M4 20h16"], "tags": ["bevel", "edge"] },
+    { "name": "extrude", "paths": ["M6 18h12", "M12 18V6", "m8 10 4-4 4 4"], "tags": ["pull", "solid"] }
+  ],
+  "translations": {
+    "nl": { "icon.fillet.tags": ["afronding", "rand"], "icon.chamfer.tags": ["afschuining", "rand"] }
+  }
+}

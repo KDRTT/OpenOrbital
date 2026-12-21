@@ -56,9 +56,32 @@ public enum ScreenSamples {
                                    Block(kind: "music.nowPlaying", keys: [7, 8, 9])])
         var musicStopped = musicKeys
         musicStopped.media.availability = .stopped
+        // SolidCraft in front, its own "Navigate with a device app" off: the cap moved and nothing is on the bridge. The
+        // warning (W02) on the default screen, over its lower row.
+        var solidCraftNotConnected = ScreenState()
+        solidCraftNotConnected.note = tr("device.solidcraft.note.notConnected", "SolidCraft is not connected")
+        solidCraftNotConnected.warning = .solidCraftNotConnected
+        solidCraftNotConnected.warningShown = true
+        // The same warning on a screen of keys of its own (as a SolidCraft screen of blocks).
+        var solidCraftBlocks = ScreenState()
+        solidCraftBlocks.layout = layout(["Top", "Front", "Right", "Extrude", "Fillet", "Hole", "Bottom", "Back", "Left", "Undo", "Redo", "Repeat"]
+            .enumerated().map { n, name in
+                var block = Block.action(.keystroke(String(name.lowercased().prefix(1)), .frontApp), key: n + 1)
+                block.labels[n + 1] = name
+                return block
+            })
+        solidCraftBlocks.note = solidCraftNotConnected.note
+        solidCraftBlocks.warning = .solidCraftNotConnected
+        solidCraftBlocks.warningShown = true
+        // An ordinary note on that screen: the grey strip.
+        var noteStrip = solidCraftBlocks
+        noteStrip.warning = nil; noteStrip.warningShown = false
+        noteStrip.note = tr("device.solidcraft.note.rotationLocked", "Rotation locked")
+        noteStrip.noteBanner = true
         return [("usage-weekly-locked", weekly), ("usage-weekly-no-plan", noPlan), ("usage-plan", plan), ("compact-locked", compact),
                 ("compact-no-plan", compactNoPlan), ("compact-five-hours", fiveHours), ("recipe-off", recipeOff),
-                ("music-keys", musicKeys), ("music-keys-stopped", musicStopped)]
+                ("music-keys", musicKeys), ("music-keys-stopped", musicStopped), ("solidcraft-not-connected", solidCraftNotConnected),
+                ("solidcraft-blocks-not-connected", solidCraftBlocks), ("blocks-note", noteStrip)]
             .map { ($0.0, onAScreen($0.1)) }
     }
 

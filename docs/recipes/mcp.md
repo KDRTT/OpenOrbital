@@ -27,6 +27,7 @@ Microsoft, 3Dconnexion or Apple.
 | The guides and schemas as resources, and three prompts | `propose_recipe`, `propose_layout`, `get_proposal_status`: something for you to approve |
 | | `watch_device`, `stop_watching`: which bytes a key changes, on a device you pick and allow |
 | | `read_app_menus`: an app's menu shortcuts, after you saw the exact list and sent it |
+| | `get_diagnostics`: the diagnostic report of Help › Save Diagnostic Report… (redacted, with the end of the log), for help with a problem. It goes to the assistant, and so to its AI provider |
 
 **The switch**: Open Orbital → Settings → General → "Let AI assistants help". It is off until you turn it on, and a
 backup never turns it on. While it is off (or Open Orbital is closed) the tools in the middle column answer

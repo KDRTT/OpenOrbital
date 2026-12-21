@@ -106,13 +106,13 @@ final class SolidCraftModule: OwnModule {
     func run(command id: String) -> Bool {
         guard let verb = verb(of: id) else { return false }
         if verb == Self.rotationLockVerb {
-            guard (navBridge?.hasClient ?? false) || rotationLocked else { host.state.note = tr("device.solidcraft.note.notConnected", "SolidCraft is not connected"); return true }
+            guard (navBridge?.hasClient ?? false) || rotationLocked else { notConnected(); return true }
             setRotationLocked(!rotationLocked)
             host.state.note = rotationLocked ? tr("device.solidcraft.note.rotationLocked", "Rotation locked") : tr("device.solidcraft.note.rotationFree", "Rotation free")
             host.onLockChanged?(host.isLocked)                  // the LED shows it only while SolidCraft has the cap
         } else if verb.hasPrefix(Self.viewVerbPrefix), case let view = String(verb.dropFirst(Self.viewVerbPrefix.count)),
                   Self.views.contains(view) {
-            guard navBridge?.hasClient ?? false else { host.state.note = tr("device.solidcraft.note.notConnected", "SolidCraft is not connected"); return true }
+            guard navBridge?.hasClient ?? false else { notConnected(); return true }
             navBridge?.send([CapBridgeMapper.viewLine(view)])
         } else {
             return false
@@ -160,8 +160,34 @@ final class SolidCraftModule: OwnModule {
         return false
     }
 
+    /// When the cap last showed "SolidCraft is not connected" (`hooks.now`), nil before. Rate-limited so the screen does
+    /// not flicker while the cap moves.
+    private var lastCapHint: TimeInterval?
+    /// At most one hint for the cap in this many seconds.
+    static let capHintInterval: TimeInterval = 8
+    /// A push smaller than this on every axis is the cap at rest, not the user (no hint for it).
+    static let capHintThreshold = 40
+
+    /// The cap moves while SolidCraft has it, the bridge runs ("Move SolidCraft's view" on) and nothing is connected:
+    /// SolidCraft's own switch is off. The screen says so, as it does for the view keys (first outside report, 2026-12-21).
+    private func hintNotConnected(_ axes: [Int]) {
+        guard let navBridge, !navBridge.hasClient, host.solidCraftHasCap, !host.capTakenByModule,
+              axes.contains(where: { abs($0) >= Self.capHintThreshold }) else { return }
+        let now = host.hooks.now()
+        if let last = lastCapHint, now - last < Self.capHintInterval { return }
+        lastCapHint = now
+        notConnected()
+    }
+
+    /// SolidCraft is not on the bridge: the screen's warning (W02, with the fix) and the note (the key log, the status
+    /// tile afterwards).
+    private func notConnected() {
+        host.state.note = tr("device.solidcraft.note.notConnected", "SolidCraft is not connected")
+        host.state.warning = .solidCraftNotConnected
+    }
+
     func motion(x: Int, y: Int, z: Int, pitch: Int, roll: Int, yaw: Int) -> Bool {
-        guard bridgeActive else { resetMappers(); return false }
+        guard bridgeActive else { resetMappers(); hintNotConnected([x, y, z, pitch, roll, yaw]); return false }
         let now = host.hooks.now()
         if let source = host.capSource {
             var mapper = addedMappers[source.device] ?? CapBridgeMapper()

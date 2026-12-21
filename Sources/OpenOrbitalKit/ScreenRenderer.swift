@@ -20,7 +20,19 @@ public struct ScreenState: Equatable, Sendable {
     public var usagePercent: Int?
     /// Display keys (1...12) that are held down right now.
     public var pressed: Set<Int> = []
-    public var note: String = ""
+    /// What the last key or event said ("Rotation locked", "SolidCraft is not connected"). The Claude screens show it in
+    /// their status tile; every other screen shows it in a strip for a few seconds (`noteBanner`).
+    public var note: String = "" { didSet { noteSerial &+= 1 } }
+    /// Counts every note that was set, also the same text again, so a repeated note shows its strip again.
+    public var noteSerial = 0
+    /// The note's strip is shown now (set by the controller for `ScreenRenderer.noteBannerSeconds` after a note, only on a
+    /// screen without a status tile).
+    public var noteBanner = false
+    /// A warning (W02 in the design file, "Device warnings"): an orange frame round the screen and the lower row as a banner
+    /// with the problem and its fix, for `ScreenRenderer.noteBannerSeconds` (`warningShown`, set by the controller).
+    public var warning: ScreenWarning? { didSet { warningSerial &+= 1 } }
+    public var warningSerial = 0
+    public var warningShown = false
     /// Name of the app the device is locked into, or nil.
     public var lockedAppName: String?
     /// Six keys show the newest Claude sessions (and usage moves to keys 10–11) instead of the action tiles and the usage gauge.
@@ -270,7 +282,77 @@ public enum ScreenRenderer {
         NSColor(calibratedWhite: 0.05, alpha: 1).setFill()
         NSRect(x: 0, y: 0, width: CGFloat(ScreenLayout.width), height: height).fill()
         if state.macLocked { drawMacLocked(t: state.lockClock, height: height); return }
-        for block in state.screenLayout.blocks where block.hasValidShape { draw(block, state: state, height: height) }
+        let layout = state.screenLayout
+        for block in layout.blocks where block.hasValidShape { draw(block, state: state, height: height) }
+        if state.warningShown, let warning = state.warning { drawWarning(warning, height: height) }
+        else if state.noteBanner, !state.note.isEmpty, !showsNote(layout) { noteBanner(state.note, height: height) }
+    }
+
+    /// How long a note's strip stays on a screen without a status tile.
+    public static let noteBannerSeconds: TimeInterval = 3
+
+    /// The warning colours of the design (`screen/warning`, `screen/warning-tint`, `screen/label`).
+    static let warningColour = NSColor(srgbRed: 0xF5 / 255.0, green: 0xA5 / 255.0, blue: 0x24 / 255.0, alpha: 1)
+    static let warningTint = NSColor(srgbRed: 0x3A / 255.0, green: 0x2A / 255.0, blue: 0x0E / 255.0, alpha: 1)
+    static let warningLabel = NSColor(srgbRed: 0xD9 / 255.0, green: 0xD9 / 255.0, blue: 0xD9 / 255.0, alpha: 1)
+
+    /// W02: a 4-pixel orange frame inside the screen's edge, and the lower row (y 74–146, x 4–636) as a banner: the
+    /// triangle (32, line 2.5), 16 apart, the title (18 semibold, line 24) and the fix (14, line 18), centred, 20 in from
+    /// the sides. The upper row stays and keeps working.
+    private static func drawWarning(_ warning: ScreenWarning, height: CGFloat) {
+        let width = CGFloat(ScreenLayout.width)
+        let banner = flipped(CGRect(x: 4, y: 74, width: width - 8, height: 72), height)
+        warningTint.setFill()
+        let path = NSBezierPath()
+        let r: CGFloat = 4
+        path.move(to: NSPoint(x: banner.minX, y: banner.maxY))
+        path.line(to: NSPoint(x: banner.maxX, y: banner.maxY))
+        path.line(to: NSPoint(x: banner.maxX, y: banner.minY + r))
+        path.appendArc(withCenter: NSPoint(x: banner.maxX - r, y: banner.minY + r), radius: r, startAngle: 0, endAngle: 270, clockwise: true)
+        path.line(to: NSPoint(x: banner.minX + r, y: banner.minY))
+        path.appendArc(withCenter: NSPoint(x: banner.minX + r, y: banner.minY + r), radius: r, startAngle: 270, endAngle: 180, clockwise: true)
+        path.close()
+        path.fill()
+        // The frame, 4 pixels inside the screen's edge.
+        warningColour.setFill()
+        let outer = NSBezierPath(rect: NSRect(x: 0, y: 0, width: width, height: height))
+        outer.append(NSBezierPath(rect: NSRect(x: 4, y: 4, width: width - 8, height: height - 8)))
+        outer.windingRule = .evenOdd
+        outer.fill()
+        // The triangle.
+        let iconBox = CGRect(x: banner.minX + 20, y: banner.midY - 16, width: 32, height: 32)
+        if let icon = IconLibrary.current.icon(named: "triangle-alert"), let cg = NSGraphicsContext.current?.cgContext {
+            IconArtist.draw(builtIn: icon, in: iconBox, linePixels: 2.5, colour: warningColour.cgColor, context: cg)
+        }
+        // Title and fix, 24 + 18 high together, centred on the banner.
+        let textX = iconBox.maxX + 16, textWidth = banner.maxX - 20 - textX
+        let title = TitleFitter.singleLine(warning.title, width: textWidth, sizes: [18, 17, 16, 15, 14], weight: .semibold)
+        let fix = TitleFitter.singleLine(warning.fix, width: textWidth, sizes: [14, 13, 12, 11])
+        let top = banner.midY + 21                                   // top of the 42-pixel block
+        let titleFont = NSFont.systemFont(ofSize: title.size, weight: .semibold), fixFont = NSFont.systemFont(ofSize: fix.size)
+        func line(_ text: String, font: NSFont, colour: NSColor, lineTop: CGFloat, lineHeight: CGFloat) {
+            let y = lineTop - lineHeight / 2 - (font.ascender + font.descender) / 2   // centre the glyphs in the line
+            text.draw(at: NSPoint(x: textX, y: y + font.descender), withAttributes: [.font: font, .foregroundColor: colour])
+        }
+        line(title.text, font: titleFont, colour: warningColour, lineTop: top, lineHeight: 24)
+        line(fix.text, font: fixFont, colour: warningLabel, lineTop: top - 24, lineHeight: 18)
+    }
+
+    /// The note on any other screen (blocks, Music, a recipe's screen): a strip along the bottom, over the lower keys, for
+    /// `noteBannerSeconds`.
+    private static func noteBanner(_ text: String, height: CGFloat) {
+        let r = flipped(CGRect(x: 6, y: height - 44, width: CGFloat(ScreenLayout.width) - 12, height: 38), height)
+        NSColor(calibratedWhite: 0.12, alpha: 0.96).setFill()
+        NSBezierPath(roundedRect: r, xRadius: 8, yRadius: 8).fill()
+        orange.setStroke()
+        let outline = NSBezierPath(roundedRect: r.insetBy(dx: 1, dy: 1), xRadius: 7, yRadius: 7)
+        outline.lineWidth = 2
+        outline.stroke()
+        let line = TitleFitter.singleLine(text, width: r.width - 28, sizes: [18, 17, 16, 15, 14, 13, 12], weight: .semibold)
+        let font = NSFont.systemFont(ofSize: line.size, weight: .semibold)
+        let width = (line.text as NSString).size(withAttributes: [.font: font]).width
+        line.text.draw(at: NSPoint(x: r.midX - width / 2, y: r.midY - (font.ascender - font.descender) / 2),
+                       withAttributes: [.font: font, .foregroundColor: NSColor.white])
     }
 
     /// The rectangle a block covers: its keys' cells joined.

@@ -27,7 +27,9 @@ final class AssistantHost {
     private let server: BridgeServer
 
     /// `changed`: the waiting proposals changed (the menu-bar icon's dot).
+    /// `diagnostics`: the report for `get_diagnostics` (the same as Help › Save Diagnostic Report…), with this many log lines.
     init(settings: AppSettings, approvals: RecipeApprovals?, learning: LearningAccess, changed: @escaping @MainActor () -> Void,
+         diagnostics: @escaping @Sendable (Int) async -> JSONValue? = { _ in nil },
          review: @escaping @MainActor (Proposal) async -> ProposalOutcome) {
         self.settings = settings
         self.review = review
@@ -39,7 +41,8 @@ final class AssistantHost {
         let policy = HelperPolicy()
         let model = model
         server = BridgeServer(place: MCPPaths.socketCandidates().first, build: build,
-                              services: HostServices(build: build, settings: settings, approvals: approvals, proposals: proposals, watch: watch, menus: menus),
+                              services: HostServices(build: build, settings: settings, approvals: approvals, proposals: proposals, watch: watch, menus: menus,
+                                                     diagnostics: diagnostics),
                               called: { op, client in
                                   DispatchQueue.main.async { MainActor.assumeIsolated { model.called(tool: op.tool, client: client.name) } }
                               },
@@ -130,7 +133,7 @@ final class AssistantHost {
         menus.open()
         do { try server.start(); model.state = .serving }
         catch BridgeServer.StartProblem.servedElsewhere { model.state = .servedElsewhere }
-        catch { NSLog("[OpenOrbital] assistants: %@", "\(error)"); model.state = .failed }
+        catch { NSLog("[OpenOrbital] assistants: %@", "\(error)"); AppLog.log(.error, "assistants: \(error)"); model.state = .failed }
     }
 
     /// The app quits: no socket is left behind.

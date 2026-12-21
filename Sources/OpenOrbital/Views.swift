@@ -22,6 +22,8 @@ final class SettingsModel: ObservableObject {
 
     func removeHooks() { HookInstaller.uninstall(); hooksInstalled = HookInstaller.isInstalled() }
     func openSetup() { controller.showSetup() }
+    var settings: AppSettings { controller.settings }
+    func saveReport() { controller.showDiagnosticReport() }
     /// Files dropped on the window: a recipe file switches to General › Recipes first (design 1.2).
     func dropped(_ urls: [URL]) {
         if urls.contains(where: { FileArrivals.kind(of: $0.lastPathComponent) == .recipe }) { store.showPage = "general" }
@@ -63,6 +65,8 @@ struct SettingsView: View {
         Section(tr("menu.settings.setupSection", "Setup")) {
             Button(tr("menu.settings.openSetupGuide", "Open setup guide…")) { model.openSetup() }
         }
+        TroubleshootingSection(settings: model.settings, saveReport: { model.saveReport() },
+                               showLog: { Diagnostics.showLogInFinder() }, showKeyLog: { Diagnostics.showKeyLogInFinder() })
         if BuiltInProvider.claude.isOn() {
             Section(tr("menu.settings.hooksSection", "Claude Code hooks")) {
                 Text(tr("menu.settings.hooksNote", "The ring pulses when Claude needs you; installed from the setup guide.")).font(.callout).foregroundStyle(.secondary)
@@ -84,22 +88,28 @@ final class DroppedURLs: @unchecked Sendable {
 
 @MainActor
 final class SetupModel: ObservableObject {
-    private unowned let controller: AppController
-    private let probe: LiveProbe
+    /// The mode and the checklist, read again every two seconds.
+    private let read: () -> (AppMode, [SetupItem])
     @Published var items: [SetupItem] = []
     @Published var message: String?
-    @Published var mode: AppMode
+    @Published var mode: AppMode = .official
 
     init(controller: AppController, probe: LiveProbe) {
-        self.controller = controller
-        self.probe = probe
-        mode = controller.settings.mode
+        read = { [unowned controller] in
+            let mode = controller.modes.state == .running(.own) ? .own : controller.settings.mode
+            return (mode, SetupChecks.items(for: probe, mode: mode, claude: BuiltInProvider.claude.isOn(), solidCraft: controller.solidCraftLink))
+        }
+        refresh()
+    }
+
+    /// For pictures (`--snapshot-setup`): a made-up Mac.
+    init(read: @escaping () -> (AppMode, [SetupItem])) {
+        self.read = read
         refresh()
     }
 
     func refresh() {
-        mode = controller.modes.state == .running(.own) ? .own : controller.settings.mode
-        items = SetupChecks.items(for: probe, mode: mode, claude: BuiltInProvider.claude.isOn())
+        (mode, items) = read()
     }
 
     var ready: Bool { !items.contains { $0.status == .todo } }

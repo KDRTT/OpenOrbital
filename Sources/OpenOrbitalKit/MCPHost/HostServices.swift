@@ -20,6 +20,9 @@ public struct HostServices: MCPHostServices {
     let watch: WatchDesk
     /// `read_app_menus`: what an assistant asked, and the list the user sent.
     let menus: MenuDesk
+    /// `get_diagnostics`: the app's report with this many log lines, as `DiagnosticReport.mcpAnswer` makes it; nil when
+    /// the app gives none (tests).
+    let diagnostics: @Sendable (Int) async -> JSONValue?
     let refs = DeviceRefs()
     let links = KeptLinks()
     /// Reading files and folders: one call at a time, off the main thread and off the tasks' own threads.
@@ -27,7 +30,9 @@ public struct HostServices: MCPHostServices {
 
     public init(build: BridgeBuild, settings: AppSettings, registry: RecipeRegistry = .shared, approvals: RecipeApprovals?, proposals: ProposalQueue = ProposalQueue(),
                 watch: WatchDesk = WatchDesk(), menus: MenuDesk = MenuDesk(), interfaces: @escaping @Sendable () -> [HIDInterfaceRecord] = { DeviceCatalog.interfaces() }, finder: AppFinder = AppFinder(),
-                isAppRunning: @escaping @Sendable (String) -> Bool = { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty }) {
+                isAppRunning: @escaping @Sendable (String) -> Bool = { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty },
+                diagnostics: @escaping @Sendable (Int) async -> JSONValue? = { _ in nil }) {
+        self.diagnostics = diagnostics
         self.build = build; self.settings = settings; self.registry = registry; self.approvals = approvals; self.proposals = proposals
         self.watch = watch; self.menus = menus; self.interfaces = interfaces; self.finder = finder; self.isAppRunning = isAppRunning
     }
@@ -37,6 +42,10 @@ public struct HostServices: MCPHostServices {
     public func answer(_ call: MCPCall) async -> Answer {
         switch call.op {
         case .status: return .success(status())
+        case .diagnostics:
+            let lines = min(max(call.args["logLines"]?.intValue ?? 200, 0), DiagnosticReport.logLines)
+            guard let answer = await diagnostics(lines) else { return .failure(BridgeError("failed")) }
+            return .success(answer)
         case .devicesList: return await offMain { listDevices(call.args) }
         case .devicesDescribe: return await offMain { describeDevice(call.args) }
         case .appsList: return await offMain { listApps(call.args) }

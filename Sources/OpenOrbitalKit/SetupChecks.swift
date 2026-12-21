@@ -28,8 +28,10 @@ public struct SetupItem: Identifiable, Equatable, Sendable {
 public enum SetupChecks {
     /// The checklist for `mode`. Items that do not matter for the mode are marked optional so the guide never nags.
     /// Without the Claude recipe (`claude` false) the Claude items (the app, usage numbers, the ring's hooks) are left out.
+    /// `solidCraft`: whether SolidCraft gets the cap through the navigation bridge (own screen mode with "Move SolidCraft's
+    /// view" on); the item is left out when there is nothing to check.
     @MainActor
-    public static func items(for probe: SystemProbe, mode: AppMode, claude: Bool = true) -> [SetupItem] {
+    public static func items(for probe: SystemProbe, mode: AppMode, claude: Bool = true, solidCraft: SolidCraftLink = .notNeeded) -> [SetupItem] {
         var items: [SetupItem] = []
         items.append(SetupItem(
             id: "driver", title: tr("setup.driver.title", "3DxWare driver"),
@@ -57,6 +59,7 @@ public enum SetupChecks {
                     : tr("setup.profile.missingOptional", "Open the 3Dconnexion settings, choose Configure › Add Application…, pick this app, then give keys the Claude commands under Mapping › Exported Commands. (Only needed for the 3DxWare mode.)")),
             status: probe.profileAdded ? .ok : (profileNeeded ? .todo : .optional),
             action: probe.profileAdded ? nil : .open3DxSettings))
+        if let item = solidCraftItem(solidCraft) { items.append(item) }
         guard claude else { return items }
         let usageDetail: String
         if probe.statusLineInstalled, let age = probe.usageAge {
@@ -78,10 +81,30 @@ public enum SetupChecks {
         return items
     }
 
+    /// SolidCraft and the navigation bridge (own screen mode, "Move SolidCraft's view" on). Open but not connected is a
+    /// to-do: the cap does nothing in SolidCraft until its switch is on.
+    static func solidCraftItem(_ link: SolidCraftLink) -> SetupItem? {
+        let title = tr("setup.solidcraft.title", "SolidCraft navigation")
+        switch link {
+        case .notNeeded: return nil
+        case .connected:
+            return SetupItem(id: "solidcraft", title: title, detail: tr("setup.solidcraft.ok", "Connected. The cap moves SolidCraft's view."),
+                             status: .ok, action: nil)
+        case .notConnected:
+            return SetupItem(id: "solidcraft", title: title,
+                             detail: tr("setup.solidcraft.notConnected", "SolidCraft is open but not connected, so the cap does not move its view. In SolidCraft, turn on Navigate with a device app on this computer (Preferences › 3D mouse › Advanced)."),
+                             status: .todo, action: nil)
+        case .notRunning:
+            return SetupItem(id: "solidcraft", title: title,
+                             detail: tr("setup.solidcraft.notRunning", "Open SolidCraft to check that it connects. In SolidCraft, turn on Navigate with a device app on this computer (Preferences › 3D mouse › Advanced)."),
+                             status: .optional, action: nil)
+        }
+    }
+
     /// True when everything the mode needs is in place.
     @MainActor
-    public static func isReady(_ probe: SystemProbe, mode: AppMode, claude: Bool = true) -> Bool {
-        !items(for: probe, mode: mode, claude: claude).contains { $0.status == .todo }
+    public static func isReady(_ probe: SystemProbe, mode: AppMode, claude: Bool = true, solidCraft: SolidCraftLink = .notNeeded) -> Bool {
+        !items(for: probe, mode: mode, claude: claude, solidCraft: solidCraft).contains { $0.status == .todo }
     }
 
     static func describe(_ seconds: TimeInterval) -> String {

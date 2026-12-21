@@ -1,7 +1,7 @@
 # Upgrade fixture: Open Orbital 0.9.0
 
 What an installation of release 0.9.0 (the first public release, a public beta, 2026-12-20) stores for its user. The test
-`UpgradeFixtureTests.upgradeFrom090KeepsEverything` starts today's code on it, loads the added recipes from their
+`UpgradeFixtureTests.upgradeFrom09KeepsEverything` starts today's code on it, loads the added recipes from their
 folders as the app does, and checks that every value reads back as `expected.json` says and that nothing is rewritten.
 
 Written **by hand from the 0.9.0 code**, not captured in a fresh user account (the maintainer chose this on 2026-12-20).

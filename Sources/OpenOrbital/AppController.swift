@@ -28,6 +28,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let added: AddedDevicesController
     /// 3Dconnexion devices coming and going (never opens them).
     let devices = DeviceMonitor()
+    /// SolidCraft opened or quit (from macOS's notices; never asks SolidCraft anything).
+    let solidCraft = SolidCraftWatch()
+    private var reportWindow: NSWindow?
     /// Smooth scrolling and button actions for the CadMouse Pro Wireless.
     private(set) lazy var cadMouse = CadMouseController(settings: settings.cadMouse)
     /// The LED controller runs while the SpaceMouse Enterprise's recipe is on, the CadMouse controller while the CadMouse's
@@ -162,6 +165,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let learningAccess = LiveLearningAccess()
     /// "Let AI assistants help" (stage E): serves the MCP helper while the switch is on.
     private(set) lazy var assistants = AssistantHost(settings: settings, approvals: approvals, learning: learningAccess, changed: { [weak self] in self?.refreshMenuBarIcon() },
+                                                     diagnostics: { [weak self] lines in
+        await MainActor.run { self.map { DiagnosticReport.mcpAnswer($0.diagnosticFacts(logLines: lines)) } }
+    },
                                                      review: { [weak self] proposal in
         guard let arrivals = self?.arrivals, let backups = self?.backupController else { return .undecided }
         var bytes: Data?
@@ -190,6 +196,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     override init() {
+        // The small log in ~/Library/Logs/OpenOrbital (no key presses, nothing of Claude); with CSM_DEBUG=1 also on stderr.
+        AppLog.shared.start(echo: ProcessInfo.processInfo.environment["CSM_DEBUG"] == "1")
+        AppLog.log(.app, "Open Orbital \(DiagnosticFacts.appVersion) started on macOS \(DiagnosticFacts.macOSVersion), \(DiagnosticFacts.chip)")
         LayoutStore.migrateIfNeeded(settings.defaults)               // once: the settings of 0.1.0 become layouts
         RecipeRegistry.shared.setSwitchedOff(settings.recipesOff)   // before anything reads a module
         official = OfficialRoute(settings: settings)
@@ -215,10 +224,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         modes.onOwnModeUnavailable = { [weak self] in self?.settings.mode = .official }
         official.onLockChanged = { [weak self] locked in self?.led.setLocked(locked) }
         own.onLockChanged = { [weak self] locked in self?.led.setLocked(locked) }
-        own.onBridgeChange = { [weak self] in self?.publishStatus() }
+        own.onBridgeChange = { [weak self] in self?.bridgeChanged(); self?.publishStatus() }
         own.onNotice = { [weak self] in self?.publishStatus() }
         own.onController = { [weak self] in self?.added.ownModeChanged($0) }
-        added.onBridgeChange = { [weak self] in self?.publishStatus() }
+        added.onBridgeChange = { [weak self] in self?.bridgeChanged(); self?.publishStatus() }
         added.onStatesChanged = { [weak self] in self?.publishStatus(); self?.syncStreamDevices() }
         added.onBattery = { [weak self] in self?.addedBattery($0, $1) }
         own.onLEDOutput = { [weak self] output in self?.led.borrow(output) }
@@ -243,6 +252,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if ProcessInfo.processInfo.environment["CSM_DEBUG"] == "1" {
             led.debug = { FileHandle.standardError.write(Data(("[OpenOrbital] " + $0 + "\n").utf8)) }
             cadMouse.log = { FileHandle.standardError.write(Data(("[OpenOrbital] " + $0 + "\n").utf8)) }
+        } else {
+            // The CadMouse's start, stop and refusals (not its scroll lines) in the app's log.
+            cadMouse.log = { line in if line.hasPrefix("CadMouse:") { AppLog.log(.device, line) } }
         }
     }
 
@@ -256,6 +268,83 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         defaults.set(levels, forKey: SettingsLink.addedBatteriesKey)
         defaults.set(dates, forKey: SettingsLink.addedBatteryDatesKey)
         SettingsLink.postStatusChanged()
+    }
+
+    // MARK: The log
+
+    /// The connected devices by model and connection, as last logged.
+    private var loggedDevices: [String] = []
+    /// A device came or went: the log says which models are connected now (never a serial number or a USB place).
+    private func devicesChanged() {
+        let now = DiagnosticFacts.deviceLines(ConnectedDevices.transports(devices.devices, added: added.states, registry: .shared))
+        guard now != loggedDevices else { return }
+        let gone = loggedDevices.filter { !now.contains($0) }, came = now.filter { !loggedDevices.contains($0) }
+        for line in came { AppLog.log(.device, "connected: " + line) }
+        for line in gone { AppLog.log(.device, "disconnected: " + line) }
+        loggedDevices = now
+    }
+
+    /// The navigation bridge's state, as last logged. It starts "off", so the start does not log "off" before the bridge
+    /// comes up; "off" is logged only when a running bridge goes off (its setting, or own mode stopping).
+    private var loggedBridge = DiagnosticFacts.bridgeLine(state: "off", clients: [])
+    private func bridgeChanged() {
+        let own = modes.state == .running(.own)
+        let state = own ? self.own.navBridgeState : added.bridgeState
+        let names = own ? self.own.navBridgeClientNames : []
+        let line = DiagnosticFacts.bridgeLine(state: state, clients: names)
+        guard line != loggedBridge else { return }
+        loggedBridge = line
+        // A client that connects is logged once, with its name, by the bridge itself ("navigation bridge: client
+        // connected, calls itself …") or by the motion stream; here only the bridge waiting again or going off.
+        guard state != "connected" else { return }
+        AppLog.log(.bridge, line)
+    }
+
+    // MARK: SolidCraft and the diagnostic report
+
+    /// Whether SolidCraft gets the cap through the bridge: own screen mode chosen, "Move SolidCraft's view" on and the
+    /// SolidCraft recipe in use.
+    var solidCraftLink: SolidCraftLink {
+        let own = modes.state == .running(.own) || settings.mode == .own
+        return SolidCraftLink.state(ownMode: own, bridgeOn: settings.navBridge && BuiltInProvider.solidcraft.isOn(),
+                                    installed: solidCraft.isInstalled, running: solidCraft.isRunning,
+                                    connected: modes.state == .running(.own) && self.own.navBridgeConnected)
+    }
+
+    /// What the diagnostic report says, read now. Nothing here opens a device or asks another app.
+    func diagnosticFacts(logLines: Int = DiagnosticReport.logLines) -> DiagnosticFacts {
+        AppLog.shared.flush()
+        let transports = ConnectedDevices.transports(devices.devices, added: added.states, registry: .shared)
+        let mode = settings.mode
+        let running: String = { if case .running(let mode) = modes.state { return mode.rawValue }; return "stopped" }()
+        let ownRuns = modes.state == .running(.own)
+        let checks = SetupChecks.items(for: probe, mode: ownRuns ? .own : mode, claude: claudeOn, solidCraft: solidCraftLink)
+            .map { DiagnosticFacts.Check(status: "\($0.status)", title: $0.title, detail: $0.detail) }
+        return DiagnosticFacts(
+            created: Date(), appVersion: DiagnosticFacts.appVersion, macOS: DiagnosticFacts.macOSVersion, chip: DiagnosticFacts.chip,
+            chosenMode: mode.rawValue, runningMode: running, lastError: modes.lastError,
+            devices: DiagnosticFacts.deviceLines(transports),
+            driverInstalled: probe.driverInstalled,
+            driverVersion: DiagnosticFacts.bundleVersion(at: "/Library/Frameworks/3DconnexionNavlib.framework"),
+            helperInstalled: FileManager.default.fileExists(atPath: LiveDriverHelper.path),
+            helperRunning: LiveDriverHelper.isRunning, helperVersion: DiagnosticFacts.bundleVersion(at: LiveDriverHelper.path),
+            bridgeSetting: settings.navBridge, oldPort: settings.navBridgePort, port: Int(NavBridgeServer.defaultPort),
+            bridgeState: ownRuns ? own.navBridgeState : added.bridgeState, bridgeClients: ownRuns ? own.navBridgeClientNames : [],
+            solidCraftInstalled: solidCraft.isInstalled, solidCraftRunning: solidCraft.isRunning, solidCraftVersion: solidCraft.version,
+            solidCraftLink: solidCraftLink, recipesOff: settings.recipesOff.sorted(),
+            appsWithScreens: settingsStore.layouts.apps, keyLogOn: settings.keyLog, checks: checks,
+            log: logLines > 0 ? AppLog.shared.tail(logLines) : [])
+    }
+
+    /// Help › Save Diagnostic Report…: the report is shown first, whole; Save asks where it goes. Never sent anywhere.
+    func showDiagnosticReport() {
+        reportWindow?.close(); reportWindow = nil
+        let facts = diagnosticFacts()
+        let text = DiagnosticReport.text(facts)
+        show(&reportWindow, title: tr("report.window.title", "Diagnostic Report"), size: NSSize(width: 640, height: 600), resizable: false) {
+            DiagnosticReportView(text: text, save: { [weak self] in Diagnostics.save(text, date: facts.created, from: self?.reportWindow) },
+                                 close: { [weak self] in self?.reportWindow?.close() })
+        }
     }
 
     // MARK: CadMouse
@@ -331,6 +420,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         else { defaults.removeObject(forKey: SettingsLink.smartScrollingKey) }
         defaults.set(probe.driverInstalled, forKey: SettingsLink.driverInstalledKey)
         defaults.set(probe.profileAdded, forKey: SettingsLink.profileAddedKey)
+        defaults.set(solidCraft.isRunning, forKey: SettingsLink.solidCraftRunningKey)
+        defaults.set(solidCraft.isInstalled, forKey: SettingsLink.solidCraftInstalledKey)
         defaults.synchronize()
         SettingsLink.postStatusChanged()
     }
@@ -392,9 +483,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             SettingsLink.postStatusChanged()
         }
         readCadMouseFirmware()
-        devices.onChange = { [weak self] _ in self?.refreshCadMouse() }
+        devices.onChange = { [weak self] _ in self?.devicesChanged(); self?.refreshCadMouse() }
         devices.follow(DeviceMonitor.others(in: .shared))
         devices.start()
+        solidCraft.onChange = { [weak self] in self?.publishStatus() }
+        solidCraft.start()
         cadMouseSwitch.condition = cadMouseConnected
         cadMouseSwitch.begin()
         refreshCadMouse()
@@ -627,6 +720,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .openSetup: showSetup()
         case .toggleStartAtLogin: setStartAtLogin(SMAppService.mainApp.status != .enabled)
         case .openAbout: showAbout()
+        case .saveDiagnosticReport: showDiagnosticReport()
+        case .showLog: Diagnostics.showLogInFinder()
         case .quit: quitGracefully()
         case .addRecipe: recipeManager?.addRecipe()
         case .showWaitingRecipes: showGeneral()
@@ -659,7 +754,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func setStartAtLogin(_ on: Bool) -> Bool {
         let service = SMAppService.mainApp
         do { if on { try service.register() } else { try service.unregister() } }
-        catch { NSLog("[OpenOrbital] start at login failed: %@", error.localizedDescription) }
+        catch { NSLog("[OpenOrbital] start at login failed: %@", error.localizedDescription); AppLog.log(.error, "start at login: \(error.localizedDescription)") }
         return service.status == .enabled
     }
 

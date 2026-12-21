@@ -37,7 +37,7 @@ struct AloneHost {
         let apps = AppFollower(controller)
         return AloneHost(controller: controller, openBridge: { claims, changed in
             let bridge = NavBridgeServer()
-            bridge.log = { NSLog("[OpenOrbital] %@", $0) }
+            bridge.log = { NSLog("[OpenOrbital] %@", $0); AppLog.log(.bridge, $0) }
             bridge.claimedDevice = claims
             bridge.onChange = changed
             controller.follow(bridge)
@@ -80,7 +80,7 @@ public final class AddedDevicesController {
         self.settings = settings; self.registry = registry; makeAlone = alone
         driver = AddedDeviceDriver(registry: registry, inputs: inputs, settings: settings.defaults)
         driver.helperRunning = helperRunning; driver.teaching = teaching
-        driver.log = { NSLog("[OpenOrbital] %@", $0) }
+        driver.log = { NSLog("[OpenOrbital] %@", $0); AppLog.log(.device, $0) }
         driver.onStatesChanged = { [weak self] in self?.syncHost(); self?.onStatesChanged?() }
     }
 

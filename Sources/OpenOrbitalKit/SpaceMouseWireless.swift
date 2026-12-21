@@ -187,7 +187,7 @@ public final class SpaceMouseWirelessController {
         guard !devices.isEmpty else { return [] }
         checkLogged = true
         let lines = devices.map { "receiver check (logged only): " + DeviceCheckText.line(DeviceInterfaceCheck.checkDevice($0, recipe: recipe)) }
-        for line in lines { NSLog("[OpenOrbital] %@", line) }
+        for line in lines { NSLog("[OpenOrbital] %@", line); AppLog.log(.device, line) }
         return lines
     }
 

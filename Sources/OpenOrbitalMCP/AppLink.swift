@@ -53,6 +53,7 @@ enum AppTools {
             return pass(context.ask(.proposalStatus, ["proposalId": arguments["proposalId"]!], waitSeconds: arguments["waitSeconds"]?.intValue ?? 0))
         case "watch_device": return watching(context.ask(.watchPoll, arguments, waitSeconds: arguments["waitSeconds"]?.intValue ?? 15))
         case "stop_watching": return pass(context.ask(.watchStop, ["watchId": arguments["watchId"]!]))
+        case "get_diagnostics": return diagnostics(arguments, context)
         case "read_app_menus":
             var args: JSONObject = ["app": arguments["app"]!]
             if let id = arguments["requestId"] { args["requestId"] = id }
@@ -132,6 +133,27 @@ enum AppTools {
             result["takesIconPrefix"] = nil
             result["userSees"] = .string(ServerText.userSees)
             return .result(.object(result))
+        }
+    }
+
+    // MARK: get_diagnostics
+
+    /// The app makes the report (this helper reads no file outside its bundle) and wraps every line as untrusted. Without
+    /// the app the error says where the log is, for the user to send.
+    static func diagnostics(_ arguments: JSONObject, _ context: Context) -> ToolOutcome {
+        let lines = min(max(arguments["logLines"]?.intValue ?? 200, 0), 300)
+        switch context.ask(.diagnostics, ["logLines": .int(lines)]) {
+        case .success(let answer):
+            // Only lines the app wrapped: anything else would be outside text passed on bare.
+            guard let report = answer["report"]?.arrayValue, report.allSatisfy({ $0["untrusted"]?.stringValue != nil }) else {
+                return error(.refused(BridgeError("failed")))
+            }
+            return .result(answer)
+        case .failure(let failure):
+            guard case .refused = failure else {
+                return .error(code: failure.code, sentence: ServerText.appSentence(failure.code) + " " + ServerText.diagnosticsWithoutApp)
+            }
+            return error(failure)
         }
     }
 

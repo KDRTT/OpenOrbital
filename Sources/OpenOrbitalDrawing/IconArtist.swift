@@ -199,13 +199,22 @@ public enum IconArtist {
     }
 
     /// Strokes (and fills) the icon's paths into `rect`, clipped to it.
+    /// A built-in icon with its line `pixels` wide whatever the box's size (a warning's triangle: 2.5 at 32, as the design).
+    public static func draw(builtIn icon: LineIcon, in rect: CGRect, linePixels: CGFloat, colour: CGColor, context: CGContext) {
+        strokeAndFill(icon, in: rect, lineWidth: linePixels * 24 / max(rect.width, 1), colour: colour, context: context)
+    }
+
     private static func strokeAndFill(_ icon: LineIcon, in rect: CGRect, weight: LineWeight, colour: CGColor, context: CGContext) {
+        strokeAndFill(icon, in: rect, lineWidth: CGFloat(weight.width), colour: colour, context: context)
+    }
+
+    private static func strokeAndFill(_ icon: LineIcon, in rect: CGRect, lineWidth: CGFloat, colour: CGColor, context: CGContext) {
         context.saveGState()
         context.clip(to: rect)
         let scale = rect.width / 24
         context.translateBy(x: rect.minX, y: rect.maxY)
         context.scaleBy(x: scale, y: -scale)                      // the SVG's y points down
-        context.setLineWidth(CGFloat(weight.width))
+        context.setLineWidth(lineWidth)
         context.setLineCap(.round)
         context.setLineJoin(.round)
         context.setStrokeColor(colour)

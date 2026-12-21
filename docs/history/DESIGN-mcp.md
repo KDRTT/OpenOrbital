@@ -163,6 +163,7 @@ Operations (the whole list; a test pins it, `bridgeOpsNeverGrowSilently`):
 | `preview.render` | `preview_screen` | no |
 | `watch.poll`, `watch.stop` | `watch_device`, `stop_watching` | puts a request in the menu; ends a session |
 | `propose.recipe`, `propose.layout`, `proposal.status` | `propose_recipe`, `propose_layout`, `get_proposal_status` | puts a proposal in the menu |
+| `diagnostics` | `get_diagnostics` (added 2026-12-21) | no |
 
 Long waits (watching, proposal status) are long polls: the request carries `waitMs` (at most 25,000) and the app
 answers when something happened or the time is up. There are no unsolicited messages from the app.
@@ -337,9 +338,10 @@ id…"). So `validate_recipe` returns the error as `code` and `path` (plain, fro
 | `get_layout` | added | Journey (c) changes the user's screen for an app; the AI must see the current one first |
 | `propose_layout` | added | A screen with icons and colours is a layout (`.openorbital-layout`), not a recipe; it needs its own review |
 | `stop_watching` | added | Lets the AI end a session early; ending is always safe |
+| `get_diagnostics` | added 2026-12-21 | A Claude session that helps a user with a problem reads the same redacted report as Help › Save Diagnostic Report…, instead of asking the user to copy it |
 | the rest | kept | `list_devices`, `describe_device`, `get_recipe_format`, `validate_recipe`, `watch_device`, `preview_screen`, `propose_recipe`, `get_proposal_status` |
 
-Fifteen tools. Deterministic order in `tools/list` (the order below).
+Sixteen tools (fifteen until 2026-12-21). Deterministic order in `tools/list` (the order below).
 
 **Annotations.** All tools have `openWorldHint: false` (they touch only this Mac's Open Orbital). Read-only tools
 have `readOnlyHint: true`. `watch_device`, `read_app_menus`, `propose_*` and `stop_watching` have
@@ -895,6 +897,34 @@ Delete, not Escape." } }`. States: `waiting`, `installed` (or `replaced` for a l
 user nothing, so asking cannot nag. A `proposalId` is random (64 bits) and can be read from any connection of the same
 user, so a restarted helper can still ask. Errors: `unknownProposal`. Annotations: read-only, idempotent. Limits: 1
 call per second per proposal.
+
+### 3.16 `get_diagnostics` (added 2026-12-21)
+
+Gives the diagnostic report the Help menu shows (`DiagnosticReport` in the app): versions, the mode, devices by model and
+connection, 3DxWare and its helper, SolidCraft's navigation link, the apps with screens, the setup checks and the last
+lines of the app's log (`~/Library/Logs/OpenOrbital/OpenOrbital.log`). The app makes it, through the bridge operation
+`diagnostics`: the helper keeps its rule that it reads no file outside its bundle, and the tool needs the app with "Let
+AI assistants help" on, like every app tool. The report is redacted as the saved one is (`DiagnosticRedaction`: the home
+folder as `~`, no user name, computer name or email address); it holds no key presses, no serial numbers and nothing of
+Claude.
+
+Input:
+
+```json
+{ "type": "object",
+  "properties": { "logLines": { "type": "integer", "minimum": 0, "maximum": 300, "default": 200 } },
+  "additionalProperties": false }
+```
+
+Output: `{ "report": [ { "untrusted": "Open Orbital diagnostic report" }, … ], "logLines": 200, "logFile":
+"~/Library/Logs/OpenOrbital/OpenOrbital.log", "runningMode": "own", "solidCraftLink": "notConnected" }`. Every line of
+the report is `{"untrusted": …}` (cleaned, at most 400 scalars): log lines and names in it (recipes, devices, apps, a
+bridge client's own name) can come from other people. The helper passes the answer on only when every line is wrapped
+(`failed` otherwise). `runningMode` and `solidCraftLink` are the app's own words. Without the app the error is the usual
+`appUnreachable` sentence followed by where the log file is, for the user to send. Annotations: read-only, idempotent.
+
+What leaves the Mac: the report goes to the assistant, and so to the assistant's AI provider. The help pages
+(troubleshooting, privacy) say so.
 
 ---
 
@@ -1498,7 +1528,7 @@ maintainer's Mac, with a signed build:
 - [ ] Register the helper by hand in one assistant (`docs/recipes/mcp.md`; Claude Code: `claude mcp add …`, then `/mcp`).
   Turn on Settings → General → "Let AI assistants help". `get_status` says `reachable`, `learning.state` `none`, and
   `comesLater` empty.
-- [ ] The MCP Inspector (`npx @modelcontextprotocol/inspector <helper path>`) lists fifteen tools; `watch_device`,
+- [ ] The MCP Inspector (`npx @modelcontextprotocol/inspector <helper path>`) lists sixteen tools; `watch_device`,
   `stop_watching` and `read_app_menus` no longer start with "Not available in this version".
 
 **Watching (E6)**, first on the secondary device (`CLAUDE.md`)

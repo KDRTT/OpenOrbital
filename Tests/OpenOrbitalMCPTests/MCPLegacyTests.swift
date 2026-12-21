@@ -20,7 +20,7 @@ import Testing
         #expect(list["ttlMs"] == nil)
         #expect(list["_meta"] == nil)
         let tools = try #require(list["tools"]?.arrayValue)
-        #expect(tools.count == 15)
+        #expect(tools.count == 16)
         for tool in tools {
             #expect(tool.at("inputSchema", "type") == "object")
             #expect(tool.at("inputSchema", "oneOf") == nil, "no composition at the root before 2026-07-28")

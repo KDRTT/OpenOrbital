@@ -519,6 +519,8 @@ struct WrittenKeysTests {
             "SettingsLink.smartScrollingKey": [SettingsLink.smartScrollingKey],
             "SettingsLink.driverInstalledKey": [SettingsLink.driverInstalledKey],
             "SettingsLink.profileAddedKey": [SettingsLink.profileAddedKey],
+            "SettingsLink.solidCraftRunningKey": [SettingsLink.solidCraftRunningKey],
+            "SettingsLink.solidCraftInstalledKey": [SettingsLink.solidCraftInstalledKey],
             "SettingsLink.batteryKey": [SettingsLink.batteryKey],
             "SettingsLink.batteryDateKey": [SettingsLink.batteryDateKey],
             "SettingsLink.addedDevicesKey": [SettingsLink.addedDevicesKey],

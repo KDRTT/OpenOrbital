@@ -280,7 +280,12 @@ extension DeviceSettingsView {
             }
             .pickerStyle(.radioGroup).labelsHidden()
         } header: {
-            Text(tr("settings.apps.behaviour.header", "When {name} comes to the front", ["name": name]))
+            VStack(alignment: .leading, spacing: 0) {
+                // SolidCraft open but not on the bridge (design W11/W12): right under the app's header card. In this
+                // section's header, so the form keeps its own header style below it.
+                if SolidCraftWarningCard.shows(store.solidCraftLink, app: app) { SolidCraftWarningCard().padding(.bottom, 20) }
+                Text(tr("settings.apps.behaviour.header", "When {name} comes to the front", ["name": name]))
+            }
         } footer: {
             if module == nil, !store.layouts.hasScreen(.app(app)), !hasSideKeys(app) {
                 FormNote(tr("settings.apps.behaviour.footer", "{name} has no screen or keys yet, so coming to the front changes nothing.", ["name": name]))

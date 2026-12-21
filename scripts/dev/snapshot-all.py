@@ -5,7 +5,7 @@
     scripts/dev/snapshot-all.py --language nl        a language the app ships
     scripts/dev/snapshot-all.py --language-file F    a language file that is not added yet
     scripts/dev/snapshot-all.py --language keys      each text's key in its place
-    scripts/dev/snapshot-all.py --only NAME          the screens whose file name holds NAME
+    scripts/dev/snapshot-all.py --only NAME          the screens whose file name holds NAME (or the window: "diagnostics")
     scripts/dev/snapshot-all.py --light              the settings screens in the light appearance, into build/snapshots/en-light/
     scripts/dev/snapshot-all.py --write-context      also put the pictures' names into Languages/context/core.json
 
@@ -128,11 +128,12 @@ def main():
             if "status" in screen:
                 extra["SNAP_STATUS"] = json.dumps(screen["status"])
             run(screen["file"], ["--snapshot-settings", str(out / (screen["file"] + ".png"))] + screen["arguments"], extra)
-        if not args.only:
-            run("device", ["--snapshot-screen", str(out)])
-            run("review sheets", ["--snapshot-review", str(out)])
-            run("add a device", ["--snapshot-add-device", str(out)])
-            run("stream question", ["--snapshot-stream", str(out)])
+        # The other windows; with --only, those whose name holds it ("diagnostics", "device screen").
+        for name, option in [("device screen", "--snapshot-screen"), ("review sheets", "--snapshot-review"),
+                             ("add a device", "--snapshot-add-device"), ("stream question", "--snapshot-stream"),
+                             ("diagnostics", "--snapshot-diagnostics")]:
+            if not args.only or args.only in name:
+                run(name, [option, str(out)])
 
     index = json.loads((out / "index.json").read_text(encoding="utf-8")) if (out / "index.json").exists() else {"keys": {}, "pictures": {}}
     english = json.loads(ENGLISH.read_text(encoding="utf-8"))["texts"]

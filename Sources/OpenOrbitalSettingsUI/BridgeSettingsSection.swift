@@ -18,7 +18,11 @@ extension DeviceSettingsView {
                           isOn: Binding(get: { store.navBridgePort }, set: { store.setNavBridgePort($0) }))
             }
         } header: {
-            Text(tr("settings.device.bridge.title", "SolidCraft navigation"))
+            VStack(alignment: .leading, spacing: 0) {
+                // SolidCraft open but not on the bridge: the same card as on SolidCraft's page, above its navigation settings.
+                if needsOwnMode, SolidCraftWarningCard.shows(store.solidCraftLink) { SolidCraftWarningCard().padding(.bottom, 20) }
+                Text(tr("settings.device.bridge.title", "SolidCraft navigation"))
+            }
         } footer: {
             if needsOwnMode { Text(tr("settings.device.bridge.note", "The cap pans, orbits and zooms SolidCraft's view in own screen mode. Switching this on or off applies the next time own mode starts.")).sectionNote() }
         }
@@ -56,8 +60,22 @@ extension DeviceSettingsView {
         guard !needsOwnMode || store.runningMode == .own else { return tr("settings.device.bridge.needsOwn", "Needs own screen mode") }
         switch store.bridgeState {
         case "connected": return SettingsStore.bridgeConnected(claim: store.bridgeClaim)
-        case "waiting": return tr("settings.device.bridge.waiting", "Waiting for SolidCraft")
+        case "waiting": return store.solidCraftRunning ? tr("settings.device.bridge.openNotConnected", "Open, not connected")
+                                                       : tr("settings.device.bridge.waiting", "Waiting for SolidCraft")
         default: return tr("settings.device.bridge.notRunning", "Not running")
+        }
+    }
+
+    /// The SolidCraft row of the Tools tab's status: shown while own screen mode runs with "Move SolidCraft's view" on.
+    @ViewBuilder var solidCraftCheckRow: some View {
+        switch store.solidCraftLink {
+        case .notNeeded: EmptyView()
+        case .connected:
+            CheckRow(ok: true, title: tr("settings.device.bridge.app", "SolidCraft"), detail: tr("settings.device.bridge.connected", "Connected"))
+        case .notConnected:
+            CheckRow(ok: false, title: tr("settings.device.bridge.app", "SolidCraft"), detail: tr("settings.device.bridge.openNotConnected", "Open, not connected"))
+        case .notRunning:
+            CheckRow(ok: false, title: tr("settings.device.bridge.app", "SolidCraft"), detail: tr("settings.device.bridge.notOpen", "Not open"), warning: false)
         }
     }
 

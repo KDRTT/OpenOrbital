@@ -234,10 +234,14 @@ struct PulseBeatTests {
         c.layouts = [Layout(id: "com.example.robotarm", name: "Arm", device: "spaceMouseEnterprise", app: "com.example.robotarm", blocks: blocks)]
         c.frontmostChanged(bundleID: "com.example.robotarm", pid: 6)
         c.redrawIfNeeded()
+        // The start's note shows in a strip for 3 s and its going costs one frame of its own (0.9.1): count from after it,
+        // at 16 s, a whole number of breaths.
+        device.clock = 16
+        c.redrawIfNeeded()
         let before = device.frames
         var levels: [Double] = []
         for tick in 1...80 {
-            device.clock = Double(tick) / 20
+            device.clock = Double(320 + tick) / 20
             c.redrawIfNeeded()
             levels.append(c.screenState.pulse)
         }

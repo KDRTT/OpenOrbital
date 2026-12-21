@@ -17,6 +17,8 @@ public enum BridgeOp: String, CaseIterable, Hashable, Sendable {
     case proposeRecipe = "propose.recipe"
     case proposeLayout = "propose.layout"
     case proposalStatus = "proposal.status"
+    /// The diagnostic report the Help menu shows, redacted, with the end of the app's log (`get_diagnostics`). Read-only.
+    case diagnostics
 
     /// The MCP tool that uses it, as the app's "Assistant activity" list names it.
     public var tool: String {
@@ -34,6 +36,7 @@ public enum BridgeOp: String, CaseIterable, Hashable, Sendable {
         case .proposeRecipe: "propose_recipe"
         case .proposeLayout: "propose_layout"
         case .proposalStatus: "get_proposal_status"
+        case .diagnostics: "get_diagnostics"
         }
     }
 

@@ -21,7 +21,7 @@ can write, and any app on your Mac can receive the cap's movement.
 
 ## Status
 
-Public beta. The last released version is 0.9.0, the first public release; nothing on this page waits under
+Public beta. The last released version is 0.9.1; nothing on this page waits under
 **Unreleased** in the [CHANGELOG](CHANGELOG.md). 1.0.0 follows after the first outside feedback. It is built and tested on
 a **SpaceMouse Enterprise** and a **SpaceMouse Wireless** (through its USB receiver). The CadMouse Pro Wireless is supported with less testing. Other 3Dconnexion devices are not supported
 yet, but can be described in a device recipe. Much of what is newest (recipes from files, the review sheet, backup, the
@@ -106,7 +106,11 @@ Open Orbital has no account, no analytics, no crash reports and no telemetry.
   from Claude Code's status line if you installed it; what Apple Music is playing (Automation). It reads nothing from
   the Keychain and asks for no password or token.
 - **What it stores:** your settings in its preferences, and recipes, approved copies and the ten newest automatic
-  backups in `~/Library/Application Support/OpenOrbital/`.
+  backups in `~/Library/Application Support/OpenOrbital/`. It keeps a small local log in `~/Library/Logs/OpenOrbital/`
+  (at most about 1 MB: no key presses, nothing of Claude, the home folder written as `~`).
+- **Diagnostic report:** made only when you ask for one, shown to you whole, and saved only where you choose. The app
+  never sends the log or the report anywhere. An AI assistant you let in can read the same report. The key log is
+  written only while you switch it on, and is never part of the report.
 - **Optional Claude Code hooks and status line:** the setup guide can add them to `~/.claude/settings.json`, after
   making a backup of that file. They let the device know when a chat needs you, and show real usage numbers.
 
@@ -134,6 +138,15 @@ AI assistant watches a device). The [user guide](docs/GUIDE.md#permissions) says
   <img src="docs/images/moon-excavator.jpg" width="520" alt="The Moon Excavator demo: an excavator on the Moon with one SpaceMouse on the arm and another on the drive.">
   <br><em>Every recipe goes through the review sheet first. Right: the Moon Excavator demo, two caps driving one machine.</em>
 </p>
+## Something doesn't work?
+
+- **The cap does nothing in SolidCraft** in own screen mode: in SolidCraft, turn on **Navigate with a device app on this
+  computer** (Preferences › 3D mouse › Advanced). It is off when SolidCraft is new. Open Orbital warns you when
+  SolidCraft is open but not connected.
+- **Send a report with your question:** **Help › Save Diagnostic Report…** in the menu-bar menu. More in the
+  [user guide](docs/GUIDE.md#troubleshooting) and on the
+  [Troubleshooting page](https://kdrtt.github.io/OpenOrbital/troubleshooting.html).
+
 ## Building from source
 
 Needs Swift 6.3 or later (Xcode 26.4 or later, or its Command Line Tools).

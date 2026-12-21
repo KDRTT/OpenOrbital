@@ -119,11 +119,17 @@ comes in (1, 2, 3 or 6 keys).
 SolidCraft is a separate open-source CAD app. In own screen mode Open
 Orbital serves SolidCraft's navigation bridge on `127.0.0.1:8765`.
 
-1. In SolidCraft, switch on **Navigate with a device app on this computer** (Preferences › Input › 3D mouse).
+1. In SolidCraft, switch on **Navigate with a device app on this computer** (Preferences › 3D mouse, under Advanced;
+   Preferences › Input › 3D mouse in some versions). It is off when SolidCraft is new, and without it the SpaceMouse does
+   nothing in SolidCraft in own screen mode.
 2. In Open Orbital, **Move SolidCraft's view** is on by default (Settings › Devices › the device › Apps › SolidCraft ›
    **Cap**; on the SpaceMouse Wireless: Cap › Configure: SolidCraft). Switching it applies the next time own mode starts.
 
 The cap then pans, orbits, zooms and rolls the view (roll needs a SolidCraft with the bridge's `roll` message).
+
+When SolidCraft is open but not connected, Open Orbital says so: the setup guide has a **SolidCraft navigation** to-do,
+the device's page and SolidCraft's page show a warning, Tools › Status says "Open, not connected", and the device's
+screen says "SolidCraft is not connected" when the cap moves.
 
 - While this runs, Open Orbital holds each SpaceMouse exclusively, so the cap moves only SolidCraft's view and never the
   pointer. Leaving own mode lets go.
@@ -188,7 +194,8 @@ Every file here is plain JSON text, and none of them can run code. The guides ar
 A helper program inside the app, `openorbital-mcp`, lets an AI assistant (an MCP client) read the recipe formats and
 check a file with the app's validator. With **Let AI assistants help** on (Settings › General; off until you turn it
 on) it can also see your recipes and screens, propose a recipe or a screen, watch a device you choose (you start that
-in the app; it asks for Input Monitoring), and read an app's menu shortcuts after you saw the exact list. A proposal only
+in the app; it asks for Input Monitoring), read an app's menu shortcuts after you saw the exact list, and
+read the diagnostic report. A proposal only
 adds a line to the menu; nothing is saved before you read the review sheet and approve. Setup: [`recipes/mcp.md`](recipes/mcp.md).
 
 ## The menu-bar menu
@@ -204,6 +211,7 @@ problem when there is one. Then:
   Reverse Scroll Direction; CadMouse: Smooth Scrolling) and **Settings…**.
 - One line per app with quick switches (Claude: Chats on the Keys, the usage limit the tile shows, Pulse the Ring).
 - Proposals from your assistant, when there are any.
+- **Help**: Save Diagnostic Report…, Show Log in Finder.
 - Settings…, Setup Guide…, Start at Login, About Open Orbital, Quit Open Orbital.
 
 ## Devices
@@ -247,8 +255,19 @@ Navigation Library.
 
 - **The 3DxWare helper did not come back**: open `/Applications/3DconnexionHelper.app`, or log out and in.
 - **The receiver is "not ready"**: unplug it and plug it in again.
-- **Logs**: `CSM_DEBUG=1 scripts/run.sh` (from source) logs device diagnostics to the terminal.
-  `defaults write com.kdrtt.openorbital debugKeys -bool true` writes every key press to
-  `~/Library/Application Support/OpenOrbital/keys.log` the next time own mode starts, with how long each was held back.
+- **The cap does nothing in SolidCraft**: see [SolidCraft navigation](#solidcraft-navigation), step 1.
+- **Diagnostic report**: **Help › Save Diagnostic Report…** in the menu, or **Save Report…** in Settings › General ›
+  Troubleshooting. The whole report is shown first; **Save…** asks where it goes. It has the app, macOS and chip
+  versions, the mode, devices by model and connection, 3DxWare and its helper, the SolidCraft link, the apps with
+  screens, the setup checks and the last 300 lines of the log. No key presses, serial numbers, USB locations or Claude
+  content; the home folder is written as `~`, and names, the computer's names and e-mail addresses are taken out.
+- **Log**: always on, `~/Library/Logs/OpenOrbital/OpenOrbital.log` (**Help › Show Log in Finder**). At 512 KB it moves to
+  `OpenOrbital.1.log` and starts again. It has the app's start and version, mode switches, devices (model only),
+  3DconnexionHelper quit and started, the bridge's clients, and errors.
+- **Key log**: Settings › General › Troubleshooting › **Key log** (the same switch as
+  `defaults write com.kdrtt.openorbital debugKeys -bool true`). It writes every key press to
+  `~/Library/Application Support/OpenOrbital/keys.log`, with how long each was held back. Off by default; a change
+  applies the next time own screen mode starts. Never part of the report.
+- **From source**: `CSM_DEBUG=1 scripts/run.sh` logs device diagnostics to the terminal.
 - Measured key and cap maps of the Enterprise: [`enterprise-keymap.json`](enterprise-keymap.json),
   [`enterprise-motion.json`](enterprise-motion.json).

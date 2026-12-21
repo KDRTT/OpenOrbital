@@ -16,8 +16,9 @@ public enum ServerText {
     switch "Let AI assistants help" on: see the user's devices, apps and screens (list_devices, describe_device, \
     list_apps, get_layout), watch the reports of one device the user picks while the user presses its keys \
     (watch_device, stop_watching), read the shortcuts of an app's menus (read_app_menus; the user allows each of these in \
-    Open Orbital first), draw a screen with sample data (preview_screen), and propose a recipe or a screen to the user (propose_recipe, \
-    propose_layout, get_proposal_status).\(laterSentence)
+    Open Orbital first), draw a screen with sample data (preview_screen), propose a recipe or a screen to the user (propose_recipe, \
+    propose_layout, get_proposal_status), and read the diagnostic report with the end of the app's log when the user \
+    has a problem (get_diagnostics).\(laterSentence)
 
     What you cannot do, so never claim it: install, update or remove anything; change a setting; press a key, send a \
     keystroke or run an action; start Open Orbital or turn this connection on; read a keyboard, a mouse or what the \
@@ -137,6 +138,10 @@ public enum ServerText {
     static let watchEnded = "The session is over and cannot start again by itself. Only if the user wants more, call watch_device "
         + "without a watchId and ask the user to allow it again."
     /// Said with `read_app_menus` while the user has not answered.
+    /// After `get_diagnostics`'s error when the app cannot be reached: where the user finds the log.
+    static let diagnosticsWithoutApp = "Without the app the report cannot be made. Ask the user to send the log file "
+        + "~/Library/Logs/OpenOrbital/OpenOrbital.log (Finder: Go → Go to Folder…), or, once Open Orbital runs, "
+        + "Help → Save Diagnostic Report… in its menu. Ask them to read it first."
     static let menusUserSees = "A dot on Open Orbital's menu-bar icon and a line in its menu that says an assistant asks to read the app's menus. "
         + "No window opens by itself: ask the user to click the icon, then that line. The user sees the exact list and sends it or not. "
         + "Then call read_app_menus again with the app and the requestId."

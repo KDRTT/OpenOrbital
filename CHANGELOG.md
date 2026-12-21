@@ -3,6 +3,27 @@
 One section per version, newest first. Patch = fixes, minor = new features, major = breaking changes
 (see `docs/RELEASE.md`). Work that is built but not released sits under **Unreleased**.
 
+## 0.9.1 — 2026-12-21
+
+Help when something doesn't work, prompted by the first outside question: the cap did nothing in SolidCraft.
+
+- **Open Orbital says when SolidCraft is not connected.** SolidCraft's own switch, **Navigate with a device app on this
+  computer** (Preferences › 3D mouse › Advanced), is off when SolidCraft is new, and then the cap does nothing there in
+  own screen mode. The setup guide has a to-do for it, the device's page and SolidCraft's page show a warning with what to
+  do, Tools › Status says "Open, not connected", and the device's screen says so when the cap moves.
+- **Help › Save Diagnostic Report…** makes a report to send with a question. You see the whole text first and choose where
+  it is saved; the app never sends it. No key presses, serial numbers or Claude content are in it; names, the computer's
+  names and e-mail addresses are taken out.
+- **A small local log**, always on: `~/Library/Logs/OpenOrbital/OpenOrbital.log`, at most about 1 MB (**Help › Show Log in
+  Finder**).
+- **The key log has a switch**: Settings › General › Troubleshooting. Off by default.
+- **AI assistants** you let in can read the same report (`get_diagnostics`).
+- **A note shows on every screen of the device**, for 3 seconds, also on screens without a status tile.
+
+### Formats
+
+No file format, protocol or stored setting changed: files and settings of 0.9.0 work as they are, and the other way round.
+
 ## 0.9.0 — 2026-12-20
 
 The first public release, a public beta: feature-complete, with the file formats, protocols and stored identifiers frozen

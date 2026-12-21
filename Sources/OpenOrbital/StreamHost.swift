@@ -15,8 +15,8 @@ final class StreamHost {
     init(settings: AppSettings) {
         let hub = StreamHub(settings: settings)
         service = StreamService(hub: hub, place: StreamService.userPlace())
-        service.log = { NSLog("[OpenOrbital] %@", $0) }
-        hub.log = { NSLog("[OpenOrbital] motion stream: %@", $0) }
+        service.log = { NSLog("[OpenOrbital] %@", $0); AppLog.log(.app, $0) }
+        hub.log = { NSLog("[OpenOrbital] motion stream: %@", $0); AppLog.log(.app, "motion stream: " + $0) }
         hub.ask = { [weak self] offer in self?.waiting.append(offer); self?.showNext() }
         hub.withdrawQuestion = { [weak self] program in self?.drop(program) }
     }

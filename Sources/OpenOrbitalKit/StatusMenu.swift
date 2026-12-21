@@ -43,6 +43,8 @@ public enum MenuAction: Hashable, Sendable {
     /// Open the settings window on this device's page (its recipe's settings key).
     case openDeviceSettings(String)
     case openSettings, openSetup, toggleStartAtLogin, openAbout, quit
+    /// Help: the diagnostic report (shown, then saved where the user chooses) and the app's log in the Finder.
+    case saveDiagnosticReport, showLog
     /// Stage B: "Add Recipe…" (an open panel), and the line for files waiting in the Recipes folder (General › Recipes;
     /// the app never opens a review by itself for those).
     case addRecipe, showWaitingRecipes
@@ -257,6 +259,9 @@ public enum StatusMenu {
 
         let general = [MenuItem(tr("menu.general.settings", "Settings…"), action: .openSettings, key: ","),
                        MenuItem(tr("menu.general.setupGuide", "Setup Guide…"), action: .openSetup),
+                       MenuItem(tr("menu.general.help", "Help"), children: [
+                           MenuItem(tr("menu.help.saveReport", "Save Diagnostic Report…"), action: .saveDiagnosticReport),
+                           MenuItem(tr("menu.help.showLog", "Show Log in Finder"), action: .showLog)]),
                        MenuItem(tr("menu.general.startAtLogin", "Start at Login"), checked: input.startAtLogin, action: .toggleStartAtLogin),
                        MenuItem(tr("menu.general.about", "About Open Orbital"), action: .openAbout)]
         let quit = [MenuItem(tr("menu.quit", "Quit Open Orbital"), action: .quit, key: "q")]

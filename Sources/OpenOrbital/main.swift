@@ -12,6 +12,7 @@ import OpenOrbitalCore
 //   OpenOrbital --snapshot-review DIR   (developer: every review-sheet state as pictures, light and dark)
 //   OpenOrbital --snapshot-add-device DIR   (developer: every step and state of "Add a Device…" with a fake device, light and dark)
 //   OpenOrbital --snapshot-stream DIR   (developer: the question about a program that wants the cap, light and dark)
+//   OpenOrbital --snapshot-diagnostics DIR   (developer: setup guide with SolidCraft not connected, the report window, Troubleshooting)
 //   OpenOrbital --validate-recipe FILE…   (contributors: checks recipe files with the app's own validator; reads only those files; exit 0 ok, 1 refused, 2 usage or unreadable)
 //   OpenOrbital --device-probe [seconds] [--hid]   (developer: which device sends which pointer event; listen-only)
 //   OpenOrbital --print-stored-keys   (developer: the stored settings keys, their types and backup groups, from StoredKeys)
@@ -61,6 +62,8 @@ if let option = CommandLine.arguments.dropFirst().first, option.hasPrefix("--") 
         MainActor.assumeIsolated { ReviewSnapshotCommand.run(arguments: Array(CommandLine.arguments.dropFirst(2))) }
     case "--snapshot-add-device":
         MainActor.assumeIsolated { AddDeviceSnapshotCommand.run(arguments: Array(CommandLine.arguments.dropFirst(2))) }
+    case "--snapshot-diagnostics":
+        MainActor.assumeIsolated { DiagnosticsSnapshotCommand.run(arguments: Array(CommandLine.arguments.dropFirst(2))) }
     case "--snapshot-stream":
         MainActor.assumeIsolated { StreamSnapshotCommand.run(arguments: Array(CommandLine.arguments.dropFirst(2))) }
     case "--install-statusline":

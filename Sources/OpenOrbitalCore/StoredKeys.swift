@@ -303,7 +303,7 @@ public enum StoredKeys {
                      + "firmware, Accessibility, driver, bridge, last error, running mode), rewritten by the app every few seconds"),
         NotStoredKey(pattern: "ui.*", reason: "Window state of the settings screens (open device page, tabs, Configure, recent icons)"),
         NotStoredKey(pattern: "setupShown", reason: "Per Mac: the setup guide should open by itself on a new Mac"),
-        NotStoredKey(pattern: "debugKeys", reason: "A developer switch, set by hand with defaults write; the app only reads it"),
+        NotStoredKey(pattern: "debugKeys", reason: "The key log (Settings › General › Troubleshooting): a switch for one Mac's troubleshooting, never restored"),
         NotStoredKey(pattern: "NS*", reason: "AppKit's own state: window frames, the menu-bar icon's position, the last folder of a file panel"),
     ]
 
