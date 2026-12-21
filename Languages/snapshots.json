@@ -1176,10 +1176,12 @@
    "file": "enterprise-cap-solidcraft-not-connected",
    "arguments": [
     "enterprise",
-    "Cap"
+    "Apps"
    ],
    "environment": {
-    "SNAP_HEIGHT": "700"
+    "SNAP_APP": "io.tangencylabs.solidcraft",
+    "SNAP_APPTAB": "cap",
+    "SNAP_HEIGHT": "760"
    },
    "status": {
     "status.connectedDevices": [
