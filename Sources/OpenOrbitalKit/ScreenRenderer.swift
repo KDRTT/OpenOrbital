@@ -22,7 +22,11 @@ public struct ScreenState: Equatable, Sendable {
     public var pressed: Set<Int> = []
     /// What the last key or event said ("Rotation locked", "SolidCraft is not connected"). The Claude screens show it in
     /// their status tile; every other screen shows it in a strip for a few seconds (`noteBanner`).
-    public var note: String = "" { didSet { noteSerial &+= 1 } }
+    public var note: String = "" { didSet { noteSerial &+= 1; noteConfirms = false } }
+    /// The note only says that a key worked ("⌘Z", "Next"): the status tile shows it, no strip covers the lower keys for it.
+    public private(set) var noteConfirms = false
+    /// Sets the note of a key that worked. Everything the user should see on any screen goes to `note` itself.
+    public mutating func confirm(_ text: String) { note = text; noteConfirms = true }
     /// Counts every note that was set, also the same text again, so a repeated note shows its strip again.
     public var noteSerial = 0
     /// The note's strip is shown now (set by the controller for `ScreenRenderer.noteBannerSeconds` after a note, only on a

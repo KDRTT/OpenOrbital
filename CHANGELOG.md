@@ -29,6 +29,8 @@ ready-made screens for all its modes. There was no public 0.9.2: everything sinc
   Drawing (and its four tabs) and Render, next to Model, Sketch, Sheet Metal, Assemble and Inspect. The device follows the
   mode with a SolidCraft that reports it: nightly builds since 22 December 2026, not 0.69.2 and older. With an older
   SolidCraft the device keeps SolidCraft's own screen.
+- **A key that works no longer covers the lower keys.** Since 0.9.1 every shortcut showed for 3 seconds in an orange strip.
+  The strip now shows only problems and changes you can't see otherwise, such as Rotation locked.
 - With two copies of SolidCraft open, a key goes to the one in front.
 - The new SolidCraft commands have Dutch labels.
 

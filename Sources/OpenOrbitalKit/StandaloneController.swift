@@ -806,11 +806,13 @@ public final class StandaloneController {
                     : tr("device.controller.note.appNotRunning", "{app} isn't running", ["app": appName(target.text)])
                 return
             }
-            state.note = hooks.send(shortcut, pid) ? shortcut.description : tr("device.controller.note.notSent", "Not sent (Accessibility access missing)")
+            if hooks.send(shortcut, pid) { state.confirm(shortcut.description) }
+            else { state.note = tr("device.controller.note.notSent", "Not sent (Accessibility access missing)") }
         case .media(let key):
             if !hooks.media(key) { state.note = tr("device.controller.note.notSent", "Not sent (Accessibility access missing)") }
         case .open(let thing):
-            state.note = hooks.open(thing) ? tr("device.controller.note.opening", "Opening") : tr("device.controller.note.openFailed", "Could not open it")
+            if hooks.open(thing) { state.confirm(tr("device.controller.note.opening", "Opening")) }
+            else { state.note = tr("device.controller.note.openFailed", "Could not open it") }
         case .showLayer(let id):
             if recipeLayers.contains(id) { setLayer(id) }
             else if let off = registry.unavailableLayer(id) { state.note = ModuleCatalog.needsRecipe(off) }
@@ -903,7 +905,7 @@ public final class StandaloneController {
     private var noteSeen: (serial: Int, at: TimeInterval) = (0, 0)
     /// The warning seen last (its `warningSerial`) and when.
     private var warningSeen: (serial: Int, at: TimeInterval) = (0, 0)
-    /// A screen without a status tile shows a new note in a strip for `noteBannerSeconds`: one redraw to show it (the note's
+    /// A screen without a status tile shows a new note (not a key's confirmation, `noteConfirms`) in a strip for `noteBannerSeconds`: one redraw to show it (the note's
     /// own) and one to take it away. On a Claude screen nothing changes, so nothing is drawn again.
     func showNoteBanner() {
         let now = hooks.now()
@@ -912,7 +914,7 @@ public final class StandaloneController {
         // A warning shows on every screen, the Claude screens too, and puts the note's strip aside while it shows.
         let warning = state.warning != nil && now - warningSeen.at < ScreenRenderer.noteBannerSeconds
         if state.warningShown != warning { state.warningShown = warning }
-        let show = !warning && !state.note.isEmpty && now - noteSeen.at < ScreenRenderer.noteBannerSeconds && !ScreenRenderer.showsNote(state.screenLayout)
+        let show = !warning && !state.note.isEmpty && !state.noteConfirms && now - noteSeen.at < ScreenRenderer.noteBannerSeconds && !ScreenRenderer.showsNote(state.screenLayout)
         if state.noteBanner != show { state.noteBanner = show }
     }
 

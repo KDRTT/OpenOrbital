@@ -53,12 +53,12 @@ final class MusicModule: OwnModule {
         guard id.hasPrefix("music.") else { return false }
         guard let media else { return true }
         switch id {
-        case "music.previous": media.previous(); host.state.note = tr("device.music.note.previous", "Previous")
-        case "music.playpause": media.playPause(); host.state.note = host.state.media.isPlaying ? tr("device.music.note.pause", "Pause") : tr("device.music.note.play", "Play")
-        case "music.next": media.next(); host.state.note = tr("device.music.note.next", "Next")
-        case "music.volumedown": media.changeVolume(by: -10); host.state.note = tr("device.music.note.volumeDown", "Volume down")
-        case "music.volumeup": media.changeVolume(by: 10); host.state.note = tr("device.music.note.volumeUp", "Volume up")
-        case "music.open": media.openApp(); host.state.note = tr("device.music.note.music", "Music")
+        case "music.previous": media.previous(); host.state.confirm(tr("device.music.note.previous", "Previous"))
+        case "music.playpause": media.playPause(); host.state.confirm(host.state.media.isPlaying ? tr("device.music.note.pause", "Pause") : tr("device.music.note.play", "Play"))
+        case "music.next": media.next(); host.state.confirm(tr("device.music.note.next", "Next"))
+        case "music.volumedown": media.changeVolume(by: -10); host.state.confirm(tr("device.music.note.volumeDown", "Volume down"))
+        case "music.volumeup": media.changeVolume(by: 10); host.state.confirm(tr("device.music.note.volumeUp", "Volume up"))
+        case "music.open": media.openApp(); host.state.confirm(tr("device.music.note.music", "Music"))
         default: break
         }
         return true

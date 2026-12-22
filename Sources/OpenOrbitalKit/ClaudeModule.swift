@@ -178,7 +178,8 @@ final class ClaudeModule: OwnModule {
             if let cli = session.cliID { hooks.acknowledgeSession(cli) }
             refreshSessions()
         }
-        host.state.note = opened ? tr("device.claude.note.openingChat", "Opening chat") : tr("device.claude.note.openFailed", "Could not open the chat")
+        if opened { host.state.confirm(tr("device.claude.note.openingChat", "Opening chat")) }
+        else { host.state.note = tr("device.claude.note.openFailed", "Could not open the chat") }
     }
 
     /// Voice input on or off.
@@ -196,7 +197,8 @@ final class ClaudeModule: OwnModule {
         guard let command = ClaudeCommands.command(withID: id) else { return false }
         guard let pid = claudePID else { host.state.note = tr("device.claude.note.bringToFront", "Bring Claude to the front"); return true }
         guard let shortcut = shortcuts.shortcut(for: command.id) else { return true }
-        host.state.note = host.hooks.send(shortcut, pid) ? (host.state.providerLabels[id] ?? command.label) : tr("device.claude.note.allowAccess", "Allow Accessibility")
+        if host.hooks.send(shortcut, pid) { host.state.confirm(host.state.providerLabels[id] ?? command.label) }
+        else { host.state.note = tr("device.claude.note.allowAccess", "Allow Accessibility") }
         return true
     }
 

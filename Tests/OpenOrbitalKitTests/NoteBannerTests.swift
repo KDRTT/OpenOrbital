@@ -47,6 +47,29 @@ struct NoteBannerTests {
         #expect(c.state.noteBanner)
     }
 
+    /// Found on the device 2026-12-22: every key that sent its shortcut put it in the strip, over the lower keys.
+    @Test func aKeyThatWorkedShowsNoStripAndOneThatDidNotDoes() {
+        let spy = Spy(), device = FakeDevice(), c = StandaloneControllerTests().make(spy: spy, device: device)
+        c.layouts = [Self.blocks]
+        c.frontmostChanged(bundleID: "io.tangencylabs.solidcraft", pid: 7)
+        c.followApps()
+        c.state.note = ""
+        for key in 1...12 {
+            c.handle(.key(code: BuiltInLayoutAgreementTests.code(forDisplayKey: key), down: true))
+            c.redrawIfNeeded()
+            #expect(spy.sent.count == key && !c.state.note.isEmpty && !c.state.noteBanner, "key \(key)")
+            c.handle(.key(code: 0, down: false))
+            c.redrawIfNeeded()
+            #expect(!c.state.noteBanner, "key \(key) released")
+        }
+        c.perform(.keystroke("e", .app("com.example.gone")))     // not running: that must be seen
+        c.redrawIfNeeded()
+        #expect(c.state.noteBanner)
+        c.perform(.keystroke("e", .frontApp))                    // the next key works: the old problem goes at once
+        c.redrawIfNeeded()
+        #expect(!c.state.noteBanner)
+    }
+
     @Test func onTheClaudeScreenTheStripNeverComes() {
         let spy = Spy(), device = FakeDevice(), c = StandaloneControllerTests().make(spy: spy, device: device)
         c.frontmostChanged(bundleID: "com.apple.Safari", pid: 9, name: "Safari")
