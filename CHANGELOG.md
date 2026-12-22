@@ -3,21 +3,10 @@
 One section per version, newest first. Patch = fixes, minor = new features, major = breaking changes
 (see `docs/RELEASE.md`). Work that is built but not released sits under **Unreleased**.
 
-## Unreleased
+## 0.9.3 — 2026-12-22
 
-- **CAD icons on SolidCraft's keys.** 94 commands show an icon of what they do (Extrude, Fillet, Flange, Joint, Section, the
-  six views) instead of a general one. They are our own drawings, 90 in all, and you can pick them for your own keys too.
-  Keys whose icon you chose yourself keep it.
-
-### Formats
-
-- The icon names `openorbital.<name>` are new. An older Open Orbital shows a dashed square for one in a screen file. The
-  prefix stays reserved: an added icon set can't use it.
-
-## 0.9.2 — 2026-12-22
-
-The screen follows your apps from the start, own screen mode survives a replug, and SolidCraft gets keys and ready-made
-screens for all its modes.
+The screen follows your apps from the start, own screen mode survives a replug, and SolidCraft gets keys, icons and
+ready-made screens for all its modes. There was no public 0.9.2: everything since 0.9.1 is here.
 
 - **The screen follows the apps from the start.** Own screen mode started with the Claude screen (V1's) on top of every app,
   so the device stayed on Claude until V1 was pressed. Now an app with a screen switches the device at once. V1, V2 and V3
@@ -31,6 +20,9 @@ screens for all its modes.
   manage, drawing and render. **Most need a shortcut in SolidCraft first**: SolidCraft › Overview › **Save Shortcuts File…**,
   then in SolidCraft File › Keyboard Shortcuts › **Import**. **Importing replaces the shortcuts you changed yourself**, so
   export yours first.
+- **CAD icons on SolidCraft's keys.** 94 commands show an icon of what they do (Extrude, Fillet, Flange, Joint, Section, the
+  six views) instead of a general one. They are our own drawings, 90 in all, and you can pick them for your own keys too.
+  Keys whose icon you chose yourself keep it.
 - **Ready-made screens for SolidCraft and its modes**: SolidCraft › Overview › **Add Screens…**. An offer, not a default: only
   where you have nothing yet, and you see every key first.
 - **Every SolidCraft mode in the Mode: menu**: Surface, Weldments, Form, Insert, Annotate, Manage, View, Assemble Mode,
@@ -43,7 +35,8 @@ screens for all its modes.
 ### Formats
 
 No file format, protocol or stored setting changed. Files and settings of 0.9.0 and 0.9.1 work as they are. A screen file
-that uses one of the new SolidCraft commands needs 0.9.2.
+that uses one of the new SolidCraft commands needs 0.9.3. The icon names `openorbital.<name>` are new: an older Open Orbital
+shows a dashed square for one in a screen file. The prefix stays reserved: an added icon set can't use it.
 
 ## 0.9.1 — 2026-12-21
 

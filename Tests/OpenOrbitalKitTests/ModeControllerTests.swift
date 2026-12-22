@@ -263,7 +263,7 @@ struct ModeControllerTests {
         #expect(controller.state == .running(.own))
     }
 
-    // Review of 0.9.2: a choice made while own mode comes back by itself is kept.
+    // Review of 0.9.3: a choice made while own mode comes back by itself is kept.
 
     @Test func threeDxWareChosenDuringTheReturnWins() async {
         controller.returnPause = 0.001

@@ -79,7 +79,7 @@ struct KeyboardLayoutTests {
         #expect(moved.modifiers == [.command, .shift] && moved.description == "cmd+shift+z")
     }
 
-    /// Review of 0.9.2: this layout is Dvorak, but QWERTY while Command is held.
+    /// Review of 0.9.3: this layout is Dvorak, but QWERTY while Command is held.
     @Test func aLayoutThatChangesWithCommandIsReadWithCommand() throws {
         let layout = try layout("DVORAK-QWERTYCMD")
         func place(_ text: String) throws -> CGKeyCode { KeyboardLayout.placed(try #require(KeyShortcut(text)), on: layout).keyCode }

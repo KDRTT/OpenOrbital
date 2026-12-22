@@ -68,7 +68,7 @@ struct ReadyScreensTests {
         #expect(g.store.layouts.modeHasScreen("render", forApp: Self.app) && !g.store.layouts.modeHasScreen("form", forApp: Self.app))
     }
 
-    /// Review of 0.9.2: the settings stay usable while the sheet is open.
+    /// Review of 0.9.3: the settings stay usable while the sheet is open.
     @Test func aScreenMadeWhileTheSheetIsOpenStays() async {
         let g = GeneralFixture()
         g.store.readyScreensReceiver = { _ in }
