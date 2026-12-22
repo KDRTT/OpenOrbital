@@ -36,6 +36,16 @@
 <figure><img src="img/screen-solidcraft-not-connected.png" alt="The device's screen with an orange warning over the lower keys: SolidCraft is not connected; in SolidCraft, turn on Navigate with a device app." width="640" height="150" loading="lazy"><figcaption>The device's screen when you move the cap while SolidCraft is not connected.</figcaption></figure>
 <p>Want SolidCraft to read the SpaceMouse through 3Dconnexion's driver again? Choose <strong>Mode &rsaquo; 3DxWare</strong> in the menu. 3DxWare then has the SpaceMouse again, and the device's screen shows 3DxWare's screens.</p>
 
+<h3 id="key-icon">How do I give a key an icon?</h3>
+<p>A plain <strong>Keystroke</strong> key has a label but no icon. Make a block instead:</p>
+<ol>
+  <li>On the app's <strong>Screen</strong> page, click the key.</li>
+  <li>Under <strong>Blocks</strong>, in <strong>Your blocks</strong>, click <strong>New Block&hellip;</strong></li>
+  <li>Under <strong>Icon</strong>, click the button next to the icon, search for one (for example <code>square-pen</code>) and click <strong>Use Icon</strong>.</li>
+  <li>Set the label under <strong>Text</strong>, and the keystroke under <strong>Behaviour</strong>.</li>
+  <li>Click <strong>Save Block</strong>. It replaces what is on the key.</li>
+</ol>
+
 <h3 id="report">How do I send a diagnostic report?</h3>
 <p>Choose <strong>Help &rsaquo; Save Diagnostic Report&hellip;</strong> in the Open Orbital menu, or <strong>Save Report&hellip;</strong> in <strong>Settings &rsaquo; General &rsaquo; Troubleshooting</strong>. A window shows the whole report first, so you can read exactly what is in it. Press <strong>Save&hellip;</strong> and choose where it goes. Then attach the file to a <a href="https://github.com/KDRTT/OpenOrbital/issues">GitHub issue</a> or send it in the <a href="https://discord.gg/8VnjCmJ9xg">Discord</a>.</p>
 <p>The report holds: the Open Orbital and macOS versions, the chip, the mode, your devices by model and connection (no serial numbers), whether 3DxWare and its helper are installed and running, the SolidCraft link and its state, which apps have screens, the setup checks, and the last 300 lines of the log. It holds no key presses, nothing of Claude (no chat titles, prompts or usage), and not your name, email address or computer name. Your home folder is written as <code>~</code>. Open Orbital never sends the report anywhere: you do, if you want to.</p>
