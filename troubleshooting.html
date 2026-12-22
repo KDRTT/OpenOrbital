@@ -36,12 +36,29 @@
 <figure><img src="img/screen-solidcraft-not-connected.png" alt="The device's screen with an orange warning over the lower keys: SolidCraft is not connected; in SolidCraft, turn on Navigate with a device app." width="640" height="150" loading="lazy"><figcaption>The device's screen when you move the cap while SolidCraft is not connected.</figcaption></figure>
 <p>Want SolidCraft to read the SpaceMouse through 3Dconnexion's driver again? Choose <strong>Mode &rsaquo; 3DxWare</strong> in the menu. 3DxWare then has the SpaceMouse again, and the device's screen shows 3DxWare's screens.</p>
 
+<h3 id="solidcraft-key">A SolidCraft key does nothing</h3>
+<p>Most of the commands that are new in 0.9.3 need a keyboard shortcut in SolidCraft, and SolidCraft has none for them. Save the shortcuts file in Open Orbital and import it in SolidCraft: see <a href="apps.html#solidcraft-ready">Ready-made SolidCraft screens and keys</a>. Importing replaces the shortcuts you changed yourself, so export yours first.</p>
+<p>A command also needs the right mode. Flange, for example, does nothing while you are in a drawing.</p>
+
+<h3 id="solidcraft-undo">Undo closes my SolidCraft document</h3>
+<p>That was a fault in 0.9.1 and older on keyboards that are not laid out like a US one, such as Belgian and French. Update to 0.9.3. A keystroke you recorded yourself is sent as you recorded it: if one is wrong, record it again.</p>
+
+<h3 id="solidcraft-mode">The screen does not follow SolidCraft's modes</h3>
+<p>SolidCraft must report its mode. The nightly builds since 22 December 2026 do; 0.69.2 and older do not. The mode also needs a screen of its own: choose it with <strong>Mode:</strong> on SolidCraft's <strong>Screen</strong> page, or use <strong>Add Screens&hellip;</strong> on its <strong>Overview</strong> page.</p>
+
+<h3 id="screen-stays">The screen stays on Claude, whatever app I use</h3>
+<p>In 0.9.1 and older, own screen mode started with the Claude screen on top until you pressed V1. Update to 0.9.3. If you pressed V1, V2 or V3 yourself, that screen stays on top until you leave it: press the same key again.</p>
+
+<h3 id="replug">I unplugged the SpaceMouse and my screens are gone</h3>
+<p>Open Orbital goes back to 3DxWare mode when the SpaceMouse disappears. From 0.9.3, own screen mode comes back a few seconds after you plug it in again. It does not when you chose 3DxWare mode meanwhile, or when the SpaceMouse drops out more than three times in a minute. Then choose <strong>Mode &rsaquo; Own Screen</strong> in the menu.</p>
+
 <h3 id="key-icon">How do I give a key an icon?</h3>
+<p>For SolidCraft, choose the command itself, such as <strong>New Sketch</strong> or <strong>Extrude</strong>, from SolidCraft's blocks: it has its icon already.</p>
 <p>A plain <strong>Keystroke</strong> key has a label but no icon. Make a block instead:</p>
 <ol>
   <li>On the app's <strong>Screen</strong> page, click the key.</li>
   <li>Under <strong>Blocks</strong>, in <strong>Your blocks</strong>, click <strong>New Block&hellip;</strong></li>
-  <li>Under <strong>Icon</strong>, click the button next to the icon, search for one (for example <code>square-pen</code>) and click <strong>Use Icon</strong>.</li>
+  <li>Under <strong>Icon</strong>, click the button next to the icon, search for one (for example <code>square-pen</code> for a sketch, or <code>extrude</code>) and click <strong>Use Icon</strong>.</li>
   <li>Set the label under <strong>Text</strong>, and the keystroke under <strong>Behaviour</strong>.</li>
   <li>Click <strong>Save Block</strong>. It replaces what is on the key.</li>
 </ol>
