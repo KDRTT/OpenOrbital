@@ -21,7 +21,7 @@ can write, and any app on your Mac can receive the cap's movement.
 
 ## Status
 
-Public beta. The last released version is 0.9.1; nothing on this page waits under
+Public beta. The last released version is 0.9.2; nothing on this page waits under
 **Unreleased** in the [CHANGELOG](CHANGELOG.md). 1.0.0 follows after the first outside feedback. It is built and tested on
 a **SpaceMouse Enterprise** and a **SpaceMouse Wireless** (through its USB receiver). The CadMouse Pro Wireless is supported with less testing. Other 3Dconnexion devices are not supported
 yet, but can be described in a device recipe. Much of what is newest (recipes from files, the review sheet, backup, the

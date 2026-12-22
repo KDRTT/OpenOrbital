@@ -191,6 +191,7 @@ final class GeneralFixture {
         Task { @MainActor in
             guard let self else { return }
             self.presented.append(pending.review)
+            self.whileOpen?()
             self.onPresent?()
             await pending.appeared()
             self.clock.advance(5)
@@ -199,6 +200,8 @@ final class GeneralFixture {
         }
     })
     var answer: ReviewButtons.Role = .confirm
+    /// Runs while a sheet is open, before the answer.
+    var whileOpen: (@MainActor () -> Void)?
     var onPresent: (() -> Void)?
     /// Every read, from the arrivals' own queue.
     let readLog = Recorder<URL>()

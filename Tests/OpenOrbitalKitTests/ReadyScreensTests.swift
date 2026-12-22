@@ -68,6 +68,24 @@ struct ReadyScreensTests {
         #expect(g.store.layouts.modeHasScreen("render", forApp: Self.app) && !g.store.layouts.modeHasScreen("form", forApp: Self.app))
     }
 
+    /// Review of 0.9.2: the settings stay usable while the sheet is open.
+    @Test func aScreenMadeWhileTheSheetIsOpenStays() async {
+        let g = GeneralFixture()
+        g.store.readyScreensReceiver = { _ in }
+        let mine = LayoutFile(name: "", app: Self.app, device: SettingsStore.layoutDevice, blocks: [Block.action(.media(.mute), key: 5)], keys: [:], builtBlocks: [])
+        let sketch = LayoutScope.appContext(Self.app, context: "sketch")
+        g.whileOpen = { [unowned g] in
+            g.store.editLayouts {
+                var library: [BuiltBlock] = []
+                $0.importFile(mine, into: sketch, library: &library)
+            }
+        }
+        await g.arrivals.receiveReadyScreens(forApp: Self.app)
+        let blocks = g.store.layouts.screen(sketch).blocks
+        #expect(blocks.count == 1 && blocks.first?.keys == [5])
+        #expect(g.store.layouts.modeHasScreen("surface", forApp: Self.app))
+    }
+
     @Test func theShortcutsFileIsFound() throws {
         let url = try #require(ReadyScreens.shortcutsFile(forApp: Self.app))
         #expect(try Data(contentsOf: url) == RecipeModuleFixture.file("docs/solidcraft-shortcuts.json"))

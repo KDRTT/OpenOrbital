@@ -440,8 +440,19 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         own.applySettings(); official.applySettings(); added.applySettings()
         led.setAttentionEnabled(settings.ledAttention)
         assistants.follow()
+        followChosenMode()
+        publishStatus()
+    }
+
+    /// Runs the mode the settings hold. A switch in progress is waited for, and the settings are read again after it: until
+    /// then `modes.state` is the mode before it.
+    private func followChosenMode() {
         let wanted = settings.mode
         if wanted == .official { modes.stopWaitingForDevice() }
+        if modes.isSwitching {
+            Task { @MainActor in if await modes.settled() { followChosenMode() } }
+            return
+        }
         // Own mode waiting for an unplugged SpaceMouse stays the chosen mode: a try now would fail and save 3DxWare mode.
         let waits = wanted == .own && modes.waitsForDevice && !own.isDevicePresent
         if modes.state != .running(wanted), !waits {
@@ -452,7 +463,6 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 publishStatus()
             }
         }
-        publishStatus()
     }
 
     // MARK: Lifecycle
@@ -748,7 +758,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func switchMode(_ mode: AppMode) {
         Task { @MainActor in
-            if await modes.switchTo(mode) { settings.mode = mode }
+            if await modes.choose(mode) { settings.mode = mode }
             refreshMenuBarIcon()
             publishStatus()
         }

@@ -43,6 +43,12 @@ public final class ModeController {
     /// seconds of failed writes, and a quick replug comes before that.
     private var reconnectedWhileRunning = false
     private var returning = false
+    /// The SpaceMouse was connected once more while `deviceConnected` was already looking for it.
+    private var connectedAgain = false
+    /// Counts the user's choices of a mode: a choice made while a switch runs counts after it, and only the last one does.
+    private var choices = 0
+    /// Counts what ends the wait for the SpaceMouse while `deviceConnected` may be switching.
+    private var waitsEnded = 0
     /// When own mode came back by itself, lately: a device that keeps dropping out must not make 3DconnexionHelper quit and
     /// start for ever.
     private var returns: [Date] = []
@@ -82,14 +88,44 @@ public final class ModeController {
         return nil
     }
 
+    /// A switch is in progress: `state` is still the mode before it.
+    public var isSwitching: Bool { busy }
+
+    /// Waits until no switch is in progress. False when the app quits meanwhile: then nothing is to be changed any more.
+    public func settled() async -> Bool {
+        while busy, !shuttingDown { try? await Task.sleep(nanoseconds: 50_000_000) }
+        return !shuttingDown
+    }
+
+    /// The user chose `mode`. As `switchTo`, but a switch in progress (own mode that comes back by itself takes up to some
+    /// seconds) is waited for, so the choice is not lost. False when the mode does not run, or a later choice took its place.
+    @discardableResult
+    public func choose(_ mode: AppMode) async -> Bool {
+        choices += 1
+        let mine = choices
+        var waited = waitsForDevice
+        if mode == .official { stopWaitingForDevice() }
+        guard await settled(), mine == choices else { return false }
+        waited = waited || waitsForDevice
+        if await switchTo(mode) { return true }
+        // Own mode chosen again while its SpaceMouse is still away: it keeps waiting for it.
+        if waited, mode == .own, mine == choices, own.isAvailable, !shuttingDown { waitsForDevice = true }
+        return false
+    }
+
     /// The SpaceMouse Enterprise was connected (called for each of its interfaces). Own mode that waits for it starts again,
     /// once the device is really there.
     public func deviceConnected() async {
         if state == .running(.own), !waitsForDevice { reconnectedWhileRunning = true; return }
-        guard waitsForDevice, !returning else { return }
+        if returning { connectedAgain = true; return }
+        guard waitsForDevice else { return }
         returning = true
         defer { returning = false }
-        for _ in 0..<returnLooks {
+        connectedAgain = false
+        var looks = 0
+        while looks < returnLooks || connectedAgain {
+            looks += 1
+            if connectedAgain { connectedAgain = false; looks = 1 }     // connected once more: the looks start again
             try? await Task.sleep(nanoseconds: UInt64(returnPause * 1_000_000_000))
             guard waitsForDevice, !shuttingDown else { return }         // the user chose a mode meanwhile, or the app quits
             guard !busy, own.isDevicePresent else { continue }
@@ -100,13 +136,16 @@ public final class ModeController {
             }
             returns.append(now())
             AppLog.log(.mode, "the SpaceMouse is back: own mode starts again")
-            if !(await switchTo(.own)), own.isAvailable, !shuttingDown { waitsForDevice = true }
-            return
+            let ended = waitsEnded
+            if await switchTo(.own) { return }
+            guard ended == waitsEnded, own.isAvailable, !shuttingDown else { return }    // the user chose a mode meanwhile
+            waitsForDevice = true
+            guard connectedAgain else { return }
         }
     }
 
     /// The user chose 3DxWare mode while it already ran in own mode's place.
-    public func stopWaitingForDevice() { waitsForDevice = false }
+    public func stopWaitingForDevice() { waitsForDevice = false; waitsEnded += 1 }
 
     /// True when `mode` is running afterwards. A failed own mode falls back to the official route and returns false.
     @discardableResult

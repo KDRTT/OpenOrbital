@@ -88,7 +88,7 @@ struct UpgradeFixtureTests {
 
     /// 0.9.0, the first public release: a fixture written by hand from the code (its README). What it stores must read back
     /// as `expected.json` says, nothing is rewritten, and the added recipes load from their approved copies.
-    @Test(arguments: ["0.9.0", "0.9.1"]) func upgradeFrom09KeepsEverything(version: String) throws {
+    @Test(arguments: ["0.9.0", "0.9.1", "0.9.2"]) func upgradeFrom09KeepsEverything(version: String) throws {
         let folder = Self.upgrade.appendingPathComponent(version)
         let stored = try #require(PropertyListSerialization.propertyList(from: Data(contentsOf: folder.appendingPathComponent("defaults.plist")),
                                                                          format: nil) as? [String: Any])
@@ -193,7 +193,7 @@ struct UpgradeFixtureTests {
             let version = line.dropFirst(3).prefix { $0 != " " }
             return version.allSatisfy { $0.isNumber || $0 == "." } ? String(version) : nil
         }
-        #expect(released.contains("0.1.0") && released.contains("0.9.0") && released.contains("0.9.1"))
+        #expect(released.contains("0.1.0") && released.contains("0.9.0") && released.contains("0.9.1") && released.contains("0.9.2"))
         let folders = try FileManager.default.contentsOfDirectory(atPath: Self.upgrade.path).filter { !$0.hasPrefix(".") }
         #expect(Set(folders) == Set(released))
         for version in released {

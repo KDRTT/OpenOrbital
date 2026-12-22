@@ -3,26 +3,36 @@
 One section per version, newest first. Patch = fixes, minor = new features, major = breaking changes
 (see `docs/RELEASE.md`). Work that is built but not released sits under **Unreleased**.
 
-## Unreleased
+## 0.9.2 — 2026-12-22
+
+The screen follows your apps from the start, own screen mode survives a replug, and SolidCraft gets keys and ready-made
+screens for all its modes.
 
 - **The screen follows the apps from the start.** Own screen mode started with the Claude screen (V1's) on top of every app,
-  so the device stayed on Claude until V1 was pressed. Now an app with a screen switches the device at once, as the guide
-  says. V1, V2 and V3 still put their screen on top until you leave it. Reported by a user.
-- **Every SolidCraft mode in the Mode: menu**: Surface, Weldments, Form, Insert, Annotate, Manage, View, Assemble Mode,
-  Drawing and Render, next to Model, Sketch, Sheet Metal, Assemble and Inspect. The device follows the mode with a SolidCraft
-  that reports it (its change #32045: nightly builds since 22 December 2026, not 0.69.2 and older). With an older SolidCraft
-  everything works as before. The four tabs of the Drawing workspace are modes too.
-- **128 more SolidCraft commands for keys**, for all these modes. Most need a shortcut in SolidCraft first:
-  `docs/solidcraft-shortcuts.json`, imported in SolidCraft (see the guide).
+  so the device stayed on Claude until V1 was pressed. Now an app with a screen switches the device at once. V1, V2 and V3
+  still put their screen on top until you leave it. Reported by a user.
+- **Own screen mode comes back when the SpaceMouse is plugged in again.** It stayed in 3DxWare mode after an unplug, a sleep
+  that cut the USB power, or a start without the device. A mode you choose meanwhile wins.
 - **SolidCraft's keys work on every keyboard layout.** On a Belgian or French keyboard Undo arrived in SolidCraft as
   Command-W (Close), and Move and Material did nothing or something else: a key was sent by its place on a US keyboard. A
   recipe's keystroke now goes to the place of its letter. Keystrokes you recorded yourself are sent as before.
+- **128 more SolidCraft commands for keys**: surface, sheet metal, weldments, assembly, form, insert, inspect, annotate,
+  manage, drawing and render. **Most need a shortcut in SolidCraft first**: SolidCraft › Overview › **Save Shortcuts File…**,
+  then in SolidCraft File › Keyboard Shortcuts › **Import**. **Importing replaces the shortcuts you changed yourself**, so
+  export yours first.
 - **Ready-made screens for SolidCraft and its modes**: SolidCraft › Overview › **Add Screens…**. An offer, not a default: only
-  where you have nothing yet, and you see every key first. **Save Shortcuts File…** next to it saves the shortcuts.
-- **Own screen mode comes back when the SpaceMouse is plugged in again.** It stayed in 3DxWare mode after an unplug, a sleep
-  that cut the USB power, or a start without the device.
-- The new SolidCraft commands have Dutch labels.
+  where you have nothing yet, and you see every key first.
+- **Every SolidCraft mode in the Mode: menu**: Surface, Weldments, Form, Insert, Annotate, Manage, View, Assemble Mode,
+  Drawing (and its four tabs) and Render, next to Model, Sketch, Sheet Metal, Assemble and Inspect. The device follows the
+  mode with a SolidCraft that reports it: nightly builds since 22 December 2026, not 0.69.2 and older. With an older
+  SolidCraft the device keeps SolidCraft's own screen.
 - With two copies of SolidCraft open, a key goes to the one in front.
+- The new SolidCraft commands have Dutch labels.
+
+### Formats
+
+No file format, protocol or stored setting changed. Files and settings of 0.9.0 and 0.9.1 work as they are. A screen file
+that uses one of the new SolidCraft commands needs 0.9.2.
 
 ## 0.9.1 — 2026-12-21
 

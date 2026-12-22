@@ -12,7 +12,13 @@ final class FakeRoute: Route {
     let log: EventLog
     var startError: String?
     var isAvailable = true
-    var isDevicePresent = true
+    /// The first looks that do not see the device yet.
+    var hiddenLooks = 0
+    private var present = true
+    var isDevicePresent: Bool {
+        get { if hiddenLooks > 0 { hiddenLooks -= 1; return false }; return present }
+        set { present = newValue }
+    }
     /// A start that takes this long (as own mode's, which retries the device for up to 5 s).
     var startDelay: UInt64 = 0
     var onFailure: ((String) -> Void)?
@@ -254,6 +260,73 @@ struct ModeControllerTests {
         }
         time += 61
         await controller.deviceConnected()
+        #expect(controller.state == .running(.own))
+    }
+
+    // Review of 0.9.2: a choice made while own mode comes back by itself is kept.
+
+    @Test func threeDxWareChosenDuringTheReturnWins() async {
+        controller.returnPause = 0.001
+        await controller.start(.own)
+        await unplug()
+        own.isDevicePresent = true; own.startDelay = 100_000_000
+        let back = Task { await controller.deviceConnected() }
+        await settle { controller.isSwitching }
+        #expect(controller.isSwitching && controller.state == .running(.official))
+        #expect(await controller.choose(.official))
+        await back.value
+        #expect(controller.state == .running(.official) && !controller.waitsForDevice)
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.official))
+    }
+
+    @Test func aReturnThatFailsDoesNotWaitOnceTheUserChose3DxWare() async {
+        controller.returnPause = 0.001
+        await controller.start(.own)
+        await unplug()
+        own.isDevicePresent = true; own.startDelay = 50_000_000; own.startError = "no"
+        let back = Task { await controller.deviceConnected() }
+        await settle { controller.isSwitching }
+        controller.stopWaitingForDevice()                      // chosen in the settings
+        await back.value
+        #expect(controller.state == .running(.official) && !controller.waitsForDevice)
+    }
+
+    @Test func onlyTheLastOfTwoChoicesCounts() async {
+        await controller.start(.official)
+        own.startDelay = 50_000_000
+        let first = Task { await controller.choose(.own) }
+        await settle { controller.isSwitching }
+        let second = Task { await controller.choose(.official) }
+        await Task.yield()
+        let third = Task { await controller.choose(.own) }
+        let results = await [first.value, second.value, third.value]
+        #expect(controller.state == .running(.own) && results.first == true && results.last == true)
+    }
+
+    @Test func ownModeChosenAgainWhileTheDeviceIsAwayKeepsWaiting() async {
+        controller.returnPause = 0.001
+        await controller.start(.own)
+        await unplug()
+        #expect(await controller.choose(.own) == false)
+        #expect(controller.waitsForDevice)
+        own.isDevicePresent = true
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.own))
+        // Chosen for the first time without a device: it fails, and nothing starts by itself later.
+        await controller.choose(.official)
+        own.isDevicePresent = false
+        #expect(await controller.choose(.own) == false && !controller.waitsForDevice)
+    }
+
+    @Test func aReplugAtTheEndOfTheLooksCounts() async {
+        controller.returnPause = 0.05; controller.returnLooks = 1
+        await controller.start(.own)
+        await unplug()
+        own.isDevicePresent = true; own.hiddenLooks = 1        // the only look comes too early
+        async let first: Void = controller.deviceConnected()
+        async let second: Void = controller.deviceConnected()  // once more, during that look
+        _ = await (first, second)
         #expect(controller.state == .running(.own))
     }
 

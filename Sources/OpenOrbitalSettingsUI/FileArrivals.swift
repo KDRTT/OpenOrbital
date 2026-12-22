@@ -224,8 +224,14 @@ public final class FileArrivals {
             // The checked file and the scope the sheet named, never the file again.
             if let message = settings.importApprovedLayout(ApprovedScreenFile(file: layout.file, scope: scope)) { tell(message, "") }
         case .screens(let set, _):
-            // All the screens the sheet named, in one change.
-            if let message = settings.importApprovedScreenSet(ApprovedScreenSet(file: set.file)) { tell(message, "") }
+            // All the screens the sheet named, in one change. Of the screens Open Orbital brings, only those the user still has
+            // nothing for: the settings stay usable while the sheet is open.
+            var file = set.file
+            if arrival == .builtIn {
+                guard let missing = ReadyScreens.missing(forApp: file.app, in: settings.layouts, sets: [file]) else { return }
+                file = missing
+            }
+            if let message = settings.importApprovedScreenSet(ApprovedScreenSet(file: file)) { tell(message, "") }
         case .recipe, .refusedRecipe, .refusedLayout, .deviceRecipeFromFile: return
         }
         changed()
