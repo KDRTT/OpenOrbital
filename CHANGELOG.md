@@ -3,6 +3,17 @@
 One section per version, newest first. Patch = fixes, minor = new features, major = breaking changes
 (see `docs/RELEASE.md`). Work that is built but not released sits under **Unreleased**.
 
+## Unreleased
+
+- **CAD icons on SolidCraft's keys.** 94 commands show an icon of what they do (Extrude, Fillet, Flange, Joint, Section, the
+  six views) instead of a general one. They are our own drawings, 90 in all, and you can pick them for your own keys too.
+  Keys whose icon you chose yourself keep it.
+
+### Formats
+
+- The icon names `openorbital.<name>` are new. An older Open Orbital shows a dashed square for one in a screen file. The
+  prefix stays reserved: an added icon set can't use it.
+
 ## 0.9.2 — 2026-12-22
 
 The screen follows your apps from the start, own screen mode survives a replug, and SolidCraft gets keys and ready-made

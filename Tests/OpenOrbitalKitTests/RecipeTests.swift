@@ -18,7 +18,7 @@ struct BuiltInRecipeTests {
     @Test func theBuiltInRecipesLoadWithNoErrorAndNoSensitivePoint() throws {
         let (recipes, problems) = RecipeRegistry.builtInRecipes()
         #expect(problems.isEmpty, "\(problems)")
-        #expect(recipes.map(\.id) == ["openorbital.cadmouse-pro-wireless", "openorbital.claude", "openorbital.music",
+        #expect(recipes.map(\.id) == ["openorbital.cad-icons", "openorbital.cadmouse-pro-wireless", "openorbital.claude", "openorbital.music",
                                        "openorbital.solidcraft", "openorbital.spacemouse-enterprise", "openorbital.spacemouse-wireless"])
         // SolidCraft's keystrokes go to SolidCraft itself; nothing else sends, opens or runs a system action.
         for recipe in recipes where recipe.app != nil { #expect(recipe.sensitivePoints.isEmpty, "\(recipe.id): \(recipe.sensitivePoints)") }
@@ -74,7 +74,8 @@ struct BuiltInRecipeTests {
         }
     }
 
-    /// The SolidCraft recipe is what shipped as code in stage 4b (`ShippedSolidCraft`, the frozen fixture): since step B5
+    /// The SolidCraft recipe is what shipped as code in stage 4b (`ShippedSolidCraft`, the frozen fixture; its icons are the
+    /// app's own CAD icons since 0.9.3): since step B5
     /// the device runs and draws SolidCraft's keys from it.
     @Test func theSolidCraftRecipeIsWhatShippedAsCode() throws {
         let recipe = try #require(RecipeRegistry.shared.recipe(id: "openorbital.solidcraft")?.app)

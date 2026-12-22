@@ -44,7 +44,7 @@ struct ClaudeCommandTests {
         #expect(StreamTone.allCases.map(\.rawValue) == ["neutral", "go", "warn", "alert", "gold"])
         #expect(StreamHello.Profile.allCases.map(\.rawValue) == ["axes", "navigation"])
         #expect(Set(RecipeCheck.builtInRecipes().filter { $0.language == nil }.map(\.id)) == [
-            "openorbital.claude", "openorbital.music", "openorbital.solidcraft",
+            "openorbital.claude", "openorbital.music", "openorbital.solidcraft", "openorbital.cad-icons",
             "openorbital.spacemouse-enterprise", "openorbital.spacemouse-wireless", "openorbital.cadmouse-pro-wireless",
         ])
         #expect(Set(RecipeCheck.builtInRecipes().compactMap(\.app).map(\.module)) == ["claude", "music", "solidcraft"])

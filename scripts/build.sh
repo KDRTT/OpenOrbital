@@ -108,7 +108,7 @@ cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/device-*.png "$APP/Contents/Resources/"
 # The built-in icon set (Lucide) and its licence, whole (shown in the About window).
 cp Resources/lucide-icons.json Resources/Lucide-LICENSE.txt LICENSE NOTICE "$APP/Contents/Resources/"
-# The built-in recipes (three apps, three devices): RecipeRegistry reads them from Contents/Resources/Recipes.
+# The built-in recipes (three apps, three devices, the CAD icons): RecipeRegistry reads them from Contents/Resources/Recipes.
 cp -R Resources/Recipes "$APP/Contents/Resources/"
 # The built-in language files (stage C), when the build has any: RecipeRegistry reads Contents/Resources/Languages.
 if [ -d Resources/Languages ]; then cp -R Resources/Languages "$APP/Contents/Resources/"; fi

@@ -62,6 +62,19 @@ public struct IconSetRecipe: Hashable, Sendable {
     /// Prefixes a set may not take: the built-in set's names and the stored forms' words (`line:`, `letters:`, `none`).
     public static let reservedPrefixes: Set<String> = ["lucide", "openorbital", "line", "letters", "none"]
 
+    /// The prefix of the app's own icon set (`Resources/Recipes/openorbital.cad-icons`): only a built-in recipe may use it,
+    /// so no added set can clash with it.
+    public static let builtInPrefix = "openorbital"
+
+    /// Whether this set may stand in a library: its prefix is free to use, or it is the app's own set (an added recipe's
+    /// id never starts with `openorbital.`).
+    public var hasUsablePrefix: Bool {
+        !Self.reservedPrefixes.contains(prefix) || isBuiltIn
+    }
+
+    /// The app's own icon set.
+    public var isBuiltIn: Bool { prefix == Self.builtInPrefix && id.hasPrefix(RecipeValidator.reservedPrefix) }
+
     /// Whether a new icon set's prefix already stands for icons: a removed set had it (its tombstone; not this set's own),
     /// or a stored block's `line:` name or a loaded app recipe's command `icon` names it while no loaded set with this id
     /// gives those icons (an update of the same set is not a point). Names are looked up by prefix, so the new set's

@@ -17,7 +17,7 @@ extension RecipeValidator {
     /// The only grid of version 1.
     static let iconGrid = 24
 
-    static func readIcons(_ top: Fields, header: RecipeHeader) throws -> IconSetRecipe {
+    static func readIcons(_ top: Fields, header: RecipeHeader, source origin: RecipeSource) throws -> IconSetRecipe {
         // Required for this kind: the header read it as optional.
         guard header.license != nil else { throw RecipeError.missing("license") }
         _ = try top.text("license", min: 1, max: 80)
@@ -32,7 +32,8 @@ extension RecipeValidator {
 
         let prefix = try top.string("prefix")
         guard matches(prefix, modulePattern) else { throw RecipeError.badValue("prefix", prefix) }
-        guard !IconSetRecipe.reservedPrefixes.contains(prefix) else { throw RecipeError.reservedPrefix(prefix) }
+        guard !IconSetRecipe.reservedPrefixes.contains(prefix)
+            || (origin == .builtIn && prefix == IconSetRecipe.builtInPrefix) else { throw RecipeError.reservedPrefix(prefix) }
 
         var grid = iconGrid
         if top.dictionary["grid"] != nil, !(top.dictionary["grid"] is NSNull) {

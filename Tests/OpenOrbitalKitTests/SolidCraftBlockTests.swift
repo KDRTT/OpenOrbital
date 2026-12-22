@@ -20,28 +20,28 @@ enum ShippedSolidCraft {
     }
 
     static let keys: [Key] = [
-        view("top", "Top", "panel-top", "square.topthird.inset.filled"),
-        view("front", "Front", "square", "square"),
-        view("right", "Right", "panel-right", "square.rightthird.inset.filled"),
-        view("bottom", "Bottom", "panel-bottom", "square.bottomthird.inset.filled"),
-        view("back", "Back", "square-dashed", "square.dashed"),
-        view("left", "Left", "panel-left", "square.leftthird.inset.filled"),
+        view("top", "Top", "openorbital.view-top", "square.topthird.inset.filled"),
+        view("front", "Front", "openorbital.view-front", "square"),
+        view("right", "Right", "openorbital.view-right", "square.rightthird.inset.filled"),
+        view("bottom", "Bottom", "openorbital.view-bottom", "square.bottomthird.inset.filled"),
+        view("back", "Back", "openorbital.view-back", "square.dashed"),
+        view("left", "Left", "openorbital.view-left", "square.leftthird.inset.filled"),
         view("iso", "Iso", "box", "cube"),
         view("fit", "Fit", "scan", "viewfinder"),
         Key(id: "solidcraft.rotationlock", label: "Lock rotation", icon: "lock", symbol: "lock.rotation", hint: nil, job: .rotationLock),
-        tool("extrude", "Extrude", "e", hint: "E", "arrow-up-from-line", "arrow.up.to.line"),
-        tool("fillet", "Fillet", "f", hint: "F", "radius", "square.on.circle"),
-        tool("hole", "Hole", "h", hint: "H", "circle-dot", "smallcircle.filled.circle"),
-        tool("presspull", "Press-pull", "q", hint: "Q", "move-vertical", "arrow.up.and.down"),
+        tool("extrude", "Extrude", "e", hint: "E", "openorbital.extrude", "arrow.up.to.line"),
+        tool("fillet", "Fillet", "f", hint: "F", "openorbital.fillet", "square.on.circle"),
+        tool("hole", "Hole", "h", hint: "H", "openorbital.hole", "smallcircle.filled.circle"),
+        tool("presspull", "Press-pull", "q", hint: "Q", "openorbital.press-pull", "arrow.up.and.down"),
         tool("move", "Move", "m", hint: "M", "move", "arrow.up.and.down.and.arrow.left.and.right"),
         tool("measure", "Measure", "i", hint: "I", "ruler-dimension-line", "ruler"),
         tool("material", "Material", "a", hint: "A", "palette", "paintpalette"),
-        tool("line", "Line", "l", hint: "L", "slash", "line.diagonal"),
-        tool("rectangle", "Rectangle", "r", hint: "R", "rectangle-horizontal", "rectangle"),
-        tool("circle", "Circle", "c", hint: "C", "circle", "circle"),
-        tool("dimension", "Dimension", "d", hint: "D", "ruler", "ruler"),
-        tool("trim", "Trim", "t", hint: "T", "scissors", "scissors"),
-        tool("offset", "Offset", "o", hint: "O", "copy", "square.on.square"),
+        tool("line", "Line", "l", hint: "L", "openorbital.line", "line.diagonal"),
+        tool("rectangle", "Rectangle", "r", hint: "R", "openorbital.rectangle", "rectangle"),
+        tool("circle", "Circle", "c", hint: "C", "openorbital.circle", "circle"),
+        tool("dimension", "Dimension", "d", hint: "D", "openorbital.dimension", "ruler"),
+        tool("trim", "Trim", "t", hint: "T", "openorbital.trim", "scissors"),
+        tool("offset", "Offset", "o", hint: "O", "openorbital.offset", "square.on.square"),
         tool("undo", "Undo", "cmd+z", hint: "⌘Z", "undo-2", "arrow.uturn.backward"),
         tool("redo", "Redo", "cmd+y", hint: "⌘Y", "redo-2", "arrow.uturn.forward"),
         tool("repeat", "Repeat", "shift+r", hint: "⇧R", "repeat", "repeat"),
@@ -109,7 +109,7 @@ struct SolidCraftBlockTests {
         let recipe = ShippedSolidCraft.recipe
         #expect(ModuleCatalog.solidCraft?.commands.map(\.id) == recipe.commands.map(\.id))
         for command in recipe.commands {
-            #expect(command.icon.flatMap(IconSet.lucide.icon(named:)) != nil, "\(command.id): no icon \(command.icon ?? "-")")
+            #expect(command.icon.flatMap(IconLibrary.current.icon(named:)) != nil, "\(command.id): no icon \(command.icon ?? "-")")
             if case .action(let action) = command.run {
                 guard case .keystroke(let text, .app(ModuleCatalog.solidCraftApp)) = action else { Issue.record("\(command.id)"); continue }
                 #expect(KeyShortcut(text) != nil, "\(command.id): \(text)")

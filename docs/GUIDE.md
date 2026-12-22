@@ -113,7 +113,8 @@ comes in (1, 2, 3 or 6 keys).
   block in the library changes it on every screen it is on.
 - **Icons**: about 1,860 line icons from Lucide 1.50.0, searchable by name and by other words for the same thing
   (search "home" finds "house"), in categories; or letters instead. No brand logos. Lucide's licence ships whole in the
-  app and shows in **About Open Orbital**. Icon sets from recipes add more, as `<prefix>.<name>`.
+  app and shows in **About Open Orbital**. The app's own 90 CAD icons are there too
+  (`openorbital.<name>`, MIT). Icon sets from recipes add more, as `<prefix>.<name>`.
 - **Save Screen to a File… / Open a Screen File…**: a screen, its side keys and the blocks you built for it, in one
   `.openorbital-layout` file, for another Mac or another app. Opening one shows the review sheet first.
 

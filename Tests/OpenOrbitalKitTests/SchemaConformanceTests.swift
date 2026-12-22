@@ -124,7 +124,12 @@ struct SchemaConformanceTests {
         #expect(files.contains { $0.path.hasSuffix("Resources/Recipes/openorbital.claude.openorbital-recipe") })
         #expect(files.contains { $0.path.hasSuffix("Resources/Languages/nl.core.openorbital-recipe") })
         for file in files {
-            let errors = try Self.schemaErrors(file, schemas)
+            var errors = try Self.schemaErrors(file, schemas)
+            if file.lastPathComponent == "openorbital.cad-icons.openorbital-recipe" {
+                // The app's own icon set has the prefix the schema keeps from everybody else: that, and nothing more.
+                #expect(errors?.count == 1 && errors.map { "\($0)".contains("prefix") } == true, "\(errors.map { "\($0)" } ?? "no schema")")
+                errors = []
+            }
             #expect(errors == [], "\(file.lastPathComponent): \(errors.map { "\($0)" } ?? "no schema")")
         }
     }

@@ -32,7 +32,7 @@ struct RecipeSwitchRegistryTests {
         #expect(registry.modules.map(\.id) == ["claude", "solidcraft"])
         #expect(registry.providers == ["claude", "solidcraft"])
         #expect(registry.switchedOffApps.map(\.module) == ["music"])
-        #expect(registry.allRecipes.count == 6 && registry.isSwitchedOff("openorbital.music"))
+        #expect(registry.allRecipes.count == 7 && registry.isSwitchedOff("openorbital.music"))
         registry.setSwitchedOff(["openorbital.music"])           // no change: nobody is told
         #expect(told == 1)
         registry.setSwitchedOff([])

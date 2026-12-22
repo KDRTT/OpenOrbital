@@ -84,7 +84,7 @@ public enum RecipeValidator {
                                    sensitivePoints: source == .user ? languagePoints(language) : [])
         }
         if kind == "icons" {
-            return ValidatedRecipe(recipe: .icons(try readIcons(top, header: header)), source: source, sensitivePoints: [])
+            return ValidatedRecipe(recipe: .icons(try readIcons(top, header: header, source: source)), source: source, sensitivePoints: [])
         }
         if kind == "device" {
             let (device, points) = try readDevice(top, header: header)

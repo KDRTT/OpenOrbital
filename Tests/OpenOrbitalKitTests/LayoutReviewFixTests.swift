@@ -180,6 +180,6 @@ struct LayoutReviewFixTests {
 
     @Test func builtInRecipesAndFixturesStillPass() throws {
         let builtIn = RecipeRegistry.builtInRecipes()
-        #expect(builtIn.problems.isEmpty && builtIn.recipes.count == 6)
+        #expect(builtIn.problems.isEmpty && builtIn.recipes.count == 7)
     }
 }

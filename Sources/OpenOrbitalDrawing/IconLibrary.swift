@@ -17,7 +17,7 @@ public struct IconLibrary: Sendable {
     public init(builtIn: IconSet = .lucide, sets: [IconSetRecipe] = []) {
         self.builtIn = builtIn
         var taken = Set<String>()
-        self.sets = sets.filter { !IconSetRecipe.reservedPrefixes.contains($0.prefix) && taken.insert($0.prefix).inserted }
+        self.sets = sets.filter { $0.hasUsablePrefix && taken.insert($0.prefix).inserted }
     }
 
     /// The built-in set and the icon sets of the registry in use (`RecipeRegistry.current`), at this moment.
@@ -46,6 +46,9 @@ public struct IconLibrary: Sendable {
     public static func lineIcon(_ icon: IconSetRecipe.Icon, of set: IconSetRecipe) -> LineIcon {
         let paths = icon.paths.enumerated().map { i, path in icon.filled.contains(i) ? "F" + path : path }
         var line = LineIcon(name: set.prefix + "." + icon.name, paths: paths, tags: icon.tags)
+        // The app's own set is drawn directly, as Lucide is: the limit on new pictures per redraw is for added files, and
+        // would show dashed squares for a moment at every change of screen.
+        guard !set.isBuiltIn else { return line }
         var hasher = Hasher()
         hasher.combine(set.id)
         hasher.combine(icon.name)
