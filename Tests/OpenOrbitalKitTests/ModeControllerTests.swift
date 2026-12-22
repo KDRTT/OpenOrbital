@@ -157,6 +157,122 @@ struct ModeControllerTests {
         #expect(controller.state == .running(.official) && reported == 2)
     }
 
+    // MARK: The SpaceMouse goes and comes back
+
+    private func settle(_ done: () -> Bool) async {
+        for _ in 0..<2000 where !done() { try? await Task.sleep(nanoseconds: 1_000_000) }
+    }
+    private func unplug(_ reason: String = "the SpaceMouse Enterprise was unplugged") async {
+        own.isDevicePresent = false
+        own.onFailure?(reason)
+        await settle { controller.state == .running(.official) }
+    }
+
+    @Test(arguments: ["the SpaceMouse Enterprise was unplugged", "the screen stopped answering"])
+    func ownModeComesBackWithTheDevice(_ reason: String) async {
+        controller.returnPause = 0.001
+        await controller.start(.own)
+        await unplug(reason)
+        #expect(controller.waitsForDevice)
+        own.isDevicePresent = true; log.events.removeAll()
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.own) && !controller.waitsForDevice && controller.lastError == nil)
+        #expect(log.events == ["official.stop", "helper.release", "own.start"])
+        // Its other interfaces arrive too: nothing starts twice.
+        log.events.removeAll()
+        await controller.deviceConnected()
+        #expect(log.events.isEmpty)
+    }
+
+    @Test func itWaitsUntilTheScreenIsThere() async {
+        controller.returnPause = 0.001; controller.returnLooks = 1000
+        await controller.start(.own)
+        await unplug()
+        let back = Task { await controller.deviceConnected() }
+        try? await Task.sleep(nanoseconds: 10_000_000)
+        #expect(controller.state == .running(.official))      // the helper is left alone meanwhile
+        own.isDevicePresent = true
+        await back.value
+        #expect(controller.state == .running(.own))
+    }
+
+    @Test func aLaunchWithoutTheDeviceStartsOwnModeWhenItComes() async {
+        controller.returnPause = 0.001
+        own.isDevicePresent = false
+        #expect(await controller.start(.own) == .official)
+        own.isDevicePresent = true
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.own))
+    }
+
+    @Test func theUsersChoiceEndsTheWait() async {
+        controller.returnPause = 0.001
+        // 3DxWare mode chosen while it already runs in own mode's place: from the menu, and from the settings.
+        for choose in [{ @MainActor in _ = await self.controller.switchTo(.official) }, { @MainActor in self.controller.stopWaitingForDevice() }] {
+            own.isDevicePresent = true
+            await controller.switchTo(.own)
+            await unplug()
+            await choose()
+            own.isDevicePresent = true
+            await controller.deviceConnected()
+            #expect(controller.state == .running(.official))
+        }
+        // Handed back on the device's own key: a replug changes nothing.
+        await controller.switchTo(.own)
+        own.onHandBackRequest?()
+        await settle { controller.state == .running(.official) }
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.official))
+        // 3DxWare mode from the start: the same.
+        await controller.start(.official)
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.official))
+    }
+
+    /// The screen's failure is noticed only after some seconds; a quick replug comes first.
+    @Test func aReplugBeforeTheFailureIsNoticedCounts() async {
+        controller.returnPause = 0.001
+        await controller.start(.own)
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.own))
+        log.events.removeAll()
+        own.onFailure?("the screen stopped answering")
+        await settle { log.events.contains("own.start") && controller.state == .running(.own) }
+        #expect(controller.state == .running(.own) && log.events.contains("own.start"))
+    }
+
+    @Test func aDeviceThatKeepsDroppingOutIsLeftAlone() async {
+        controller.returnPause = 0.001; controller.returnLooks = 2
+        var time = Date(timeIntervalSince1970: 0)
+        controller.now = { time }
+        await controller.start(.own)
+        for round in 1...4 {
+            await unplug()
+            own.isDevicePresent = true
+            await controller.deviceConnected()
+            #expect(controller.state == .running(round <= ModeController.maxReturns ? .own : .official))
+        }
+        time += 61
+        await controller.deviceConnected()
+        #expect(controller.state == .running(.own))
+    }
+
+    @Test func nothingComesBackWhileTheAppQuitsOrTheRecipeIsOff() async {
+        controller.returnPause = 0.001
+        await controller.start(.own)
+        own.isAvailable = false
+        own.onFailure?("the SpaceMouse Enterprise recipe was switched off")
+        await settle { controller.state == .running(.official) }
+        #expect(!controller.waitsForDevice)
+        own.isAvailable = true
+        await controller.switchTo(.own)
+        await unplug()
+        await controller.shutdown()
+        own.isDevicePresent = true
+        await controller.deviceConnected()
+        #expect(controller.state == .stopped && !controller.waitsForDevice)
+    }
+
     @Test func keyTwelveOnTheDeviceHandsBackWithoutAnError() async {
         await controller.start(.own); log.events.removeAll()
         own.onHandBackRequest?()

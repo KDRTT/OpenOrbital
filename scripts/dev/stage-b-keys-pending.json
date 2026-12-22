@@ -194,6 +194,8 @@
   "settings.window.tab.devices": "Devices",
   "review.title.openScreens": "Use these screens?",
   "review.title.screensFromAssistant": "Screens from your AI assistant",
+  "review.button.addScreens": "Add Screens",
+  "review.arrival.builtIn": "comes with Open Orbital",
   "review.layoutSet.question": "Use these screens for {app} on {device}?",
   "review.layoutSet.ownReplaces": "The app's own screen: replaces yours",
   "review.layoutSet.ownAdds": "The app's own screen: new",

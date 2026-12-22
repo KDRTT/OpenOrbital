@@ -112,6 +112,9 @@ cp Resources/lucide-icons.json Resources/Lucide-LICENSE.txt LICENSE NOTICE "$APP
 cp -R Resources/Recipes "$APP/Contents/Resources/"
 # The built-in language files (stage C), when the build has any: RecipeRegistry reads Contents/Resources/Languages.
 if [ -d Resources/Languages ]; then cp -R Resources/Languages "$APP/Contents/Resources/"; fi
+# The ready-made screens (ReadyScreens reads Contents/Resources/Screens) and the shortcuts their keys need in SolidCraft.
+cp -R Resources/Screens "$APP/Contents/Resources/"
+cp docs/solidcraft-shortcuts.json "$APP/Contents/Resources/Screens/"
 # The MCP helper (docs/history/DESIGN-mcp.md, 1.1) and the files it serves: the guides, the schemas and the two examples.
 # It reads them from Contents/Resources/MCP and the icon names from Contents/Resources/lucide-icons.json.
 mkdir -p "$APP/Contents/Helpers" "$APP/Contents/Resources/MCP/guides" "$APP/Contents/Resources/MCP/schemas" \

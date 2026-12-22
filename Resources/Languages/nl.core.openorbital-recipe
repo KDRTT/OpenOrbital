@@ -1947,7 +1947,21 @@
     "shortcut.key.right": "Pijl-rechts",
     "shortcut.key.space": "Spatie",
     "shortcut.key.tab": "Tab",
-    "shortcut.key.up": "Pijl-omhoog"
+    "shortcut.key.up": "Pijl-omhoog",
+    "review.arrival.builtIn": "hoort bij Open Orbital",
+    "review.button.addScreens": "Voeg schermen toe",
+    "settings.apps.ready.header": "Schermen voor de modi van {name}",
+    "settings.apps.ready.footer": "Het apparaat volgt de modus als {name} die doorgeeft. Een oudere versie houdt één scherm.",
+    "settings.apps.ready.screens.title": "Kant-en-klare schermen",
+    "settings.apps.ready.screens.button": "Voeg schermen toe…",
+    "settings.apps.ready.screens.detail": {
+      "one": "{count} scherm voor {name} en de modi ervan, alleen waar je er nog geen hebt. Je ziet elke toets voordat het wordt toegevoegd.",
+      "other": "{count} schermen voor {name} en de modi ervan, alleen waar je er nog geen hebt. Je ziet elke toets voordat ze worden toegevoegd."
+    },
+    "settings.apps.ready.shortcuts.title": "Toetscombinaties voor de toetsen",
+    "settings.apps.ready.shortcuts.button": "Bewaar bestand met toetscombinaties…",
+    "settings.apps.ready.shortcuts.detail": "De meeste van deze toetsen doen niets zolang {name} hun toetscombinaties niet heeft. Bewaar het bestand en kies in {name} File › Keyboard Shortcuts › Import. Dat vervangt toetscombinaties die je daar zelf hebt gewijzigd.",
+    "settings.apps.ready.shortcuts.failed": "Kan het bestand niet bewaren: {reason}"
   },
   "checked": {
     "action.axis.rotationX": "2172080f",
@@ -3622,6 +3636,17 @@
     "shortcut.key.right": "168c80cc",
     "shortcut.key.space": "20eac5aa",
     "shortcut.key.tab": "90ddf196",
-    "shortcut.key.up": "db09c92d"
+    "shortcut.key.up": "db09c92d",
+    "review.arrival.builtIn": "e2fe0957",
+    "review.button.addScreens": "5f77fd35",
+    "settings.apps.ready.header": "d35dc4a4",
+    "settings.apps.ready.footer": "8f202628",
+    "settings.apps.ready.screens.title": "15cd8f5e",
+    "settings.apps.ready.screens.button": "45745b41",
+    "settings.apps.ready.screens.detail": "77536fd5",
+    "settings.apps.ready.shortcuts.title": "7760d7d3",
+    "settings.apps.ready.shortcuts.button": "e8c646bf",
+    "settings.apps.ready.shortcuts.detail": "eb840a1b",
+    "settings.apps.ready.shortcuts.failed": "0d5fc124"
   }
 }

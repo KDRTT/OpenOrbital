@@ -28,12 +28,12 @@ The maintainer has not decided these three yet. Each is used the same way everyw
 
 ## Terms
 
-`Avoid` words are errors in the check. A missing term is a warning. `Not in` lists keys (with `*`) where the English word
+`Avoid` words are errors in the check, except in a key `Not in` names in full. A missing term is a warning. `Not in` lists keys (with `*`) where the English word
 means something else or the Dutch sentence does without it.
 
 | English | Dutch | Avoid | Not in | Why |
 |---|---|---|---|---|
-| cap | kap | dop, cap | | Short, and what it looks like. To confirm. |
+| cap | kap | dop, cap | openorbital.solidcraft:command.solidcraft.frame.endcap.label | Short, and what it looks like. To confirm. |
 | recipe | recept | | | Draft. |
 | key | toets | | device.controller.note.actionUnavailable, settings.addDevice.reason.securityKey, *.settingsKey, *.reservedSettingsKey, error.recipe.language.*, *.read.duplicateKey | Draft, macOS. |
 | side key | zijtoets | | | Draft. |
@@ -48,7 +48,7 @@ means something else or the Dutch sentence does without it.
 | app in front | app op de voorgrond | app ervoor, voorste app | | Clearer than the draft "de app ervoor". |
 | screen | scherm | | setup.usage.* | |
 | live block | live blok | | | A block whose texts its app sends; "live" as in "live tegel". |
-| movement, motion | beweging, 'motion' | verplaatsing | | What the cap gives, and what the view does. The field name `motion` of a recipe stays. |
+| movement, motion | beweging, 'motion' | verplaatsing | openorbital.solidcraft:command.solidcraft.motion.study.label | What the cap gives, and what the view does. The field name `motion` of a recipe stays. |
 | block | blok | | | Draft. |
 | tile | tegel | | | |
 | layer | laag, lagen | | | |

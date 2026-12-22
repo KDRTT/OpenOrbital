@@ -80,7 +80,7 @@ enum SettingsSnapshotCommand {
                                   isAppRunning: { defaults.object(forKey: SettingsLink.appRunningKey) as? Bool ?? true })
         let pane = environment["SNAP_PANE"] == "1"
         // The app's window shows "Open a Screen File…" (it hands the file to the review sheet); the pane does not.
-        if !pane { store.screenFileReceiver = { _, _ in } }
+        if !pane { store.screenFileReceiver = { _, _ in }; store.readyScreensReceiver = { _ in } }
         let general = GeneralStore(settings: store, manager: nil, backup: pane ? nil : BackupActionsStandIn(),
                                    startAtLogin: pane ? nil : StartAtLogin(isOn: { true }, set: { $0 }), approvals: nil,
                                    assistants: assistants,

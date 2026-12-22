@@ -2403,18 +2403,38 @@
     "keepTerms": [],
     "screenshots": []
   },
+  "device.solidcraft.notConnected.fix": {
+    "element": "device.drawn",
+    "screen": "ScreenWarning › solidCraftNotConnected",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/ScreenRenderer.swift (solidCraftNotConnected)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "device.solidcraft.notConnected.title": {
+    "element": "device.drawn",
+    "screen": "ScreenWarning › solidCraftNotConnected",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/ScreenRenderer.swift (solidCraftNotConnected)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
   "device.solidcraft.note.notConnected": {
     "element": "device.drawn",
     "screen": "SolidCraftModule › run",
     "function": "unknown",
     "source": "Sources/OpenOrbitalKit/SolidCraftModule.swift (run)",
+    "alsoAt": [
+      "Sources/OpenOrbitalKit/SolidCraftModule.swift (hintNotConnected)"
+    ],
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
-    "screenshots": [],
-    "alsoAt": [
-      "Sources/OpenOrbitalKit/SolidCraftModule.swift (hintNotConnected)"
-    ]
+    "screenshots": []
   },
   "device.solidcraft.note.rotationFree": {
     "element": "device.drawn",
@@ -7860,6 +7880,16 @@
     "keepTerms": [],
     "screenshots": []
   },
+  "menu.general.help": {
+    "element": "unknown",
+    "screen": "StatusMenu › build",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/StatusMenu.swift (build)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
   "menu.general.settings": {
     "element": "unknown",
     "screen": "StatusMenu › build",
@@ -7881,6 +7911,26 @@
     "screenshots": []
   },
   "menu.general.startAtLogin": {
+    "element": "unknown",
+    "screen": "StatusMenu › build",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/StatusMenu.swift (build)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "menu.help.saveReport": {
+    "element": "unknown",
+    "screen": "StatusMenu › build",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/StatusMenu.swift (build)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "menu.help.showLog": {
     "element": "unknown",
     "screen": "StatusMenu › build",
     "function": "unknown",
@@ -8474,6 +8524,78 @@
     "screen": "unknown",
     "function": "Built-in device recipe. Do not translate.",
     "source": "docs/STAGE-B-KEYS.md",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.saveFailed": {
+    "element": "alert",
+    "screen": "Diagnostics › save",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (save)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.window.close": {
+    "element": "swiftui.button",
+    "screen": "DiagnosticReportView › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "buttonAction": "close",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.window.heading": {
+    "element": "swiftui.text",
+    "screen": "DiagnosticReportView › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.window.intro": {
+    "element": "swiftui.text",
+    "screen": "DiagnosticReportView › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.window.privacy": {
+    "element": "swiftui.text",
+    "screen": "DiagnosticReportView › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.window.save": {
+    "element": "swiftui.button",
+    "screen": "DiagnosticReportView › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "buttonAction": "save",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "report.window.title": {
+    "element": "appkit.window-title",
+    "screen": "AppController › showDiagnosticReport",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/AppController.swift (showDiagnosticReport)",
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
@@ -9187,6 +9309,16 @@
     "keepTerms": [],
     "screenshots": []
   },
+  "review.arrival.builtIn": {
+    "element": "unknown",
+    "screen": "unknown",
+    "function": "On the review sheet, row \"File\", after the file name: where it came from.",
+    "source": "scripts/dev/stage-b-keys-pending.json",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
   "review.arrival.dropped": {
     "element": "caption",
     "screen": "unknown",
@@ -9232,6 +9364,16 @@
     "screen": "unknown",
     "function": "Approves the recipe. Default button only when nothing needs attention; enabled 1 s (2 s with a red row) after the sheet appears.",
     "source": "docs/STAGE-B-KEYS.md",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "review.button.addScreens": {
+    "element": "unknown",
+    "screen": "unknown",
+    "function": "Confirms the review sheet for screens that come with the app; it replaces nothing.",
+    "source": "scripts/dev/stage-b-keys-pending.json",
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
@@ -14125,6 +14267,107 @@
     "keepTerms": [],
     "screenshots": []
   },
+  "settings.apps.ready.footer": {
+    "element": "custom-view.note",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {
+      "name": ""
+    },
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.header": {
+    "element": "swiftui.text",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "Section on an app's Overview: ready-made screens for its modes. {name}: the app.",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {
+      "name": ""
+    },
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.screens.button": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "Opens the review sheet with the ready-made screens; nothing changes before Add Screens there.",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.screens.detail": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {
+      "count": "",
+      "name": ""
+    },
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.screens.title": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.shortcuts.button": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "Asks where to save the file SolidCraft imports.",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.shortcuts.detail": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {
+      "name": ""
+    },
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.shortcuts.failed": {
+    "element": "computed-label",
+    "screen": "SettingsStore › saveShortcutsFile",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/SettingsStore.swift (saveShortcutsFile)",
+    "placeholders": {
+      "reason": ""
+    },
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.ready.shortcuts.title": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › readyScreensSection",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (readyScreensSection)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
   "settings.apps.recipesMoved": {
     "element": "unknown",
     "screen": "unknown",
@@ -14316,6 +14559,37 @@
     "screen": "AppRow › body",
     "function": "unknown",
     "source": "Sources/OpenOrbitalSettingsUI/AppsView.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.solidcraft.notConnected.fix": {
+    "element": "swiftui.text",
+    "screen": "SolidCraftWarningCard › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/SolidCraftWarningCard.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.solidcraft.notConnected.title": {
+    "element": "swiftui.text",
+    "screen": "SolidCraftWarningCard › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/SolidCraftWarningCard.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.apps.solidcraft.openSolidCraft": {
+    "element": "swiftui.button",
+    "screen": "SolidCraftWarningCard › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/SolidCraftWarningCard.swift (body)",
+    "buttonAction": "open",
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
@@ -16014,13 +16288,13 @@
     "screen": "DeviceSettingsView › bridgeSection",
     "function": "unknown",
     "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (bridgeSection)",
+    "alsoAt": [
+      "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftCheckRow)"
+    ],
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
-    "screenshots": [],
-    "alsoAt": [
-      "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftCheckRow)"
-    ]
+    "screenshots": []
   },
   "settings.device.bridge.axes": {
     "element": "swiftui.text",
@@ -16047,13 +16321,13 @@
     "screen": "DeviceSettingsView › bridgeText",
     "function": "unknown",
     "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (bridgeText)",
+    "alsoAt": [
+      "Sources/OpenOrbitalSettingsUI/SettingsStore.swift (bridgeConnected)"
+    ],
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
-    "screenshots": [],
-    "alsoAt": [
-      "Sources/OpenOrbitalSettingsUI/SettingsStore.swift (bridgeConnected)"
-    ]
+    "screenshots": []
   },
   "settings.device.bridge.connectedAs": {
     "element": "computed-label",
@@ -16097,6 +16371,26 @@
     "keepTerms": [],
     "screenshots": []
   },
+  "settings.device.bridge.notConnectedBanner": {
+    "element": "custom-view.banner",
+    "screen": "DeviceSettingsView › solidCraftNotConnectedBanner",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftNotConnectedBanner)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.device.bridge.notOpen": {
+    "element": "custom-view.check-row",
+    "screen": "DeviceSettingsView › solidCraftCheckRow",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftCheckRow)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
   "settings.device.bridge.notRunning": {
     "element": "computed-label",
     "screen": "DeviceSettingsView › bridgeText",
@@ -16112,6 +16406,19 @@
     "screen": "DeviceSettingsView › bridgeSection",
     "function": "unknown",
     "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (bridgeSection)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.device.bridge.openNotConnected": {
+    "element": "computed-label",
+    "screen": "DeviceSettingsView › bridgeText",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (bridgeText)",
+    "alsoAt": [
+      "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftCheckRow)"
+    ],
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
@@ -17582,6 +17889,107 @@
     "placeholders": {
       "team": "a 10-character Apple team id"
     },
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.header": {
+    "element": "swiftui.text",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.keyLog.button": {
+    "element": "swiftui.button",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "buttonAction": "showKeyLog",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.keyLog.detail": {
+    "element": "swiftui.text",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.keyLog.title": {
+    "element": "swiftui.text",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.log.button": {
+    "element": "computed-label",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.log.detail": {
+    "element": "computed-label",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.log.title": {
+    "element": "computed-label",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.report.button": {
+    "element": "computed-label",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.report.detail": {
+    "element": "computed-label",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "settings.general.troubleshooting.report.title": {
+    "element": "computed-label",
+    "screen": "TroubleshootingSection › body",
+    "function": "unknown",
+    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
+    "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],
     "screenshots": []
@@ -19518,6 +19926,46 @@
     "keepTerms": [],
     "screenshots": []
   },
+  "setup.solidcraft.notConnected": {
+    "element": "setup-check",
+    "screen": "SetupChecks › solidCraftItem",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "setup.solidcraft.notRunning": {
+    "element": "setup-check",
+    "screen": "SetupChecks › solidCraftItem",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "setup.solidcraft.ok": {
+    "element": "setup-check",
+    "screen": "SetupChecks › solidCraftItem",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
+  "setup.solidcraft.title": {
+    "element": "appkit.window-title",
+    "screen": "SetupChecks › solidCraftItem",
+    "function": "unknown",
+    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
+    "placeholders": {},
+    "doNotTranslate": false,
+    "keepTerms": [],
+    "screenshots": []
+  },
   "setup.usage.age.hours": {
     "element": "computed-label",
     "screen": "SetupChecks › describe",
@@ -19689,333 +20137,6 @@
     "screen": "unknown",
     "function": "See shortcut.key.return.",
     "source": "docs/STAGE-B-KEYS.md",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "device.solidcraft.notConnected.fix": {
-    "element": "device.drawn",
-    "screen": "ScreenWarning › solidCraftNotConnected",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/ScreenRenderer.swift (solidCraftNotConnected)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "device.solidcraft.notConnected.title": {
-    "element": "device.drawn",
-    "screen": "ScreenWarning › solidCraftNotConnected",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/ScreenRenderer.swift (solidCraftNotConnected)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "menu.general.help": {
-    "element": "unknown",
-    "screen": "StatusMenu › build",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/StatusMenu.swift (build)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "menu.help.saveReport": {
-    "element": "unknown",
-    "screen": "StatusMenu › build",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/StatusMenu.swift (build)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "menu.help.showLog": {
-    "element": "unknown",
-    "screen": "StatusMenu › build",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/StatusMenu.swift (build)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.saveFailed": {
-    "element": "alert",
-    "screen": "Diagnostics › save",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (save)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.window.close": {
-    "element": "swiftui.button",
-    "screen": "DiagnosticReportView › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "buttonAction": "close",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.window.heading": {
-    "element": "swiftui.text",
-    "screen": "DiagnosticReportView › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.window.intro": {
-    "element": "swiftui.text",
-    "screen": "DiagnosticReportView › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.window.privacy": {
-    "element": "swiftui.text",
-    "screen": "DiagnosticReportView › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.window.save": {
-    "element": "swiftui.button",
-    "screen": "DiagnosticReportView › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "buttonAction": "save",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "report.window.title": {
-    "element": "appkit.window-title",
-    "screen": "AppController › showDiagnosticReport",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/AppController.swift (showDiagnosticReport)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.apps.solidcraft.notConnected.fix": {
-    "element": "swiftui.text",
-    "screen": "SolidCraftWarningCard › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalSettingsUI/SolidCraftWarningCard.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.apps.solidcraft.notConnected.title": {
-    "element": "swiftui.text",
-    "screen": "SolidCraftWarningCard › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalSettingsUI/SolidCraftWarningCard.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.apps.solidcraft.openSolidCraft": {
-    "element": "swiftui.button",
-    "screen": "SolidCraftWarningCard › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalSettingsUI/SolidCraftWarningCard.swift (body)",
-    "buttonAction": "open",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.device.bridge.notConnectedBanner": {
-    "element": "custom-view.banner",
-    "screen": "DeviceSettingsView › solidCraftNotConnectedBanner",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftNotConnectedBanner)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.device.bridge.notOpen": {
-    "element": "custom-view.check-row",
-    "screen": "DeviceSettingsView › solidCraftCheckRow",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftCheckRow)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.device.bridge.openNotConnected": {
-    "element": "computed-label",
-    "screen": "DeviceSettingsView › bridgeText",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (bridgeText)",
-    "alsoAt": [
-      "Sources/OpenOrbitalSettingsUI/BridgeSettingsSection.swift (solidCraftCheckRow)"
-    ],
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.header": {
-    "element": "swiftui.text",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.keyLog.button": {
-    "element": "swiftui.button",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "buttonAction": "showKeyLog",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.keyLog.detail": {
-    "element": "swiftui.text",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.keyLog.title": {
-    "element": "swiftui.text",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.log.button": {
-    "element": "computed-label",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.log.detail": {
-    "element": "computed-label",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.log.title": {
-    "element": "computed-label",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.report.button": {
-    "element": "computed-label",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.report.detail": {
-    "element": "computed-label",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "settings.general.troubleshooting.report.title": {
-    "element": "computed-label",
-    "screen": "TroubleshootingSection › body",
-    "function": "unknown",
-    "source": "Sources/OpenOrbital/Diagnostics.swift (body)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "setup.solidcraft.notConnected": {
-    "element": "setup-check",
-    "screen": "SetupChecks › solidCraftItem",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "setup.solidcraft.notRunning": {
-    "element": "setup-check",
-    "screen": "SetupChecks › solidCraftItem",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "setup.solidcraft.ok": {
-    "element": "setup-check",
-    "screen": "SetupChecks › solidCraftItem",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
-    "placeholders": {},
-    "doNotTranslate": false,
-    "keepTerms": [],
-    "screenshots": []
-  },
-  "setup.solidcraft.title": {
-    "element": "appkit.window-title",
-    "screen": "SetupChecks › solidCraftItem",
-    "function": "unknown",
-    "source": "Sources/OpenOrbitalKit/SetupChecks.swift (solidCraftItem)",
     "placeholders": {},
     "doNotTranslate": false,
     "keepTerms": [],

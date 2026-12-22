@@ -65,6 +65,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             guard let arrivals = self?.arrivals else { return }
             Task { await arrivals.receiveScreenFile(url, into: scope) }
         }
+        // The screens Open Orbital brings for an app's modes: the same review sheet.
+        store.readyScreensReceiver = { [weak self] app in
+            guard let arrivals = self?.arrivals else { return }
+            Task { await arrivals.receiveReadyScreens(forApp: app) }
+        }
         return store
     }()
     /// The app's folders; nil when Application Support can't be used (then no added recipe loads and none can be added).
@@ -436,7 +441,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         led.setAttentionEnabled(settings.ledAttention)
         assistants.follow()
         let wanted = settings.mode
-        if modes.state != .running(wanted) {
+        if wanted == .official { modes.stopWaitingForDevice() }
+        // Own mode waiting for an unplugged SpaceMouse stays the chosen mode: a try now would fail and save 3DxWare mode.
+        let waits = wanted == .own && modes.waitsForDevice && !own.isDevicePresent
+        if modes.state != .running(wanted), !waits {
             Task { @MainActor in
                 let previous: AppMode? = { if case .running(let mode) = modes.state { return mode }; return nil }()
                 if !(await modes.switchTo(wanted)), let previous { settings.mode = previous }
@@ -483,7 +491,13 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             SettingsLink.postStatusChanged()
         }
         readCadMouseFirmware()
-        devices.onChange = { [weak self] _ in self?.devicesChanged(); self?.refreshCadMouse() }
+        devices.onChange = { [weak self] change in
+            self?.devicesChanged(); self?.refreshCadMouse()
+            // Plugged in again: own mode that ended with the device comes back.
+            if change.kind == .connected, ConnectedDevices.transports([change.identity], added: [:], registry: .shared)[DeviceKind.spaceMouseEnterprise.settingsKey] != nil {
+                Task { @MainActor in await self?.modes.deviceConnected() }
+            }
+        }
         devices.follow(DeviceMonitor.others(in: .shared))
         devices.start()
         solidCraft.onChange = { [weak self] in self?.publishStatus() }

@@ -541,6 +541,27 @@ public final class SettingsStore: ObservableObject {
     /// True when "Open a Screen File…" is shown: in the app (a receiver is set), and not in read-only mode.
     public var canOpenScreenFiles: Bool { screenFileReceiver != nil && !isReadOnly }
 
+    /// Where "Add Screens…" on an app's page goes: the app's `FileArrivals` shows the ready-made screens on the review sheet.
+    /// Nil in the pane, as `screenFileReceiver`.
+    public var readyScreensReceiver: (@MainActor (String) -> Void)?
+
+    /// How many ready-made screens the app's page offers (0: no row).
+    public func readyScreens(forApp app: String) -> Int {
+        guard readyScreensReceiver != nil, !isReadOnly, appRecipe(app) != nil else { return 0 }
+        return ReadyScreens.missing(forApp: app, in: layouts)?.screens.count ?? 0
+    }
+
+    /// Saves the shortcuts file the app needs for its keys where the user chooses. A message when that failed, or nil.
+    public func saveShortcutsFile(forApp app: String) -> String? {
+        guard let source = ReadyScreens.shortcutsFile(forApp: app) else { return nil }
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = source.lastPathComponent
+        panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        do { try Data(contentsOf: source).write(to: url); return nil }
+        catch { return tr("settings.apps.ready.shortcuts.failed", "Could not save the file: {reason}", ["reason": error.localizedDescription]) }
+    }
+
     /// "Open a Screen File…": asks for a file and hands it to the review sheet, aimed at `scope` (its screen and side keys
     /// are what the sheet offers to replace). Nothing here reads the file or changes a setting.
     public func chooseScreenFile(into scope: LayoutScope) {

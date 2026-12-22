@@ -154,9 +154,13 @@ screen says "SolidCraft is not connected" when the cap moves.
   **Keys** › **Mode:**. A mode without its own shows SolidCraft's screen. Keys whose command cannot start now are grey.
   SolidCraft 0.69.2 and older do not report their mode (the nightly builds since 22 December 2026 do): there the device
   keeps SolidCraft's own screen and no key turns grey. Nothing has to be switched on or off for either.
+- **Ready-made screens.** Settings › Devices › the device › Apps › SolidCraft › **Overview** › **Add Screens…** offers a
+  screen for SolidCraft and one for each of its modes, only where you have no screen and no keys of your own. You see every
+  key first; nothing changes before **Add Screens**.
 - **Keys for every mode.** The action list has SolidCraft's surface, sheet metal, weldment, assembly, form, insert, inspect,
   annotate, manage, drawing and render commands. A key sends SolidCraft a keyboard shortcut, and SolidCraft has none for
-  most of these commands. [`solidcraft-shortcuts.json`](solidcraft-shortcuts.json) gives them one: in SolidCraft choose File ›
+  most of these commands. [`solidcraft-shortcuts.json`](solidcraft-shortcuts.json) (also **Save Shortcuts File…** on
+  SolidCraft's Overview) gives them one: in SolidCraft choose File ›
   Keyboard Shortcuts › **Import**. Importing replaces the shortcuts you changed yourself: export yours first, and put them
   into the file's list if you want to keep them. Without the file such a key does nothing.
 
@@ -265,6 +269,10 @@ Navigation Library.
 ## Troubleshooting
 
 - **The 3DxWare helper did not come back**: open `/Applications/3DconnexionHelper.app`, or log out and in.
+- **The SpaceMouse was unplugged in own screen mode**: 3DxWare takes over, and own screen mode comes back by itself a few
+  seconds after you plug it in again (also after the Mac slept, or when you plug it in after the app started). It does not
+  when you chose 3DxWare mode meanwhile, or when the device drops out more than three times in a minute: choose own screen
+  mode in the menu then.
 - **The receiver is "not ready"**: unplug it and plug it in again.
 - **The cap does nothing in SolidCraft**: see [SolidCraft navigation](#solidcraft-navigation), step 1.
 - **Diagnostic report**: **Help › Save Diagnostic Report…** in the menu, or **Save Report…** in Settings › General ›

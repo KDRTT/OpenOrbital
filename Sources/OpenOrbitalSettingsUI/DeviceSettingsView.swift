@@ -159,6 +159,8 @@ public struct DeviceSettingsView: View {
     @State var pickingIcon = false
     @State var libraryFilter = "all"
     @State var fileMessage: String?
+    /// What went wrong saving the shortcuts file (an app's Overview).
+    @State var readyMessage: String?
     /// What the icon picker starts with in its search field (screenshots).
     @State var iconSearch = ""
 

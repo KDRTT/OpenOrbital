@@ -17,6 +17,11 @@ One section per version, newest first. Patch = fixes, minor = new features, majo
 - **SolidCraft's keys work on every keyboard layout.** On a Belgian or French keyboard Undo arrived in SolidCraft as
   Command-W (Close), and Move and Material did nothing or something else: a key was sent by its place on a US keyboard. A
   recipe's keystroke now goes to the place of its letter. Keystrokes you recorded yourself are sent as before.
+- **Ready-made screens for SolidCraft and its modes**: SolidCraft › Overview › **Add Screens…**. An offer, not a default: only
+  where you have nothing yet, and you see every key first. **Save Shortcuts File…** next to it saves the shortcuts.
+- **Own screen mode comes back when the SpaceMouse is plugged in again.** It stayed in 3DxWare mode after an unplug, a sleep
+  that cut the USB power, or a start without the device.
+- The new SolidCraft commands have Dutch labels.
 - With two copies of SolidCraft open, a key goes to the one in front.
 
 ## 0.9.1 — 2026-12-21

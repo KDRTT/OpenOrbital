@@ -262,7 +262,45 @@ extension DeviceSettingsView {
         } header: {
             Text(tr("settings.apps.overview.header", "What {app} uses", ["app": name]))
         }
-        if page.hasScreen { followSections(app) }
+        if page.hasScreen { readyScreensSection(app); followSections(app) }
+    }
+
+    /// The ready-made screens for the app's modes (while some are left to add) and the shortcuts their keys need.
+    @ViewBuilder private func readyScreensSection(_ app: String) -> some View {
+        let name = Apps.name(app), count = store.readyScreens(forApp: app)
+        let hasShortcuts = store.readyScreensReceiver != nil && store.appRecipe(app) != nil && ReadyScreens.shortcutsFile(forApp: app) != nil
+        if count > 0 || hasShortcuts {
+            Section {
+                if count > 0 {
+                    readyRow(title: tr("settings.apps.ready.screens.title", "Ready-made screens"),
+                             detail: trPlural("settings.apps.ready.screens.detail", count: count,
+                                              one: "{count} screen for {name} and its modes, only where you have none yet. You see every key before it is added.",
+                                              other: "{count} screens for {name} and its modes, only where you have none yet. You see every key before they are added.", ["name": name]),
+                             button: tr("settings.apps.ready.screens.button", "Add Screens…")) { store.readyScreensReceiver?(app) }
+                }
+                if hasShortcuts {
+                    readyRow(title: tr("settings.apps.ready.shortcuts.title", "Shortcuts for the keys"),
+                             detail: tr("settings.apps.ready.shortcuts.detail", "Most of these keys do nothing until {name} has their shortcuts. Save the file, then in {name} choose File › Keyboard Shortcuts › Import. That replaces shortcuts you changed there yourself.", ["name": name]),
+                             button: tr("settings.apps.ready.shortcuts.button", "Save Shortcuts File…")) { readyMessage = store.saveShortcutsFile(forApp: app) }
+                }
+                if let readyMessage { Text(readyMessage).font(.callout).foregroundStyle(.orange) }
+            } header: {
+                Text(tr("settings.apps.ready.header", "Screens for {name}'s modes", ["name": name]))
+            } footer: {
+                FormNote(tr("settings.apps.ready.footer", "The device follows the mode with a {name} that reports it. With an older one it stays on {name}'s own screen.", ["name": name]))
+            }
+        }
+    }
+
+    private func readyRow(title: String, detail: String, button: String, action: @escaping () -> Void) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(detail).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            Button(button, action: action).fixedSize()
+        }
     }
 
     /// Today's app page under the Overview: how the device follows the app, a waiting chat, the parts kept on it, and the

@@ -30,6 +30,8 @@ public enum ReviewSource: Hashable, Sendable {
         case finder, dropped, folder
         /// Made in the "Add a Device…" window (stage D); its name is the one the app gives the file.
         case addDevice
+        /// The screens Open Orbital brings itself (`ReadyScreens`): only ones the user has nothing for, so nothing is replaced.
+        case builtIn
     }
 
     /// A file, with its name from the file system.
@@ -377,9 +379,11 @@ struct Builder {
         }
         if source.isProposal { regions.append(.reply(Self.replyField)) }
         let deviceValue: ReviewValue = context.deviceName(device).map { .system(.make($0)) } ?? .file(.quotedIdentifier(device))
+        var ours = false
+        if case .file(_, .builtIn) = source { ours = true }
         let header = (sourceLine.map { [$0] } ?? []) + [[.phrase(ReviewPhrase(.layoutSetQuestion, ["app": appValue(app), "device": deviceValue]))]]
         let buttons = ReviewButtons(buttons: [.init(key: source.isProposal ? .dontReplace : .cancel, role: source.isProposal ? .decline : .cancel),
-                                              .init(key: .replace, role: .confirm)],
+                                              .init(key: ours ? .addScreens : .replace, role: .confirm)],
                                     escape: source.isProposal ? .decline : .cancel, defaultButton: nil,   // screens decide what keys do
                                     confirmDelay: danger.isEmpty ? 1 : 2)
         return RecipeReview(symbol: source.isProposal ? .assistant : .recipe,
@@ -850,6 +854,7 @@ struct Builder {
         case .dropped: .arrivalDropped
         case .folder: .arrivalFolder
         case .addDevice: .arrivalAddDevice
+        case .builtIn: .arrivalBuiltIn
         }
         return ReviewField(label: .fileFile, lines: [[.file(.fileName(name)), .phrase(ReviewPhrase(.fileSeparator)), .phrase(ReviewPhrase(how))]])
     }

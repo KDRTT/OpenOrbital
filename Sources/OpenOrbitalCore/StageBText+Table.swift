@@ -412,6 +412,8 @@ extension StageBText {
         "review.adds.translationShown": "Shows {text} instead of {original}",
         "review.adds.translations": "Translations",
         "review.arrival.addDevice": "made with Add a Device",
+        "review.arrival.builtIn": "comes with Open Orbital",
+        "review.button.addScreens": "Add Screens",
         "review.details.addedOn": "Added on {date}",
         "review.diff.also": "Also",
         "review.diff.appChanged": "The app: was {old}, now {new}",

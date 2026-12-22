@@ -89,6 +89,15 @@ public final class FileArrivals {
         }
     }
 
+    /// "Add Screens…" on an app's page: the screens Open Orbital brings that the user has nothing for yet, through the same
+    /// validator and sheet as a file. What is left to add is worked out here, when the sheet's turn comes.
+    public func receiveReadyScreens(forApp app: String) async {
+        await serially {
+            guard let set = ReadyScreens.missing(forApp: app, in: self.settings.layouts), let data = try? set.encoded() else { return }
+            await self.handle(data, name: "\(set.name).\(LayoutFile.fileExtension)", kind: .layout, arrival: .builtIn, queue: nil)
+        }
+    }
+
     /// "Review…" on a file waiting in the Recipes folder: read from the app's own folder, through `SafeFolder`.
     public func reviewWaiting(_ name: String) async {
         let folder = approvals.folders.recipes

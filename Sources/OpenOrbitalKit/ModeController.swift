@@ -4,6 +4,7 @@ import OpenOrbitalCore
 /// Switches between the two routes and guarantees the device is handed back to 3DxWare when it matters:
 /// - leaving own mode always restarts 3DconnexionHelper (verified);
 /// - if own mode cannot start or fails later, we fall back to the official route;
+/// - own mode that ended because the SpaceMouse went away comes back when it is connected again (`deviceConnected`);
 /// - quitting while in own mode hands the device back first, also when the quit comes in the middle of a switch;
 /// - after a crash the hand-back guard's flag makes the next launch start 3DconnexionHelper again (`HandBackGuard`).
 @MainActor
@@ -35,6 +36,23 @@ public final class ModeController {
     /// `shutdown` finished: the app may end.
     private var hasShutDown = false
 
+    /// Own mode is the chosen mode but does not run: the SpaceMouse was unplugged (or stopped answering), or was not there
+    /// when the app started. It starts again when the SpaceMouse is connected. Any switch the user makes ends the wait.
+    public private(set) var waitsForDevice = false
+    /// The SpaceMouse was connected again while own mode still counted as running: a lost screen is noticed only after some
+    /// seconds of failed writes, and a quick replug comes before that.
+    private var reconnectedWhileRunning = false
+    private var returning = false
+    /// When own mode came back by itself, lately: a device that keeps dropping out must not make 3DconnexionHelper quit and
+    /// start for ever.
+    private var returns: [Date] = []
+    static let maxReturns = 3
+    static let returnsWindow: TimeInterval = 60
+    /// The pause between looks at a device that was just connected (its interfaces come one by one), and how often to look.
+    var returnPause: TimeInterval = 1
+    var returnLooks = 15
+    var now: () -> Date = { Date() }
+
     /// How long `shutdown` waits for a switch in progress (own mode's start retries the device for up to 5 s).
     public var shutdownWait: TimeInterval = 10
 
@@ -59,9 +77,36 @@ public final class ModeController {
         // the switch gives 3DxWare its helper back first, under `busy` like every other step (`startOfficial`, also when own
         // mode can't start and falls back). Own mode that starts would quit it again, so it keeps the flag.
         await switchTo(mode)
+        if mode == .own, state != .running(.own), own.isAvailable, !shuttingDown { waitsForDevice = true }
         if case let .running(running) = state { return running }
         return nil
     }
+
+    /// The SpaceMouse Enterprise was connected (called for each of its interfaces). Own mode that waits for it starts again,
+    /// once the device is really there.
+    public func deviceConnected() async {
+        if state == .running(.own), !waitsForDevice { reconnectedWhileRunning = true; return }
+        guard waitsForDevice, !returning else { return }
+        returning = true
+        defer { returning = false }
+        for _ in 0..<returnLooks {
+            try? await Task.sleep(nanoseconds: UInt64(returnPause * 1_000_000_000))
+            guard waitsForDevice, !shuttingDown else { return }         // the user chose a mode meanwhile, or the app quits
+            guard !busy, own.isDevicePresent else { continue }
+            returns.removeAll { now().timeIntervalSince($0) > Self.returnsWindow }
+            guard returns.count < Self.maxReturns else {
+                AppLog.log(.mode, "the SpaceMouse keeps dropping out: own mode stays off until it is connected again later")
+                return
+            }
+            returns.append(now())
+            AppLog.log(.mode, "the SpaceMouse is back: own mode starts again")
+            if !(await switchTo(.own)), own.isAvailable, !shuttingDown { waitsForDevice = true }
+            return
+        }
+    }
+
+    /// The user chose 3DxWare mode while it already ran in own mode's place.
+    public func stopWaitingForDevice() { waitsForDevice = false }
 
     /// True when `mode` is running afterwards. A failed own mode falls back to the official route and returns false.
     @discardableResult
@@ -69,7 +114,9 @@ public final class ModeController {
         guard !busy, !shuttingDown else { return false }
         busy = true
         defer { busy = false }
+        waitsForDevice = false
         if state == .running(mode) { return true }
+        reconnectedWhileRunning = false
 
         let previous = state
         AppLog.log(.mode, "switching to \(mode.rawValue) (was \(Self.describe(previous)))")
@@ -141,6 +188,7 @@ public final class ModeController {
 
     private func performShutdown() async {
         shuttingDown = true
+        waitsForDevice = false
         // A switch to own mode still retrying the device gives up at once (`OwnRoute.stop` bumps its generation; safe when
         // own mode is not running).
         if busy { own.stop() }
@@ -218,7 +266,11 @@ public final class ModeController {
         guard state == .running(mode), !shuttingDown else { return }
         AppLog.log(.error, "\(mode.rawValue) mode failed: \(message)")
         lastError = message
-        if mode == .own { Task { @MainActor in await self.fallBackFromOwn(message) } }
+        if mode == .own {
+            // Before the hand-back, which takes a moment: a device that is connected again meanwhile is not missed.
+            if !busy, own.isAvailable { waitsForDevice = true }
+            Task { @MainActor in await self.fallBackFromOwn(message) }
+        }
         else { onChange?() }
     }
 
@@ -231,8 +283,12 @@ public final class ModeController {
         state = ok ? .running(.official) : .stopped
         lastError = tr("error.mode.ownStopped", "Own mode stopped ({reason}); back to 3DxWare.", ["reason": message])
         AppLog.log(.mode, "own mode stopped, fell back: now \(Self.describe(state))")
-        if !own.isAvailable { onOwnModeUnavailable?() }
+        if !own.isAvailable { waitsForDevice = false; onOwnModeUnavailable?() }
         onChange?()
+        if reconnectedWhileRunning {
+            reconnectedWhileRunning = false
+            Task { @MainActor in await self.deviceConnected() }
+        }
     }
 
     /// "own", "official" or "stopped", for the log.

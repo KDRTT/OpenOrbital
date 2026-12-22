@@ -1,0 +1,2118 @@
+{
+ "format": "openorbital.layout",
+ "version": 2,
+ "name": "SolidCraft",
+ "app": "io.tangencylabs.solidcraft",
+ "device": "spaceMouseEnterprise",
+ "screens": [
+  {
+   "blocks": [
+    {
+     "kind": "solidcraft.views",
+     "keys": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "kind": "solidcraft.modelTools",
+     "keys": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.sketch.new"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.presspull"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.move"
+     }
+    },
+    {
+     "kind": "solidcraft.edit",
+     "keys": [
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "sketch",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.line"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.rectangle"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.circle"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.sketch.arc"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.trim"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.offset"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.sketch.mirror"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.sketch.project"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.sketch.construction"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.sketch.finish"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "sheetmetal",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.sketch.new"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.sheet.flange"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.sheet.path"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.sheet.hem"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.sheet.fold"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.sheet.jog"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.sheet.unfold"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.sheet.refold"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.sheet.flat"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.sheet.dxf"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.sheet.rules"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.undo"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "assemble",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.assemble.start"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.component.new"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.component.insert"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.joint"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.joint.asbuilt"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.joint.rigid"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.part.move"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.part.ground"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.joint.drive"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.motion.study"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.component.bodies"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.undo"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "inspect",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.measure"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.inspect.section"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.inspect.interference"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.inspect.mass"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.component.properties"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.inspect.draft"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.inspect.thickness"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.inspect.overhang"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.inspect.zebra"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.inspect.curvature"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.view.fit"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "surface",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.sketch.new"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.surface.extrude"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.surface.revolve"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.surface.sweep"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.surface.loft"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.surface.patch"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.surface.trim"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.surface.extend"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.surface.stitch"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.surface.offset"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.surface.thicken"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.undo"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "weldments",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.sketch.new"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.frame.member"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.frame.trim"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.frame.plate"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.frame.endcap"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.frame.gusset"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.weld"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.frame.endplate"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.frame.rotate"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.manage.parameters"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.view.iso"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.undo"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "form",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.form.surface"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.form.pipe"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.form.edge"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.form.point"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.form.weld"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.form.unweld"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.form.symmetric"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.form.check"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.form.cancel"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.form.finish"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "insert",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.insert.parts"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.insert.fastener"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.insert.gear"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.component.insert"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.insert.step"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.insert.mesh"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.insert.canvas"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.insert.decal"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.insert.dxf"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.insert.svg"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.insert.links"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.undo"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "annotate",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.annotate.plane"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.annotate.gdt"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.annotate.datum"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.annotate.brush"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.view.front"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.view.top"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.view.iso"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.annotate.cancel"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.annotate.finish"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "manage",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.manage.parameters"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.manage.graph"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.manage.table"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.manage.configure"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.manage.material"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.sheet.rules"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.manage.plastic"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.manage.units"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.manage.compute"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.save"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "view",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.view.front"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.view.top"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.view.right"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.view.iso"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.view.fit"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.rotationlock"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.view.savenamed"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.view.restore"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.view.grid"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.hide"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.isolate"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.showall"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "assemblemode",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.joint"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.joint.asbuilt"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.joint.rigid"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.joint.constrain"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.part.align"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.part.move"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.part.ground"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.joint.drive"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.explode"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.assemble.cancel"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.assemble.finish"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "drawing",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.drawing.base"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.drawing.section"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.drawing.detail"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.drawing.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.drawing.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.drawing.partslist"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.drawing.balloon"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.drawing.update"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.drawing.check"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.drawing.export"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "render",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.render.start"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.render.stop"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.render.view"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.render.export"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.render.copy"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.material"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.render.frame"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.view.iso"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.view.fit"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.save"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "drawinglayout",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.drawing.base"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.drawing.section"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.drawing.detail"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.drawing.break"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.drawing.pictorial"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.drawing.image"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.drawing.sketch"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.drawing.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.drawing.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.drawing.export"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "drawingannotate",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.drawing.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.drawing.modeldims"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.drawing.gdt"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.drawing.datum"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.drawing.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.drawing.centremark"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.drawing.balloon"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.drawing.update"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.drawing.check"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.save"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "drawingparts",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.drawing.partslist"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.drawing.balloon"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.drawing.renumber"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.drawing.bom"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.drawing.revtable"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.drawing.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.drawing.base"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.drawing.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.drawing.update"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.drawing.export"
+     }
+    }
+   ],
+   "keys": {}
+  },
+  {
+   "context": "drawingreview",
+   "blocks": [
+    {
+     "kind": "action",
+     "keys": [
+      1
+     ],
+     "actions": {
+      "1": "command:solidcraft.drawing.update"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      2
+     ],
+     "actions": {
+      "2": "command:solidcraft.drawing.check"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      3
+     ],
+     "actions": {
+      "3": "command:solidcraft.drawing.replace"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      4
+     ],
+     "actions": {
+      "4": "command:solidcraft.drawing.revision"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      5
+     ],
+     "actions": {
+      "5": "command:solidcraft.drawing.revtag"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      6
+     ],
+     "actions": {
+      "6": "command:solidcraft.drawing.note"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      7
+     ],
+     "actions": {
+      "7": "command:solidcraft.drawing.dimension"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      8
+     ],
+     "actions": {
+      "8": "command:solidcraft.drawing.print"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      9
+     ],
+     "actions": {
+      "9": "command:solidcraft.drawing.export"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      10
+     ],
+     "actions": {
+      "10": "command:solidcraft.undo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      11
+     ],
+     "actions": {
+      "11": "command:solidcraft.redo"
+     }
+    },
+    {
+     "kind": "action",
+     "keys": [
+      12
+     ],
+     "actions": {
+      "12": "command:solidcraft.save"
+     }
+    }
+   ],
+   "keys": {}
+  }
+ ],
+ "builtBlocks": []
+}

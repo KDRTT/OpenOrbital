@@ -79,6 +79,8 @@ def main():
                     notes.append(("warn", "ends differently"))
                 bare_source, bare = (re.sub(r"\{\w+\}", "§", s).lower() for s in (source, form))
                 for names, words, avoid, skip in terms:
+                    if name in skip:   # named in full: the word is another product's here (SolidCraft's End Cap)
+                        continue
                     for word in avoid:
                         if re.search(rf"\b{re.escape(word.lower())}\b", bare):
                             notes.append(("ERROR", f"uses '{word}': the glossary says {' / '.join(words)}"))

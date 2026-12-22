@@ -343,6 +343,9 @@ public enum ReviewKey: String, CaseIterable, Hashable, Sendable {
     case layoutLinkNow = "review.layout.linkNow"
     // Not in the table yet (2026-12-20): a version 2 screen file, all the screens of one app on one sheet.
     case titleOpenScreens = "review.title.openScreens"
+    // The screens Open Orbital brings itself (2026-12-22).
+    case addScreens = "review.button.addScreens"
+    case arrivalBuiltIn = "review.arrival.builtIn"
     case titleScreensFromAssistant = "review.title.screensFromAssistant"
     case layoutSetQuestion = "review.layoutSet.question"
     case layoutSetOwnReplaces = "review.layoutSet.ownReplaces"
