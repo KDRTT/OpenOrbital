@@ -78,6 +78,7 @@ struct ScreenKeysControllerTests {
         let c = make()
         c.start()
         c.frontmostChanged(bundleID: "com.example.app", pid: 7)
+        press(c, 103)
         #expect(c.screenState.page == "claude" && c.displayFocus == .layer("claude"))
         press(c, 103)                                              // V1 again: the screen follows the apps
         #expect(c.displayFocus == .app(HelperConfiguration.default.targetBundleID))     // from the layer's own app on

@@ -242,7 +242,6 @@ struct SettingsAgreementTests {
         c.pinned = LayoutStore.pinned(in: defaults, device: "spaceMouseEnterprise")
         c.focusSettings = FocusSettings.load(from: defaults, device: "spaceMouseEnterprise")
         c.frontmostChanged(bundleID: Self.xcode, pid: 7)
-        c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))   // V1: leave the layer, follow the apps
         #expect(c.screenState.layout?.id == Self.xcode && c.keysApp == Self.xcode)
         c.handle(.key(code: 13, down: true)); c.handle(.key(code: 0, down: false))    // display key 1
         #expect(spy.sent.last?.0 == "cmd+b" && spy.sent.last?.1 == 7)

@@ -345,6 +345,8 @@ struct AddedDevicesTests {
         env.driver.start()
         env.inputs.report([1, 100]); env.inputs.report([0, 100])
         #expect(env.controller.isLocked && battery == ["exampleSixKeys 50", "exampleSixKeys 50"])
+        #expect(env.controller.shownLayer == nil)
+        env.inputs.report([2, 100]); env.inputs.report([0, 100])                              // V1: its screen
         #expect(env.controller.shownLayer == "claude")
         env.inputs.report([2, 100])                                                           // V1 again: leave its screen
         #expect(env.controller.shownLayer == nil)

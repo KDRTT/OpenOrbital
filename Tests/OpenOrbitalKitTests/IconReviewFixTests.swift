@@ -91,7 +91,6 @@ struct IconReviewFixTests {
                 let spy = DefaultFocusTests.Spy(), c = DefaultFocusTests().make(spy)
                 c.picturesPerFrame = limit
                 c.frontmostChanged(bundleID: "com.apple.finder", pid: 5)
-                c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))    // V1: the screen follows the apps
                 c.layouts = [Layout(id: "pages", name: "Pages", device: "spaceMouseEnterprise", app: "com.apple.iWork.Pages",
                                     blocks: Self.screen("heavy").layout?.blocks ?? [])]
                 c.frontmostChanged(bundleID: "com.apple.iWork.Pages", pid: 5)

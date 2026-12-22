@@ -134,7 +134,6 @@ struct RecipeSwitchControllerTests {
         c.layouts = [own]
         c.start()
         c.frontmostChanged(bundleID: "com.example.app", pid: 7)
-        press(c, 103)                                   // leave the V1 layer: the app's layout shows
         #expect(c.screenState.layout?.id == "com.example.app")
         #expect(c.screenState.unavailable == ["music": "Music", "solidcraft": "SolidCraft"])
         let key5 = EnterpriseKeyCodes.display.first { $0.key == 5 }!.code

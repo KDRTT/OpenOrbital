@@ -58,6 +58,9 @@ The app draws the whole 640×150 display of the SpaceMouse Enterprise and reads 
 
 ### Which screen is shown
 
+When own screen mode starts, the screen follows the apps. Until an app with a screen comes to the front it shows your Any
+Application screen, or else V1's.
+
 V1 and V2 show their screen over every app, and it stays until you leave it. Press the key of the screen that is shown
 to leave it: the screen then follows the apps, starting from the screen it showed.
 
@@ -146,8 +149,11 @@ screen says "SolidCraft is not connected" when the cap moves.
   reading is disconnected.
 - **Also for older versions of SolidCraft** keeps the port open. A SolidCraft that connects over the motion stream's
   socket does not need it; turn it off then.
-- If your SolidCraft is a build that reports its mode (sketch, Sheet Metal, a drawing …), the device can follow it and
-  draws keys grey whose command cannot start now. Without that, nothing changes.
+- **A screen per mode.** A SolidCraft that reports its mode (sketch, Sheet Metal, a drawing …) makes the device follow it:
+  give a mode its own screen or side keys under Settings › Devices › the device › Apps › SolidCraft › **Screen** or
+  **Keys** › **Mode:**. A mode without its own shows SolidCraft's screen. Keys whose command cannot start now are grey.
+  SolidCraft 0.69.2 and older do not report their mode (the nightly builds since 22 December 2026 do): there the device
+  keeps SolidCraft's own screen and no key turns grey. Nothing has to be switched on or off for either.
 
 ## The motion stream, for other apps
 

@@ -101,7 +101,6 @@ struct BuiltBlockRenderTests {
         var save = Self.build; save.action = .keystroke("cmd+s", .frontApp)
         controller.layouts = [Layout(id: "com.example.cad", name: "CAD", device: "spaceMouseEnterprise", app: "com.example.cad",
                                      blocks: [Block.built(save, keys: [1, 2])])]
-        controller.handle(.key(code: 103, down: true)); controller.handle(.key(code: 0, down: false))   // V1: leave the layer
         #expect(controller.screenState.layout?.id == "com.example.cad")
         controller.handle(.key(code: 14, down: true))                        // display key 2: part of the block
         #expect(spy.sent.count == 1 && spy.sent[0].0 == "cmd+s" && spy.sent[0].1 == 99)

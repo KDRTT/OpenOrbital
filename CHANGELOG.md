@@ -3,6 +3,16 @@
 One section per version, newest first. Patch = fixes, minor = new features, major = breaking changes
 (see `docs/RELEASE.md`). Work that is built but not released sits under **Unreleased**.
 
+## Unreleased
+
+- **The screen follows the apps from the start.** Own screen mode started with the Claude screen (V1's) on top of every app,
+  so the device stayed on Claude until V1 was pressed. Now an app with a screen switches the device at once, as the guide
+  says. V1, V2 and V3 still put their screen on top until you leave it. Reported by a user.
+- **Every SolidCraft mode in the Mode: menu**: Surface, Weldments, Form, Insert, Annotate, Manage, View, Assemble Mode,
+  Drawing and Render, next to Model, Sketch, Sheet Metal, Assemble and Inspect. The device follows the mode with a SolidCraft
+  that reports it (its change #32045: nightly builds since 22 December 2026, not 0.69.2 and older). With an older SolidCraft
+  everything works as before.
+
 ## 0.9.1 — 2026-12-21
 
 Help when something doesn't work, prompted by the first outside question: the cap did nothing in SolidCraft.

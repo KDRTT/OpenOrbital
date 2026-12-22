@@ -20,21 +20,23 @@ struct ModePickerTests {
         return layouts
     }
 
+    static let solidModes = ["model", "sketch", "sheetmetal", "assemble", "inspect", "surface", "weldments", "form", "insert", "annotate", "manage", "view", "assemblemode", "drawing", "render"]
+
     @Test func theModesOfAnAppAreItsRecipesThenTheStoredOnes() {
         var layouts = model()
         #expect(layouts.offeredModes(forApp: Self.xcode).isEmpty)                      // no recipe list, none stored: none
-        #expect(layouts.offeredModes(forApp: Self.solid) == ["model", "sketch", "sheetmetal", "assemble", "inspect"])
-        let r1 = layouts.addMode("weldments", forApp: Self.solid)
+        #expect(layouts.offeredModes(forApp: Self.solid) == Self.solidModes)
+        let r1 = layouts.addMode("drawingparts", forApp: Self.solid)
         #expect(r1 != nil)
         let r2 = layouts.addMode("draft", forApp: Self.xcode)
         #expect(r2 != nil)
-        #expect(layouts.offeredModes(forApp: Self.solid) == ["model", "sketch", "sheetmetal", "assemble", "inspect", "weldments"])
+        #expect(layouts.offeredModes(forApp: Self.solid) == Self.solidModes + ["drawingparts"])
         #expect(layouts.offeredModes(forApp: Self.xcode) == ["draft"])                  // stored only
         let r3 = layouts.addMode("sketch", forApp: Self.solid)
         #expect(r3 != nil)                   // a recipe's mode is not listed twice
         #expect(layouts.offeredModes(forApp: Self.solid).filter { $0 == "sketch" }.count == 1)
         #expect(AppModes.label("sheetmetal", forApp: Self.solid) == "Sheet Metal")
-        #expect(AppModes.label("weldments", forApp: Self.solid) == "weldments")        // no label: the id as stored
+        #expect(AppModes.label("drawingparts", forApp: Self.solid) == "drawingparts")     // no label: the id as stored
     }
 
     @Test func choosingAModeEditsTheModesLayoutAndLeavesTheAppsAlone() throws {

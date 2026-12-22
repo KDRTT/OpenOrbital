@@ -207,6 +207,7 @@ struct DefaultFocusTests {
 
     @Test func theScreenStaysOnTheChosenScreenWhateverComesToTheFront() {
         let spy = Spy(), c = make(spy)
+        c.setLayer("claude")
         for app in [Self.claude, Self.music, "com.apple.finder", Self.solidCraft] {
             c.frontmostChanged(bundleID: app, pid: 5)
             #expect(c.screenState.page == "claude" && c.screenState.layout == nil, "\(app)")
@@ -281,18 +282,50 @@ struct FollowingAppsTests {
     @Test func pressingTheShownScreensKeyLeavesTheLayerAndKeepsTheScreen() {
         let spy = Spy(), c = make(spy)
         front(c, Self.finder)
-        press(c, Self.v1)                                                    // the Claude screen is shown: leave it
+        #expect(c.displayFocus == .anyApp && c.screenState.page == "claude") // at the start: what V1 shows, but no layer
+        press(c, Self.v1)                                                    // pick the Claude screen as a layer
+        #expect(c.displayFocus == .layer("claude"))
+        press(c, Self.v1)                                                    // it is shown: leave it
         #expect(c.displayFocus == .app(Self.claude) && c.screenState.page == "claude")
         #expect(c.screenState.note == "Screen follows the apps")
         press(c, Self.v1)                                                    // and pick it again as a layer
         #expect(c.displayFocus == .layer("claude"))
     }
 
+    /// Reported by a user after 0.9.1: the display started on the Claude screen as a layer, so no app switched it until V1 was
+    /// pressed. It follows the apps from the first moment, without a key press.
+    @Test func theScreenFollowsTheAppsFromTheStart() {
+        let spy = Spy(), c = make(spy)
+        c.layouts = [Self.pagesLayout]
+        c.start()
+        defer { c.stop() }
+        #expect(c.shownLayer == nil && c.screenState.page == "claude")       // nothing in front yet: what V1 shows
+        front(c, Self.finder)
+        #expect(c.screenState.page == "claude" && c.screenState.layout == nil)
+        front(c, Self.pages)
+        #expect(c.screenState.layout == Self.pagesLayout && c.displayFocus == .app(Self.pages))
+        front(c, Self.music)
+        #expect(c.screenState.page == "music" && c.screenState.layout == nil)
+        // The settings are applied again on every change: still no layer.
+        c.screenKeys = ScreenKeys(chosen: ["V1": "music", "V2": "claude"])
+        front(c, Self.pages)
+        #expect(c.shownLayer == nil && c.screenState.layout == Self.pagesLayout)
+    }
+
+    @Test func beforeAnAppWithAScreenComesTheStartScreenIsAnyApplicationsElseTheFirstVKeys() {
+        let spy = Spy(), c = make(spy)
+        c.screenKeys = ScreenKeys(chosen: ["V1": "music"])
+        front(c, Self.finder)
+        #expect(c.screenState.page == "music" && c.screenState.layout == nil && c.shownLayer == nil)
+        let any = Layout(id: "any", name: "Any Application", device: "spaceMouseEnterprise", blocks: [.action(.nothing, key: 6)])
+        c.layouts = [any]
+        #expect(c.screenState.layout == any && c.displayFocus == .anyApp)
+    }
+
     @Test func magneticAppsSwitchTheScreenAndIgnoredAppsKeepIt() {
         let spy = Spy(), c = make(spy)
         c.layouts = [Self.pagesLayout]
         front(c, Self.claude)
-        press(c, Self.v1)
         front(c, Self.music)
         #expect(c.screenState.page == "music" && c.displayFocus == .app(Self.music))
         front(c, Self.finder)                                                // ignored: the Music screen stays
@@ -315,7 +348,6 @@ struct FollowingAppsTests {
         let spy = Spy(), c = make(spy)
         c.focusSettings = FocusSettings(apps: [Self.music: AppFocus(behaviour: .onRequest)])
         front(c, Self.claude)
-        press(c, Self.v1)
         front(c, Self.music)
         #expect(c.screenState.page == "claude")                               // does not switch by itself
         #expect(c.toggleLock())                                              // chosen with the Lock
@@ -332,7 +364,6 @@ struct FollowingAppsTests {
         pages.keys = ["menu": .keystroke("cmd+p", .frontApp)]
         c.layouts = [pages]
         front(c, Self.pages)
-        press(c, Self.v1)
         #expect(c.screenState.layout == pages)
         #expect(c.toggleLock())
         front(c, Self.claude)
@@ -345,7 +376,6 @@ struct FollowingAppsTests {
         let spy = Spy(), c = make(spy)
         c.focusSettings = FocusSettings(lockParts: [.cap])
         front(c, Self.claude)
-        press(c, Self.v1)
         #expect(c.toggleLock())
         front(c, Self.music)
         #expect(c.capApp == Self.claude)                                     // the cap stays on Claude
@@ -386,7 +416,6 @@ struct FollowingAppsTests {
     @Test func aLockedMacStillGetsNothingWhileTheScreenFollowsApps() {
         let spy = Spy(), c = make(spy)
         front(c, Self.claude)
-        press(c, Self.v1)
         c.macLocked = true
         press(c, Self.v2)
         front(c, Self.music)

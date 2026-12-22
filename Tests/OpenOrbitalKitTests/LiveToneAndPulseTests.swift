@@ -230,7 +230,6 @@ struct PulseBeatTests {
         c.start()
         defer { c.stop() }
         c.frontmostChanged(bundleID: "com.apple.finder", pid: 5)
-        c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))         // V1: the screen follows the apps
         c.layouts = [Layout(id: "com.example.robotarm", name: "Arm", device: "spaceMouseEnterprise", app: "com.example.robotarm", blocks: blocks)]
         c.frontmostChanged(bundleID: "com.example.robotarm", pid: 6)
         c.redrawIfNeeded()

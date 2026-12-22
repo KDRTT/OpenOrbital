@@ -55,11 +55,11 @@ struct StatusMenuTests {
         // Help: the diagnostic report and the log.
         #expect(item(menu, "Help")!.children.map(\.title) == ["Save Diagnostic Report…", "Show Log in Finder"])
         #expect(item(menu, "Help")!.children.map(\.action) == [.saveDiagnosticReport, .showLog])
-        // Screen: follows the apps, then each V key's screen with its key; V1's screen is shown at the start.
+        // Screen: follows the apps, then each V key's screen with its key; at the start the screen follows the apps.
         let screen = item(menu, "Screen")!.children
         #expect(screen.map(\.title) == ["Follows the Apps", "Claude", "Music"])
         #expect(screen.map(\.trailing) == [nil, "V1", "V2"])
-        #expect(screen.map(\.checked) == [false, true, false])
+        #expect(screen.map(\.checked) == [true, false, false])
         #expect(screen.map(\.action) == [.followApps, .showScreen(key: "V1"), .showScreen(key: "V2")])
         // Mode.
         #expect(item(menu, "Mode")!.children.map(\.title) == ["Own Screen", "3DxWare"])
@@ -159,6 +159,8 @@ struct StatusMenuTests {
 
     @Test func theScreenFollowsTheAppsOrAReassignedKey() {
         let c = controller()
+        #expect(item(StatusMenu.build(input(controller: c)), "Screen")!.children.map(\.checked) == [true, false, false])
+        c.chooseScreen(key: "V1")
         // Follows the Apps does what pressing V1 on the shown Claude screen does.
         let menu = StatusMenu.build(input(controller: c))
         #expect(item(menu, "Screen")!.children.map(\.checked) == [false, true, false])

@@ -28,7 +28,6 @@ struct ContextControllerTests {
         c.layouts = [Self.pagesOwn]
         c.contextLayouts = [Self.sketch, Self.sheetmetal, Self.design]
         front(c, Self.finder)
-        press(c, 103)                                                        // V1 again: the screen follows the apps
         return c
     }
     func press(_ c: StandaloneController, _ code: Int) { c.handle(.key(code: code, down: true)); c.handle(.key(code: 0, down: false)) }
@@ -166,7 +165,6 @@ struct ContextControllerTests {
         let spy = Spy(), c = DefaultFocusTests().make(spy)
         c.layouts = [Self.pagesOwn]
         front(c, Self.finder)
-        press(c, 103)
         front(c, Self.pages)
         let shown = c.screenState, focus = c.displayFocus
         #expect(c.setContext(["sketch", "design"], forApp: Self.pages))
@@ -182,9 +180,8 @@ struct ContextControllerTests {
         c.layouts = [any]
         c.contextLayouts = [Self.sketch]
         front(c, Self.finder)
-        press(c, 103)
         front(c, Self.pages)                                                 // no screen of its own: ignored
-        #expect(c.screenState.layout == nil && c.displayFocus == .app(Self.claude))
+        #expect(c.screenState.layout == any && c.displayFocus == .anyApp)
         c.setContext(["sketch"], forApp: Self.pages)                         // now it has one: magnetic
         #expect(c.screenState.layout == Self.sketch && c.displayFocus == .app(Self.pages))
         c.setContext([], forApp: Self.pages)                                 // the context's screen goes: Any Application's

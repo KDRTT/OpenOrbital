@@ -280,7 +280,6 @@ struct RecipeModuleTests {
         var layout = Self.any([Block(kind: "lights.switch", keys: [1, 2]), .action(.command("robotarm.grip"), key: 3)])
         layout.app = "com.example.other"; layout.id = "com.example.other"
         c.layouts = [layout]
-        c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))   // leave the V1 layer: the app's screen
         #expect(c.screenState.layout?.id == "com.example.other")
         spy.sent = []
         for key in [1, 2, 3] { press(c, key: key) }
@@ -307,7 +306,6 @@ struct RecipeModuleTests {
                                Block(kind: "laser.live", keys: [7, 8, 9])])
         layout.app = "com.example.other"; layout.id = "com.example.other"
         c.layouts = [layout]
-        c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))
         press(c, key: 1)
         #expect(spy.sent.isEmpty && c.screenState.note == "Unknown command")
         press(c, key: 4)
@@ -476,7 +474,6 @@ struct RecipeModuleReviewTests {
                                             Block(kind: "music.nowPlaying", keys: [7, 8, 9])])
         layout.app = "com.example.other"; layout.id = "com.example.other"
         c.layouts = [layout]
-        c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))   // leave the V1 layer: the app's screen
         // The recipe's actions and its block with keys are the recipe module's; its provider command and live block are not.
         let state = c.screenState
         #expect(Set(state.recipeKeys.keys).isSuperset(of: ["tunes.mute", "tunes.dim"]) && state.recipeKeys["tunes.next"] == nil)

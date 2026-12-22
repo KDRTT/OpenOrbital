@@ -74,7 +74,17 @@
     "context.sketch.label": "Sketch",
     "context.sheetmetal.label": "Sheet Metal",
     "context.assemble.label": "Assemble",
-    "context.inspect.label": "Inspect"
+    "context.inspect.label": "Inspect",
+    "context.surface.label": "Surface",
+    "context.weldments.label": "Weldments",
+    "context.form.label": "Form",
+    "context.insert.label": "Insert",
+    "context.annotate.label": "Annotate",
+    "context.manage.label": "Manage",
+    "context.view.label": "View",
+    "context.assemblemode.label": "Assemble Mode",
+    "context.drawing.label": "Drawing",
+    "context.render.label": "Render"
   },
   "checked": {
     "name": "37a82742",
@@ -140,6 +150,16 @@
     "context.sketch.label": "0f9b002d",
     "context.sheetmetal.label": "82a51c49",
     "context.assemble.label": "cfc3f8e9",
-    "context.inspect.label": "e0723a86"
+    "context.inspect.label": "e0723a86",
+    "context.surface.label": "0905f7f5",
+    "context.weldments.label": "6d2ee2bf",
+    "context.form.label": "2e0e960a",
+    "context.insert.label": "8aa318eb",
+    "context.annotate.label": "205fc388",
+    "context.manage.label": "5a234448",
+    "context.view.label": "dcc839a4",
+    "context.assemblemode.label": "7261673a",
+    "context.drawing.label": "39de4731",
+    "context.render.label": "6d89eb7d"
   }
 }

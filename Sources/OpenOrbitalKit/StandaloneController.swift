@@ -314,9 +314,11 @@ public final class StandaloneController {
     public var focusSettings = FocusSettings() { didSet { applyFocus() } }
     /// What each part of the device followed last.
     private(set) var focusState = FocusState()
-    /// True while the screen of `chosenLayer` is shown as a layer (over every app). The display starts on a layer.
-    private(set) var layerShown = true
-    /// The layer a V key picked last (attention can show another one for a while); at the start, what V1 shows.
+    /// True while the screen of `chosenLayer` is shown as a layer (over every app). The display starts following the apps:
+    /// a layer is shown only once the user picked it.
+    private(set) var layerShown = false
+    /// The layer a V key picked last (attention can show another one for a while); at the start, what V1 shows: the screen
+    /// until an app with one comes to the front (`showDisplay`), not a layer over the apps.
     private var chosenLayer: String?
     /// Which screen V1, V2 and V3 show (from the settings).
     public var screenKeys = ScreenKeys() {
@@ -324,17 +326,16 @@ public final class StandaloneController {
             // `applySettings` sets this on every settings change: an unchanged value changes nothing (it must not bring a
             // layer the user left back over the app).
             guard screenKeys != oldValue else { return }
-            // Before the user picked a screen, or when the one shown is no V key's any more: show what the first V key
-            // shows (or follow the apps).
+            // Before the user picked a screen, or when the one picked is no V key's any more: what the first V key shows
+            // takes its place. Whether the display shows a layer or follows the apps stays as it is.
             let assigned = ScreenKeys.names.compactMap(assignedLayer)
             if !layerPicked || chosenLayer.map({ !assigned.contains($0) }) ?? true {
-                chosenLayer = nil; layerShown = layerShown || !layerPicked; syncModules()
+                chosenLayer = nil; syncModules()
             }
         }
     }
 
-    /// True once a V key or an action picked a screen, or a V key left one (until then the display starts on what V1
-    /// shows).
+    /// True once a V key or an action picked a screen, or a V key left one.
     private var layerPicked = false
 
     /// The layers of the recipes in use: what a V key can show.
@@ -451,6 +452,10 @@ public final class StandaloneController {
             }
         case .anyApp:
             if let any { state.layout = any }
+            else if !layerPicked, let first = chosenLayer, showLayer(first) {
+                // No app with a screen came to the front yet: what the first V key shows, until one does.
+                state.layout = mine.first { $0.isLayer && $0.id == first }
+            }
         }
         // Nothing else to show keeps what is shown, except a context's screen that no longer applies: Any Application's
         // screen then, else the shown layer's.

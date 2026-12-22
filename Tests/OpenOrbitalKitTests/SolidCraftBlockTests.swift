@@ -140,7 +140,6 @@ struct SolidCraftBlockTests {
         controller.layouts = [Layout(id: "com.example.cad", name: "CAD", device: "spaceMouseEnterprise", app: "com.example.cad",
                                      blocks: [.action(.command("solidcraft.undo"), key: 1),
                                               Block(kind: "solidcraft.sketchTools", keys: [4, 5, 6])])]
-        controller.handle(.key(code: 103, down: true)); controller.handle(.key(code: 0, down: false))   // leave the V1 layer
         controller.handle(.key(code: 13, down: true)); controller.handle(.key(code: 0, down: false))    // key 1: Undo
         #expect(spy.sent.count == 1 && spy.sent[0].0 == "cmd+z" && spy.sent[0].1 == 77)
         // Keys 4–6 of the sketch block: Line, Rectangle, Circle.
@@ -161,7 +160,6 @@ struct SolidCraftBlockTests {
                                            settings: UserDefaults(suiteName: "csm-test-\(UUID().uuidString)")!)
         stopped.frontmostChanged(bundleID: "com.example.cad", pid: 99)
         stopped.layouts = controller.layouts
-        stopped.handle(.key(code: 103, down: true)); stopped.handle(.key(code: 0, down: false))
         stopped.handle(.key(code: 13, down: true)); stopped.handle(.key(code: 0, down: false))
         #expect(stopped.screenState.note == "SolidCraft isn't running")
     }
@@ -176,7 +174,6 @@ struct SolidCraftBlockTests {
         controller.frontmostChanged(bundleID: "com.example.cad", pid: 99)
         controller.layouts = [Layout(id: "com.example.cad", name: "CAD", device: "spaceMouseEnterprise", app: "com.example.cad",
                                      blocks: [Block(kind: "solidcraft.views", keys: [1, 2, 3]), .action(.command("solidcraft.rotationlock"), key: 4)])]
-        controller.handle(.key(code: 103, down: true)); controller.handle(.key(code: 0, down: false))
         for key in [1, 2, 3, 4] {
             let code = EnterpriseKeyCodes.display.first { $0.key == key }!.code
             controller.handle(.key(code: code, down: true)); controller.handle(.key(code: 0, down: false))

@@ -193,7 +193,6 @@ struct RegistryUserRecipesControllerTests {
     func start(_ c: StandaloneController) {
         c.start()
         c.frontmostChanged(bundleID: "com.example.other", pid: 9)
-        c.handle(.key(code: 103, down: true)); c.handle(.key(code: 0, down: false))
         #expect(c.screenState.layout?.id == Self.app)
     }
 

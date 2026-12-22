@@ -10,7 +10,7 @@ import Testing
     static let app = ModuleCatalog.solidCraftApp
     typealias Wire = NavBridgeServerTests
 
-    /// With SolidCraft's recipe alone: Claude's screen would lie over the apps' screens until the user leaves it.
+    /// With SolidCraft's recipe alone.
     private func controller() -> StandaloneController {
         StandaloneController(device: FakeDevice(), hooks: .init(send: { _, _ in true }, scroll: { _, _ in }, handBack: {}, now: { 0 }), settings: UserDefaults(suiteName: "csm-test-\(UUID().uuidString)")!,
                              registry: try! RecipeRegistry(Recipes.builtIn.filter { $0.app?.provider == "solidcraft" }))
@@ -108,6 +108,49 @@ import Testing
         let read = try #require(JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any])
         let kept = try #require(read["commands"] as? [String])
         #expect(!kept.isEmpty && kept == Array(many.prefix(kept.count)))
+    }
+
+    /// SolidCraft up to 0.69 (its change #32045 came after) knows no state: it passes over `"state"` and `watch` and says nothing
+    /// after its hello (checked against the real 0.69.1, 2026-12-22). It stays connected and usable: its own screen, no grey
+    /// keys, also when the recipes change; and an update or a step back while Open Orbital runs just changes what it says.
+    @Test func anOlderSolidCraftThatReportsNothingKeepsItsOwnScreen() async throws {
+        let wire = Wire(), server = try await wire.server(), c = controller()
+        defer { server.stop(); c.stop() }
+        c.follow(server); c.start()
+        let own = Layout(id: Self.app, name: "SolidCraft", device: "spaceMouseEnterprise", app: Self.app, blocks: [.action(.command("solidcraft.line"), key: 4)])
+        let sketch = Layout(id: Self.app + "@sketch", name: "Sketch", device: "spaceMouseEnterprise", app: Self.app, context: "sketch",
+                            blocks: [.action(.command("solidcraft.move"), key: 1)])
+        c.layouts = [own]; c.contextLayouts = [sketch]
+        c.frontmostChanged(bundleID: Self.app, pid: 7)
+        let old = try LoopbackClient(port: server.listeningPort!)
+        old.send(#"{"app":"solidcraft","t":"hello","version":"0.69.1"}"# + "\n")
+        try await wire.until { old.poll(); return old.lines.count >= 2 }
+        server.watchChanged()
+        server.send([#"{"t":"rest"}"#])
+        try await wire.until { old.poll(); return old.lines.count >= 4 }
+        #expect(old.lines.last == #"{"t":"rest"}"# && server.clientCount == 1)                          // the cap's lines still go
+        #expect(c.state.layout == own && c.state.greyCommands.isEmpty && c.context(ofApp: Self.app).isEmpty)
+        // A newer one takes its place, then the old one is back.
+        shutdown(old.fd, SHUT_RDWR)
+        let new = try LoopbackClient(port: server.listeningPort!)
+        new.send(#"{"app":"solidcraft","t":"hello","version":"0.70.0"}"# + "\n" + #"{"ids":["sketch","model","design"],"t":"context"}"# + "\n")
+        try await wire.until { c.state.layout == sketch }
+        #expect(c.state.layout == sketch)
+        shutdown(new.fd, SHUT_RDWR)
+        try await wire.until { c.state.layout == own && server.clientCount == 0 }
+        let again = try LoopbackClient(port: server.listeningPort!)
+        again.send(#"{"app":"solidcraft","t":"hello","version":"0.69.1"}"# + "\n")
+        try await wire.until { server.clientCount == 1 }
+        #expect(c.state.layout == own && c.context(ofApp: Self.app).isEmpty)
+    }
+
+    /// Every place SolidCraft's protocol names for a ribbon tab, a mode or a workspace can get a screen without typing its id.
+    /// Left out: `design` (SolidCraft's own screen is it) and the Drawing workspace's own tabs (they come with `drawing`).
+    @Test func theRecipeOffersSolidCraftsPlaces() throws {
+        let places = ["sketch", "model", "surface", "assemble", "insert", "inspect", "annotate", "manage", "view", "sheetmetal", "weldments",
+                      "assemblemode", "form", "drawing", "render"]
+        let recipe = try #require(Recipes.registry().apps.first { $0.app == Self.app })
+        #expect(Set(recipe.contexts.map(\.id)) == Set(places) && recipe.contexts.count == places.count)
     }
 
     @Test func overTheStreamToo() {

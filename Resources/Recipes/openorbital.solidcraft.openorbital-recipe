@@ -17,7 +17,17 @@
     {"id": "sketch", "label": "Sketch"},
     {"id": "sheetmetal", "label": "Sheet Metal"},
     {"id": "assemble", "label": "Assemble"},
-    {"id": "inspect", "label": "Inspect"}
+    {"id": "inspect", "label": "Inspect"},
+    {"id": "surface", "label": "Surface"},
+    {"id": "weldments", "label": "Weldments"},
+    {"id": "form", "label": "Form"},
+    {"id": "insert", "label": "Insert"},
+    {"id": "annotate", "label": "Annotate"},
+    {"id": "manage", "label": "Manage"},
+    {"id": "view", "label": "View"},
+    {"id": "assemblemode", "label": "Assemble Mode"},
+    {"id": "drawing", "label": "Drawing"},
+    {"id": "render", "label": "Render"}
   ],
   "commands": [
     {"id": "solidcraft.view.top", "label": "Top", "symbol": "square.topthird.inset.filled", "icon": "panel-top", "run": "provider:view.top"},

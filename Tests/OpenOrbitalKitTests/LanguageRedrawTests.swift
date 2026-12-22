@@ -87,6 +87,7 @@ struct LanguageRedrawTests {
     @Test func theAppsOwnTextsAreDrawnAgainAndAnOldNoteGoes() throws {
         // "Mac locked" is a guarded text: only a language that came with the app words it.
         try with([], builtIn: Recipes.builtIn + [try F.read("nl-core", source: .builtIn)]) { controller, device, _, strings in
+            controller.screenKeyPressed("claude")
             controller.screenKeyPressed("claude")        // leaves the layer: a note in English
             #expect(controller.screenState.note == "Screen follows the apps")
             controller.macLocked = true
