@@ -86,7 +86,7 @@ struct StreamRecipeTests {
                           $0["blocks"] = [["kind": "robot.b", "label": "B", "symbol": "b", "sizes": [1], "live": true]] } == .needsProvider(at: "blocks[0]"))
         // The shipped recipes and the version 1 fixture have none of it, but for SolidCraft's, whose modes are its own.
         let solid = try #require(Recipes.builtIn.first { $0.id == "openorbital.solidcraft" })
-        #expect(solid.recipe.header.formatVersion == 2 && solid.app?.contexts.map(\.id) == ["model", "sketch", "sheetmetal", "assemble", "inspect", "surface", "weldments", "form", "insert", "annotate", "manage", "view", "assemblemode", "drawing", "render"])
+        #expect(solid.recipe.header.formatVersion == 2 && solid.app?.contexts.map(\.id) == ["model", "sketch", "sheetmetal", "assemble", "inspect", "surface", "weldments", "form", "insert", "annotate", "manage", "view", "assemblemode", "drawing", "render", "drawinglayout", "drawingannotate", "drawingparts", "drawingreview"])
         #expect(solid.app?.motion == nil && solid.sensitivePoints.isEmpty)
         for recipe in Recipes.builtIn.filter({ $0.id != solid.id }) + [RecipeModuleFixture.robotArm] {
             #expect(recipe.recipe.header.formatVersion == 1 && recipe.app?.usesStream != true, "\(recipe.id)")

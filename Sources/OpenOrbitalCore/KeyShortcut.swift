@@ -37,6 +37,19 @@ public struct KeyShortcut: Equatable, Sendable, CustomStringConvertible {
         self.description = text.lowercased()
     }
 
+    private init(keyCode: CGKeyCode, modifiers: Modifiers, description: String) {
+        self.keyCode = keyCode; self.modifiers = modifiers; self.description = description
+    }
+
+    /// The same shortcut on another key position (`KeyboardLayout`).
+    public func at(_ keyCode: CGKeyCode) -> KeyShortcut { KeyShortcut(keyCode: keyCode, modifiers: modifiers, description: description) }
+
+    /// The letter of the shortcut's key, when it is a letter key.
+    public var letter: Character? {
+        guard let name = description.split(separator: "+").last, name.count == 1, let c = name.first, ("a"..."z").contains(c) else { return nil }
+        return c
+    }
+
     public var eventFlags: CGEventFlags {
         var flags: CGEventFlags = []
         if modifiers.contains(.command) { flags.insert(.maskCommand) }

@@ -65,7 +65,7 @@ struct BuiltInRecipeTests {
             ModuleCommand("music.volumeup", "Volume up", symbol: "speaker.wave.3"),
             ModuleCommand("music.open", "Open Music", symbol: "macwindow")])
         #expect(ModuleCatalog.module(withID: "music")?.blocks == [ModuleBlock("music.nowPlaying", "Now playing", symbol: "music.note", sizes: [3, 6])])
-        #expect(ModuleCatalog.solidCraft?.commands.map(\.plain) == ShippedSolidCraft.keys.map { ModuleCommand($0.id, $0.label, symbol: $0.symbol) })
+        #expect(ModuleCatalog.solidCraft?.commands.prefix(ShippedSolidCraft.keys.count).map(\.plain) == ShippedSolidCraft.keys.map { ModuleCommand($0.id, $0.label, symbol: $0.symbol) })
         #expect(ModuleCatalog.solidCraft?.blocks.map(\.plain) == ShippedSolidCraft.blocks.map(\.block))
         // Claude's and Music's commands are run by their providers.
         for id in ["openorbital.claude", "openorbital.music"] {
@@ -79,7 +79,7 @@ struct BuiltInRecipeTests {
     @Test func theSolidCraftRecipeIsWhatShippedAsCode() throws {
         let recipe = try #require(RecipeRegistry.shared.recipe(id: "openorbital.solidcraft")?.app)
         #expect(recipe.app == ModuleCatalog.solidCraftApp && recipe.provider == "solidcraft")
-        #expect(recipe.commands.count == ShippedSolidCraft.keys.count)
+        #expect(recipe.commands.count > ShippedSolidCraft.keys.count)                 // the modes' commands came after 0.9.1
         for (command, key) in zip(recipe.commands, ShippedSolidCraft.keys) {
             #expect(command.id == key.id && command.label == key.label && command.symbol == key.symbol, "\(key.id)")
             #expect(command.icon == key.icon && command.hint == key.hint, "\(key.id)")

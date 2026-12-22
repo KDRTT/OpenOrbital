@@ -275,7 +275,7 @@ struct RecipeModuleTests {
         // One recipe module for both, after the providers' modules (which keep their own commands).
         #expect(c.modules.filter { $0 is RecipeModule }.count == 1 && c.modules.last is RecipeModule)
         #expect(c.modules.compactMap(\.provider) == ["solidcraft", "claude", "music"])
-        #expect(Set(c.screenState.recipeKeys.keys).subtracting(ShippedSolidCraft.keys.map(\.id))
+        #expect(Set(c.screenState.recipeKeys.keys).subtracting(ShippedSolidCraft.recipe.commands.map(\.id))
                 == ["robotarm.home", "robotarm.grip", "robotarm.release", "robotarm.stop", "robotarm.mute", "lights.on", "lights.off"])
         var layout = Self.any([Block(kind: "lights.switch", keys: [1, 2]), .action(.command("robotarm.grip"), key: 3)])
         layout.app = "com.example.other"; layout.id = "com.example.other"
@@ -323,7 +323,7 @@ struct RecipeModuleTests {
         // Claude and Music draw and run their commands through their providers; SolidCraft leaves its keys to the recipe.
         let c = make(Recipes.registry(), spy: Spy())
         #expect(c.modules.last is RecipeModule)
-        #expect(Set(c.screenState.recipeKeys.keys) == Set(ShippedSolidCraft.keys.map(\.id)))
+        #expect(Set(c.screenState.recipeKeys.keys) == Set(ShippedSolidCraft.recipe.commands.map(\.id)))
         #expect(Set(c.screenState.recipeBlocks.keys) == Set(ShippedSolidCraft.blocks.map(\.block.kind)))
         // Without SolidCraft's recipe there is nothing left for it.
         c.registry.setSwitchedOff(["openorbital.solidcraft"])

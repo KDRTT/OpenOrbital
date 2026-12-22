@@ -90,7 +90,7 @@ enum ShippedSolidCraft {
 struct SolidCraftBlockTests {
     @Test func solidCraftIdentifiersNeverChange() {
         // Stored in users' layouts. Update only on purpose.
-        #expect(ShippedSolidCraft.recipe.commands.map(\.id) == [
+        #expect(ShippedSolidCraft.recipe.commands.prefix(ShippedSolidCraft.keys.count).map(\.id) == [
             "solidcraft.view.top", "solidcraft.view.front", "solidcraft.view.right", "solidcraft.view.bottom",
             "solidcraft.view.back", "solidcraft.view.left", "solidcraft.view.iso", "solidcraft.view.fit",
             "solidcraft.rotationlock",

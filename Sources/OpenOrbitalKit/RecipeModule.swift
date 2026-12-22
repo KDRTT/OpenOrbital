@@ -144,7 +144,7 @@ final class RecipeModule: OwnModule {
             return true
         }
         guard case .action(let action) = entry.run else { return false }
-        host.perform(action)
+        host.perform(action, named: true)
         return true
     }
 

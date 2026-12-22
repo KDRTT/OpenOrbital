@@ -783,7 +783,8 @@ public final class StandaloneController {
 
     /// Runs an action that isn't a key's own job (a display key's or a side key's, or a recipe's command). An action a layout from outside could
     /// not hold (an `open:` of another scheme, a malformed keystroke) is unavailable: it does nothing and says so.
-    func perform(_ action: Action) {
+    /// `named`: a keystroke names its letter (a recipe's), so it goes to that letter's place on this keyboard (`KeyboardLayout`).
+    func perform(_ action: Action, named: Bool = false) {
         guard LayoutValidator.isRunnable(action) else { state.note = Self.unavailableActionNote; return }
         switch action {
         case .builtIn, .nothing: break
@@ -792,11 +793,13 @@ public final class StandaloneController {
                 state.note = switchedOffRecipe(command: id).map(ModuleCatalog.needsRecipe) ?? tr("device.controller.note.unknownCommand", "Unknown command")
             }
         case .keystroke(let text, let target):
-            guard let shortcut = KeyShortcut(text) else { return }
+            guard let text = KeyShortcut(text) else { return }
+            let shortcut = named ? KeyboardLayout.placed(text) : text
             let pid: pid_t?
             switch target {
             case .frontApp: pid = front?.pid
-            case .app(let bundleID): pid = hooks.pid(bundleID)
+            // Two copies of the app can run (a nightly build next to the stable one): the one in front gets the key.
+            case .app(let bundleID): pid = front?.bundleID == bundleID ? front?.pid : hooks.pid(bundleID)
             }
             guard let pid else {
                 state.note = target == .frontApp ? tr("device.controller.note.noFrontApp", "No app in front")

@@ -1,5 +1,7 @@
+import Carbon
 import Foundation
 import Testing
+@testable import OpenOrbitalCore
 @testable import OpenOrbitalKit
 
 struct KeyShortcutTests {
@@ -54,5 +56,26 @@ struct ShortcutMapTests {
     @Test func missingOverrideFileKeepsDefaults() {
         let map = ShortcutMap.load(overridesAt: URL(fileURLWithPath: "/nonexistent/shortcuts.json"))
         #expect(map.shortcut(for: "claude.newchat") == KeyShortcut("cmd+n"))
+    }
+}
+
+/// A recipe's keystroke names a letter; it goes to the place of that letter on the keyboard layout in use.
+@MainActor
+struct KeyboardLayoutTests {
+    func layout(_ name: String) throws -> TISInputSource {
+        let filter = [kTISPropertyInputSourceID as String: "com.apple.keylayout." + name] as CFDictionary
+        let list = try #require(TISCreateInputSourceList(filter, true)?.takeRetainedValue() as? [TISInputSource])
+        return try #require(list.first)
+    }
+
+    @Test func undoIsNotCloseOnABelgianKeyboard() throws {
+        let belgian = try layout("Belgian"), us = try layout("US"), german = try layout("German")
+        func place(_ text: String, _ source: TISInputSource) throws -> CGKeyCode { KeyboardLayout.placed(try #require(KeyShortcut(text)), on: source).keyCode }
+        #expect(try place("cmd+z", belgian) == 13 && place("cmd+z", us) == 6 && place("cmd+z", german) == 16)
+        #expect(try place("m", belgian) == 41 && place("a", belgian) == 12 && place("q", belgian) == 0)
+        // Letters in the same place, other keys and the modifiers stay as they are.
+        #expect(try place("cmd+y", belgian) == 16 && place("return", belgian) == 36 && place("cmd+opt+up", belgian) == 126)
+        let moved = KeyboardLayout.placed(try #require(KeyShortcut("cmd+shift+z")), on: belgian)
+        #expect(moved.modifiers == [.command, .shift] && moved.description == "cmd+shift+z")
     }
 }

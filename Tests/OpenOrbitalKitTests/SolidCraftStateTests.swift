@@ -145,12 +145,57 @@ import Testing
     }
 
     /// Every place SolidCraft's protocol names for a ribbon tab, a mode or a workspace can get a screen without typing its id.
-    /// Left out: `design` (SolidCraft's own screen is it) and the Drawing workspace's own tabs (they come with `drawing`).
+    /// Left out: `design` (SolidCraft's own screen is it).
     @Test func theRecipeOffersSolidCraftsPlaces() throws {
         let places = ["sketch", "model", "surface", "assemble", "insert", "inspect", "annotate", "manage", "view", "sheetmetal", "weldments",
-                      "assemblemode", "form", "drawing", "render"]
+                      "assemblemode", "form", "drawing", "render", "drawinglayout", "drawingannotate", "drawingparts", "drawingreview"]
         let recipe = try #require(Recipes.registry().apps.first { $0.app == Self.app })
         #expect(Set(recipe.contexts.map(\.id)) == Set(places) && recipe.contexts.count == places.count)
+    }
+
+    /// The commands added for the modes: each says which of SolidCraft's commands it starts (so it can turn grey), no two use
+    /// the same keystroke, and all of them fit in one `watch` line.
+    @Test func theModesCommandsAreWatchedAndHaveTheirOwnKeystrokes() throws {
+        let recipe = try #require(Recipes.registry().apps.first { $0.app == Self.app })
+        let added = recipe.commands.dropFirst(ShippedSolidCraft.keys.count)
+        #expect(added.allSatisfy { $0.appCommands.count == 1 && $0.icon != nil })
+        let runs = added.map { "\($0.run)" }
+        #expect(Set(runs).count == runs.count)
+        let c = controller(), watched = c.appCommands(of: Self.app)
+        let line = try #require(JSONSerialization.jsonObject(with: Data(NavBridgeServer.watchLine(watched).utf8)) as? [String: Any])
+        #expect((line["commands"] as? [String]) == watched)
+    }
+
+    /// The shortcuts file SolidCraft imports gives each of these commands the keystroke the recipe sends.
+    @Test func theShortcutsFileMatchesTheRecipe() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../docs/solidcraft-shortcuts.json")
+        let file = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let shortcuts = try #require(file["shortcuts"] as? [String: String])
+        #expect(file["format"] as? String == "solidcraft-shortcuts/1" && Set(shortcuts.values).count == shortcuts.count)
+        let recipe = try #require(Recipes.registry().apps.first { $0.app == Self.app })
+        var found = 0
+        for command in recipe.commands.dropFirst(ShippedSolidCraft.keys.count) {
+            guard case .action(.keystroke(let keys, _)) = command.run, let id = command.appCommands.first, let text = shortcuts[id] else { continue }
+            // SolidCraft writes Command as "Ctrl", and as "Cmd" only next to a real Control.
+            var parts = text.lowercased().split(separator: "+").map(String.init)
+            if parts.contains("cmd") { parts = parts.map { $0 == "ctrl" ? "control" : $0 } } else { parts = parts.map { $0 == "ctrl" ? "cmd" : $0 } }
+            let theirs = try #require(KeyShortcut(parts.joined(separator: "+"))), ours = try #require(KeyShortcut(keys))
+            #expect(theirs.keyCode == ours.keyCode && theirs.modifiers == ours.modifiers, "\(command.id)")
+            found += 1
+        }
+        #expect(found == shortcuts.count)
+    }
+
+    /// Two copies of SolidCraft run: a key goes to the one in front.
+    @Test func aKeyGoesToTheCopyInFront() {
+        var sent: [pid_t] = []
+        let c = StandaloneController(device: FakeDevice(), hooks: .init(send: { sent.append($1); return true }, scroll: { _, _ in }, handBack: {}, now: { 0 }, pid: { _ in 1 }),
+                                     settings: UserDefaults(suiteName: "csm-test-\(UUID().uuidString)")!, registry: try! RecipeRegistry(Recipes.builtIn.filter { $0.app?.provider == "solidcraft" }))
+        c.frontmostChanged(bundleID: Self.app, pid: 2)
+        c.perform(.command("solidcraft.undo"))
+        c.frontmostChanged(bundleID: "com.apple.finder", pid: 3)
+        c.perform(.command("solidcraft.undo"))
+        #expect(sent == [2, 1])
     }
 
     @Test func overTheStreamToo() {

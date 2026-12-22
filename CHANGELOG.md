@@ -11,7 +11,13 @@ One section per version, newest first. Patch = fixes, minor = new features, majo
 - **Every SolidCraft mode in the Mode: menu**: Surface, Weldments, Form, Insert, Annotate, Manage, View, Assemble Mode,
   Drawing and Render, next to Model, Sketch, Sheet Metal, Assemble and Inspect. The device follows the mode with a SolidCraft
   that reports it (its change #32045: nightly builds since 22 December 2026, not 0.69.2 and older). With an older SolidCraft
-  everything works as before.
+  everything works as before. The four tabs of the Drawing workspace are modes too.
+- **128 more SolidCraft commands for keys**, for all these modes. Most need a shortcut in SolidCraft first:
+  `docs/solidcraft-shortcuts.json`, imported in SolidCraft (see the guide).
+- **SolidCraft's keys work on every keyboard layout.** On a Belgian or French keyboard Undo arrived in SolidCraft as
+  Command-W (Close), and Move and Material did nothing or something else: a key was sent by its place on a US keyboard. A
+  recipe's keystroke now goes to the place of its letter. Keystrokes you recorded yourself are sent as before.
+- With two copies of SolidCraft open, a key goes to the one in front.
 
 ## 0.9.1 — 2026-12-21
 

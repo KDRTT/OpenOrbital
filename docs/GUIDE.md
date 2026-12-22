@@ -154,6 +154,11 @@ screen says "SolidCraft is not connected" when the cap moves.
   **Keys** › **Mode:**. A mode without its own shows SolidCraft's screen. Keys whose command cannot start now are grey.
   SolidCraft 0.69.2 and older do not report their mode (the nightly builds since 22 December 2026 do): there the device
   keeps SolidCraft's own screen and no key turns grey. Nothing has to be switched on or off for either.
+- **Keys for every mode.** The action list has SolidCraft's surface, sheet metal, weldment, assembly, form, insert, inspect,
+  annotate, manage, drawing and render commands. A key sends SolidCraft a keyboard shortcut, and SolidCraft has none for
+  most of these commands. [`solidcraft-shortcuts.json`](solidcraft-shortcuts.json) gives them one: in SolidCraft choose File ›
+  Keyboard Shortcuts › **Import**. Importing replaces the shortcuts you changed yourself: export yours first, and put them
+  into the file's list if you want to keep them. Without the file such a key does nothing.
 
 ## The motion stream, for other apps
 
