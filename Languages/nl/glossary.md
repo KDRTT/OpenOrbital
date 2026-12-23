@@ -55,7 +55,7 @@ means something else or the Dutch sentence does without it.
 | layout | lay-out | layout, indeling | | macOS. |
 | mode | modus, modi | mode | device.*, settings.configure.noScreen.title | |
 | own screen, own mode | eigen scherm | eigen modus | device.usage.usageOwnMode | One name for the mode in every text. |
-| device | apparaat, apparaten | toestel | import.group.device.detail | Draft. |
+| device | apparaat, apparaten | toestel | import.group.device.detail, device.solidcraft.notConnected.fix, settings.apps.solidcraft.notConnected.fix, setup.solidcraft.notConnected, setup.solidcraft.notRunning | Draft. |
 | driver | stuurprogramma | besturingsbestand | | Draft; macOS itself says "besturingsbestand". |
 | icon | symbool, symbolen | icoon, iconen, pictogram | | Draft, macOS. |
 | icon set | symboolset | | | Draft. |
